@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Try a multi-agent checkout simulation. Test overlapping edits, recover a draft, hand off ownership and protect later work."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>AgentOps · A multi-agent workspace</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237ae5c2'/%3E%3Cpath fill='none' stroke='%230f1d2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6h4c5 0 3 12 8 12h4M4 18h4c5 0 3-12 8-12h4m-3-3 3 3-3 3M17 15l3 3-3 3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="route" viewBox="0 0 24 24">
+        <path d="M4 6h4c5 0 3 12 8 12h4M4 18h4c5 0 3-12 8-12h4" />
+        <path d="m17 3 3 3-3 3M17 15l3 3-3 3" />
+      </symbol>
+      <symbol id="resetGlyph" viewBox="0 0 24 24">
+        <path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path
+          d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"
+        />
+        <path d="M3 10h18" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M6 2h8l5 5v15H5V2h1M14 2v6h5m-10 5h6m-6 4h5" />
+      </symbol>
+      <symbol id="playGlyph" viewBox="0 0 24 24">
+        <path d="M6 4 20 12 6 20Z" fill="currentColor" />
+      </symbol>
+      <symbol id="pauseGlyph" viewBox="0 0 24 24">
+        <path d="M8 5v14m8-14v14" stroke-width="4" />
+      </symbol>
+      <symbol id="receipt" viewBox="0 0 24 24">
+        <path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10" />
+      </symbol>
+      <symbol id="diff" viewBox="0 0 24 24">
+        <path d="M4 6h6m-3-3v6m7 9h6M5 19 19 5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap mast">
+        <div class="brand">
+          <span class="mark"
+            ><svg class="icon" aria-hidden="true">
+              <use href="#route" /></svg></span
+          >AgentOps
+        </div>
+        <span class="lab">Coordination lab</span>
+        <a href="../../index.html" class="profile">Kashif Merchant</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Who owns the next edit?</h1>
+          <p>
+            Two agents share a storefront. Protect a draft through a collision,
+            a handoff and an undo.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="auto" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#playGlyph" /></svg
+            >Play walkthrough
+          </button>
+          <button id="reset" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#resetGlyph" /></svg
+            >Reset
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Start a chapter from its example">
+        <button type="button" data-start="start"><b>1</b>Collision</button>
+        <button type="button" data-start="pause"><b>2</b>Recovery</button>
+        <button type="button" data-start="committed"><b>3</b>Rollback</button>
+      </nav>
+      <div class="workspace">
+        <section class="board" aria-labelledby="workspace">
+          <div class="board-head">
+            <h2 id="workspace">
+              <svg class="icon" aria-hidden="true"><use href="#folder" /></svg>
+              Aster Store
+            </h2>
+            <span class="sim">Local simulation</span>
+          </div>
+          <div id="graph">
+            <div class="wires" aria-hidden="true">
+              <svg viewBox="0 0 300 200" preserveAspectRatio="none">
+                <path id="atlasLine" class="line" d="M0 10H300" />
+                <path id="novaLine" class="line" d="M0 190H300" />
+                <path
+                  id="crossLine"
+                  class="line"
+                  d="M0 190 H43 C125 190 175 10 257 10 H300"
+                />
+              </svg>
+              <span id="junction"></span>
+            </div>
+            <div class="agent atlas">
+              <svg
+                aria-hidden="true"
+                class="avatar"
+                viewBox="0 0 36 36"
+                fill="currentColor"
+              >
+                <path d="M18 0 36 32H24L18 21l-6 11H0Z" />
+                <path d="M18 27l5 9H13Z" />
+              </svg>
+              <div>
+                <h3>Atlas</h3>
+                <span id="atlasState"></span>
+              </div>
+            </div>
+            <div class="agent nova">
+              <svg
+                aria-hidden="true"
+                class="avatar"
+                viewBox="0 0 36 36"
+                fill="currentColor"
+              >
+                <path d="m0 3 16 9v21L0 24zm20 0 16 9v21l-16-9z" />
+              </svg>
+              <div>
+                <h3>Nova</h3>
+                <span id="novaState"></span>
+              </div>
+            </div>
+            <div class="file" id="payFile">
+              <div>
+                <svg class="icon" aria-hidden="true"><use href="#file" /></svg
+                ><code>checkout/pay.js</code>
+              </div>
+              <div>
+                <span id="payOwner"></span><small id="payVersion"></small>
+              </div>
+            </div>
+            <div class="file" id="bannerFile">
+              <div>
+                <svg class="icon" aria-hidden="true"><use href="#file" /></svg
+                ><code>home/banner.js</code>
+              </div>
+              <div>
+                <span id="bannerOwner"></span><small id="bannerVersion"></small>
+              </div>
+            </div>
+          </div>
+          <div class="board-foot">
+            <div id="routeText"></div>
+            <span id="total"></span>
+          </div>
+        </section>
+        <section class="panel guide" aria-labelledby="stepTitle">
+          <div class="meta">
+            <span id="badge"></span><span id="step"></span>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h2 id="stepTitle"></h2>
+            <p id="explain"></p>
+          </div>
+          <div id="choices">
+            <button id="primary" class="primary" type="button"></button>
+            <button id="secondary" type="button" hidden></button>
+          </div>
+        </section>
+      </div>
+      <div class="details">
+        <section class="panel change" aria-labelledby="changeTitle">
+          <div class="section-head">
+            <h2 id="changeTitle">
+              <svg class="icon" aria-hidden="true"><use href="#diff" /></svg
+              >Changes
+            </h2>
+            <div role="group" aria-label="Inspect file" id="pick">
+              <button id="pay" type="button">Payment</button
+              ><button id="banner" type="button">Banner</button>
+            </div>
+          </div>
+          <div id="change"></div>
+          <div id="checks"></div>
+        </section>
+        <section class="panel ledger" aria-labelledby="eventsTitle">
+          <div class="section-head">
+            <h2 id="eventsTitle">
+              <svg class="icon" aria-hidden="true"><use href="#receipt" /></svg
+              >Activity
+            </h2>
+            <span id="count"></span>
+          </div>
+          <div id="events" tabindex="0" aria-label="Events, newest first"></div>
+        </section>
+      </div>
+      <details class="method">
+        <summary>What does this simulation prove?</summary>
+        <p>
+          A folder hold covers its descendants. Overlapping requests run in
+          sequence in one page, so the second request sees the first hold. A
+          paused session keeps its reservation. Recovery gives its owner a fresh
+          session number, and a transfer freezes writes until acceptance.
+        </p>
+        <p>
+          Each file has an independent version. A commit checks the session,
+          draft and base version again. Undo creates a new revision only if the
+          exact target version still matches and no one holds the path. An edit
+          to a different file does not invalidate the payment undo.
+        </p>
+        <p>
+          The agents follow scripted events in memory. Reset, chapter selection
+          and reload rebuild the example. There is no real repository access,
+          distributed lock, durable crash recovery or external model call.
+        </p>
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>AgentOps · Fictional workspace</span
+      ><a
+        href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/agentops"
+        >Source and tests</a
+      >
+    </footer>
+  </body>
+</html>

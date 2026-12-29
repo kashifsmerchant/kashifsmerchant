@@ -6,7 +6,17 @@ I lead teams building AI assistants for enterprise workflows. In **12+ years in 
 
 A correct answer can hide a duplicate action. I build these independent demos to check whether an agent did exactly what a person approved.
 
-## Start with AssistIQ
+## Test the guardrails
+
+[**Run all three checks**](https://kashifsmerchant.github.io/kashifsmerchant/#guardrails) in your browser, then change a decision in any demo. The [checks](portfolio-checks.js) use each demo’s own decision rules and fictional data.
+
+| Live demo | Decision to test | Explore the code |
+| --- | --- | --- |
+| [**GroundTruth**](https://kashifsmerchant.github.io/kashifsmerchant/projects/groundtruth/) | Two policies say 14 and 30 days. Can the assistant cite an answer before someone resolves the conflict? | [Source review and evaluation](projects/groundtruth/) |
+| [**AgentOps**](https://kashifsmerchant.github.io/kashifsmerchant/projects/agentops/) | Two agents request the same file. Can a late write overwrite a recovered draft after a handoff? | [Coordination and recovery](projects/agentops/) |
+| [**Morrow**](https://kashifsmerchant.github.io/kashifsmerchant/projects/morrow/) | Someone withdraws approval for a $48 canoe rental. Which parts of the trip can go ahead? | [Revocable approvals](projects/morrow/) |
+
+## Inside AssistIQ
 
 **You approved a booking for 10 am. The request changes to 4 pm. Should the approval still count?**
 

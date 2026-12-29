@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:"
+    />
+    <title>GroundTruth · Knowledge reliability</title>
+    <meta
+      name="description"
+      content="Test whether an AI assistant has enough reliable evidence to answer. Compare conflicting policies, review a citation and check a synthetic benchmark."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="desk.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="benchmark.js"></script>
+    <script defer src="desk.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <img src="mark.svg" width="39" height="39" alt="" />GroundTruth
+        </div>
+        <nav aria-label="Workspace">
+          <button id="home" aria-pressed="true">Review desk</button
+          ><button id="benchmark" aria-pressed="false">Benchmark</button>
+        </nav>
+        <a href="../../index.html">Kashif Merchant</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="desk">
+        <div class="top">
+          <div>
+            <div class="label accent">Knowledge reliability</div>
+            <h1>Can the agent answer?</h1>
+            <p>Compare policy sources before an assistant cites them.</p>
+          </div>
+          <label for="case">Question set<select id="case"></select></label>
+        </div>
+        <div class="question">
+          <span class="label">Question</span>
+          <h2 id="question"></h2>
+          <span class="plan">Standard plan</span>
+        </div>
+        <div class="grid">
+          <section class="gate" aria-labelledby="verdict">
+            <div class="label">Assistant decision</div>
+            <div id="diagram"></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="verdict"></h2>
+              <p id="explain"></p>
+            </div>
+            <div id="citations"></div>
+            <button id="review" class="primary">Resolve conflict</button>
+          </section>
+          <section class="evidence">
+            <div class="head">
+              <h2>Source comparison</h2>
+              <span id="coverage"></span>
+            </div>
+            <div id="candidates"></div>
+            <h3 class="label" id="excluded-title">Excluded sources</h3>
+            <div id="excluded"></div>
+          </section>
+          <details class="trail" id="trail" open>
+            <summary>
+              <strong>Decision trail</strong> <span id="length"></span>
+            </summary>
+            <ol id="log"></ol>
+          </details>
+        </div>
+      </section>
+      <section id="bench" hidden>
+        <div class="top">
+          <div>
+            <div class="label accent">Rule evaluation</div>
+            <h1>Where do the rules fail?</h1>
+            <p>
+              Replay 16 separate, labeled policy questions. A positive means
+              review is required.
+            </p>
+          </div>
+          <label
+            >Freshness window<select id="window">
+              <option value="30">30 days</option>
+              <option value="90" selected>90 days</option>
+              <option value="180">180 days</option>
+            </select></label
+          >
+        </div>
+        <div id="scores" aria-live="polite"></div>
+        <div class="testbar">
+          <h2>Case results</h2>
+          <div id="filter">
+            <button data-filter="errors" aria-pressed="true">Errors</button
+            ><button data-filter="all" aria-pressed="false">All 16</button>
+          </div>
+        </div>
+        <p id="diagnostic"></p>
+        <div id="cases"></div>
+        <details class="method">
+          <summary>How to interpret the benchmark</summary>
+          <p>
+            The rule sees the documents and their metadata. Each synthetic label
+            also considers a policy owner’s separate assessment. Expand a case
+            to compare both. Reviews in the desk never change benchmark labels.
+          </p>
+          <p>
+            Precision measures how many requests for review were justified.
+            Recall measures how many necessary reviews the rule caught. Coverage
+            counts questions with at least one eligible source, even if two
+            eligible sources disagree.
+          </p>
+          <p>
+            These fixed examples illustrate failure modes. They cannot estimate
+            how a deployed language model would perform. Changing the freshness
+            window reruns this benchmark only.
+          </p>
+        </details>
+      </section>
+      <details class="method">
+        <summary>Evidence rules</summary>
+        <p>
+          The library is frozen on 30 June 2026. Keep approved Standard-plan
+          records in force on that date. A successor retires the earlier edition
+          once it takes effect. Exclude sources last checked more than 90 days
+          ago on the review desk. The benchmark lets you vary this window.
+        </p>
+        <p>
+          One distinct duration among eligible sources supports an answer.
+          Conflicts pause the answer for a human decision. Without eligible
+          evidence, the assistant withholds the answer. Review applies to one
+          question only, leaves every document intact and can be undone.
+        </p>
+        <p>
+          The engine compares structured durations. The excerpts illustrate the
+          evidence, and the reviewer and confirmation are simulated. No model,
+          remote search, live policy system or external approval is connected.
+        </p>
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>Synthetic records · 30 Jun 2026</span
+      ><button id="reset">Reset demo</button
+      ><a
+        href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/groundtruth"
+        >Source and tests</a
+      >
+    </footer>
+    <dialog id="modal" aria-labelledby="reviewTitle">
+      <div class="head">
+        <div class="label accent">Simulated review</div>
+        <button id="cancel">Cancel</button>
+      </div>
+      <h2 id="reviewTitle">Resolve this answer</h2>
+      <p>
+        Choose a source and a reason. The decision applies only to this
+        question.
+      </p>
+      <fieldset id="options"><legend>Source to cite</legend></fieldset>
+      <label for="reason">Review basis</label>
+      <select id="reason">
+        <option value="">Select a reason</option>
+      </select>
+      <button id="approve" class="primary" disabled>Apply decision</button>
+    </dialog>
+  </body>
+</html>

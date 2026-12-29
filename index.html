@@ -10,7 +10,7 @@
     <title>Kashif Merchant · AI product leadership</title>
     <meta
       name="description"
-      content="Ten hands-on projects by Kashif Merchant, Director of Product for Agentic AI. Try an agent approval, inspect its context, or run the evaluations."
+      content="Thirteen hands-on projects by Kashif Merchant, Director of Product for Agentic AI. Try an agent approval, inspect its context, or run the evaluations."
     />
     <meta
       property="og:title"
@@ -22,8 +22,9 @@
       content="https://kashifsmerchant.github.io/kashifsmerchant/assets/assistiq.jpg"
     />
     <link rel="icon" href="assets/monogram.svg" />
-    <link rel="stylesheet" href="portfolio.css" />
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="portfolio.css?v=13" />
+    <script defer src="portfolio-checks.js"></script>
+    <script defer src="portfolio.js?v=13"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to work</a>
@@ -104,9 +105,154 @@
         <div>Dallas, Texas</div>
       </div>
       <section id="work" class="wrap">
+        <section id="guardrails" aria-labelledby="guardrails-heading">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Interactive portfolio</div>
+              <h2 id="guardrails-heading">Test the guardrails</h2>
+              <p>
+                Run three simulations in your browser. Open any demo to try a
+                different decision.
+              </p>
+            </div>
+            <button
+              id="run-checks"
+              hidden
+              type="button"
+              aria-expanded="false"
+              aria-controls="check-results"
+              class="button"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M3 2v12l11-6z" fill="currentColor" />
+              </svg>
+              <span>Run all three checks</span>
+            </button>
+          </div>
+          <div id="check-results" hidden>
+            <div>
+              <strong
+                id="check-summary"
+                role="status"
+                aria-live="polite"
+              ></strong
+              ><button id="hide-results" type="button">Hide results</button>
+            </div>
+            <ul></ul>
+          </div>
+          <div class="labs">
+            <article id="groundtruth">
+              <a
+                href="projects/groundtruth/index.html"
+                aria-label="Open GroundTruth demo"
+                class="preview"
+              >
+                <img
+                  src="assets/groundtruth.jpg"
+                  width="1380"
+                  height="978"
+                  alt="GroundTruth interface"
+                  loading="lazy"
+                />
+              </a>
+              <div class="copy">
+                <div class="category">Knowledge reliability</div>
+                <h3>GroundTruth</h3>
+                <p>
+                  Two policies disagree about guest access. Resolve the
+                  conflict, then try a stricter freshness rule and count missed
+                  cases across 16 examples.
+                </p>
+                <div class="links">
+                  <a class="button" href="projects/groundtruth/index.html"
+                    >Open GroundTruth</a
+                  >
+                  <a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/groundtruth"
+                    aria-label="View source for GroundTruth"
+                    >View source</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article id="agentops">
+              <a
+                href="projects/agentops/index.html"
+                aria-label="Open AgentOps demo"
+                class="preview"
+              >
+                <img
+                  src="assets/agentops.jpg"
+                  width="1380"
+                  height="978"
+                  alt="AgentOps interface"
+                  loading="lazy"
+                />
+              </a>
+              <div class="copy">
+                <div class="category">Multi-agent coordination</div>
+                <h3>AgentOps</h3>
+                <p>
+                  Two agents want to edit the same checkout file. Recover an
+                  interrupted draft, hand it off and see what happens when the
+                  first agent tries to write again.
+                </p>
+                <div class="links">
+                  <a class="button" href="projects/agentops/index.html"
+                    >Open AgentOps</a
+                  >
+                  <a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/agentops"
+                    aria-label="View source for AgentOps"
+                    >View source</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article id="morrow">
+              <a
+                href="projects/morrow/index.html"
+                aria-label="Open Morrow demo"
+                class="preview"
+              >
+                <img
+                  src="assets/morrow.jpg"
+                  width="1380"
+                  height="978"
+                  alt="Morrow interface"
+                  loading="lazy"
+                />
+              </a>
+              <div class="copy">
+                <div class="category">Consumer agents</div>
+                <h3>Morrow</h3>
+                <p>
+                  Three friends plan a $48 canoe rental. Withdraw one approval
+                  just before booking and see which parts of the day can still
+                  go ahead.
+                </p>
+                <div class="links">
+                  <a class="button" href="projects/morrow/index.html"
+                    >Open Morrow</a
+                  >
+                  <a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/morrow"
+                    aria-label="View source for Morrow"
+                    >View source</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
         <div class="section-head">
           <div>
-            <div class="eyebrow">Interactive portfolio</div>
+            <div class="eyebrow">More work</div>
             <h2>Selected projects</h2>
           </div>
           <p>Each demo starts with sample data. No account needed.</p>
