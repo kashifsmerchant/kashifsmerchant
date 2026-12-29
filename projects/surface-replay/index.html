@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Surface Replay · Kashif Merchant</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="reference.js"></script>
+    <script defer src="geometry.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html" class="home"><b>KM</b> Kashif Merchant</a
+        ><span>COMPUTER VISION &nbsp; / &nbsp; INTERACTIVE STUDY</span>
+      </header>
+      <section class="intro">
+        <div>
+          <h1>Surface Replay</h1>
+          <p>
+            How much facial movement comes from the camera angle? Try a
+            synthetic mesh.
+          </p>
+        </div>
+        <button id="play">▶ &nbsp; Play all four</button>
+      </section>
+      <div class="layout">
+        <section class="stage" aria-label="3D surface viewer">
+          <div class="hud">
+            <span id="hud" role="status">Synthetic mesh</span
+            ><button id="reset">↺ &nbsp; Reset view</button>
+          </div>
+          <canvas
+            id="mesh"
+            tabindex="0"
+            aria-label="3D face mesh. Drag to rotate or use arrow keys."
+          ></canvas>
+          <div class="legend">
+            <span>Still</span>
+            <div></div>
+            <span>10%+</span>
+          </div>
+          <div class="tools">
+            <div class="seg" id="mode">
+              <button>Raw</button><button aria-pressed="true">Aligned</button
+              ><button>Wire</button>
+            </div>
+            <span>Drag to rotate</span>
+          </div>
+        </section>
+        <section class="controls">
+          <div class="label">01 &nbsp; / &nbsp; Choose a test</div>
+          <div id="cases"></div>
+          <div id="detail"></div>
+          <label for="time"
+            >Motion <span id="pct" aria-hidden="true"></span
+          ></label>
+          <input type="range" min="0" max="100" value="100" id="time" />
+          <hr />
+          <div class="label">02 &nbsp; / &nbsp; Compare movement</div>
+          <div class="metrics">
+            <div>Before alignment<strong id="raw"></strong></div>
+            <div>After alignment<strong id="corrected"></strong></div>
+          </div>
+          <div class="sub">RMS displacement as a share of outer eye span</div>
+          <div id="rows"></div>
+          <div id="state" role="status"></div>
+        </section>
+      </div>
+      <details>
+        <summary>How the comparison works</summary>
+        <p>
+          The viewer takes a 468-point reference mesh, applies a scripted
+          expression and rotates it by up to 19.5°. Raw movement includes that
+          rotation. Aligned movement uses the known inverse rotation to isolate
+          the deformation. Colors show the remaining displacement for each
+          point, even in the raw view.
+        </p>
+        <p>
+          The summary is the root mean square of matched point distances,
+          divided by the reference distance between the outer eye corners.
+          Regions use three horizontal bands. Below 90% point coverage the demo
+          withholds the result. That threshold is an illustrative product
+          choice. These controlled tests do not measure performance on
+          photographs.
+        </p>
+      </details>
+      <footer>
+        Reference geometry from
+        <a
+          href="https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj"
+          >MediaPipe</a
+        >
+        · <a href="LICENSE-MEDIAPIPE">Apache 2.0</a>
+      </footer>
+    </main>
+  </body>
+</html>

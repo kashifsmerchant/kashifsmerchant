@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Test a seasonal lawn plan, inspect every date change and save the confirmed reminders to your calendar.">
+  <title>Sage · Lawn planner by Kashif Merchant</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./planner.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 18C1 8 11 6 20 3c1 14-6 17-15 15ZM3 21c3-6 8-9 12-12"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="water" viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/></symbol>
+    <symbol id="notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="path" viewBox="0 0 24 24"><path d="M3 20C3 9 22 12 12 4M12 20C12 13 27 11 14 4M4 6v3m-2-2h4m13 10v4m-2-2h4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <a class="home" href="../../index.html"><span>KM</span>Kashif Merchant</a>
+      <a class="full" href="https://lawn-maintenance.vercel.app/" target="_blank" rel="noreferrer">Open full Sage<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="name">
+        <div class="headline">
+          <div class="kicker">Seasonal lawn planner</div>
+          <h1 id="name">Sage</h1>
+          <p>Turn green-up and frost dates into a calendar of lawn checks.</p>
+        </div>
+        <svg class="scene" aria-hidden="true" viewBox="0 0 690 240" preserveAspectRatio="xMaxYMax meet">
+          <defs>
+            <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f7bd62"/><stop offset="1" stop-color="#ffc879"/></linearGradient>
+            <g id="tree"><path fill="#244833" d="M-2 0V-60H2V0Z"/><path fill="#548356" d="M0-20C-32-20-27-52-21-78-17-99-9-118 0-118S22-87 24-70C28-45 31-19 0-20"/><path fill="#306045" d="M0-118C-11-86-3-48 0-20-34-20-28-55-21-78-15-101-8-118 0-118Z"/><path d="M0-4v-88m0 39 12-12M0-40l-13-13" stroke="#254836" stroke-width="2" fill="none"/></g>
+            <g id="sprig" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M0 0q-5-18-13-25M0 0q0-21 3-35M0 0q6-16 14-21"/></g>
+          </defs>
+          <circle cx="427" cy="109" r="71" fill="url(#sun)"/>
+          <path fill="#d5deac" d="M100 216Q266 89 436 127T690 60V240H100Z"/>
+          <path fill="#a9bf7a" d="M121 240Q395 106 690 128V240Z"/>
+          <use href="#tree" transform="translate(569 141) scale(.74)"/>
+          <use href="#tree" transform="translate(610 136) scale(1.03)"/>
+          <use href="#tree" transform="translate(650 136) scale(.58)"/>
+          <path fill="#7da360" d="M0 240Q197 122 417 172T690 165V240Z"/>
+          <path fill="#557f4b" d="M239 240Q405 143 690 122V240Z"/>
+          <path fill="#c9ce7c" d="M331 240Q432 158 690 134V138Q483 158 411 240ZM453 240Q513 170 690 146V151Q559 173 528 240ZM576 240Q602 181 690 164V173Q631 195 645 240Z"/>
+          <path fill="#386440" d="M30 240Q170 177 292 191T496 240Z"/>
+          <path fill="#244c35" d="M339 240Q540 221 690 184V240Z"/>
+          <use href="#sprig" color="#e5e9b4" transform="translate(289 226) scale(.62)"/>
+          <use href="#sprig" color="#e5e9b4" transform="translate(264 221) scale(.38)"/>
+          <use href="#sprig" color="#7b995b" transform="translate(636 224) scale(1.06)"/>
+          <use href="#sprig" color="#7b995b" transform="translate(601 230) scale(.52)"/>
+          <path d="M276 64q7-6 14 2 4-9 14-7m-55 22q6-4 11 1 4-6 10-5" stroke="#3e6549" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </section>
+
+      <div class="workspace">
+        <section class="settings" aria-labelledby="settings-title">
+          <div class="hrow"><h2 id="settings-title">Your season</h2><button type="button" id="reset" class="plain">Reset sample</button></div>
+          <form id="profile" novalidate>
+            <fieldset>
+              <legend>Grass type</legend>
+              <div class="segments">
+                <label><input type="radio" name="turf" value="warm" checked><span>Warm season</span></label>
+                <label><input type="radio" name="turf" value="cool"><span>Cool season</span></label>
+              </div>
+            </fieldset>
+            <div class="dates">
+              <label>Green-up<input id="start" type="date" aria-describedby="problem" min="2000-01-01" max="2099-12-31" required></label>
+              <label>First frost<input id="frost" type="date" aria-describedby="problem" min="2000-01-01" max="2099-12-31" required></label>
+            </div>
+            <label>Soil moisture check
+              <select id="interval">
+                <option value="14">Every 2 weeks</option>
+                <option value="21">Every 3 weeks</option>
+                <option value="28">Every 4 weeks</option>
+              </select>
+            </label>
+            <div class="hint">
+              <svg aria-hidden="true"><use href="#leaf"/></svg>
+              <p id="rule"></p>
+            </div>
+            <div id="problem" role="alert" hidden></div>
+            <button class="primary wide" id="preview" type="submit">Preview changes<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="plain" id="cancel" type="button" hidden>Restore confirmed dates</button>
+          </form>
+          <div class="scenario">
+            <h3>Try a scenario</h3>
+            <div><button id="later" type="button">Later green-up <span>+14 days</span></button>
+              <button id="earlier" type="button">Earlier frost <span>−14 days</span></button></div>
+          </div>
+          <p class="subtle">Try these sample dates or enter your own. Edits last until you reload the page.</p>
+        </section>
+        <section id="schedule" aria-labelledby="schedule-title">
+          <div class="hrow">
+            <div><div id="state" class="kicker"></div>
+              <h2 id="schedule-title" tabindex="-1"></h2></div>
+            <button id="export" type="button"><svg aria-hidden="true"><use href="#download"/></svg>Save calendar</button>
+          </div>
+          <div class="hrow summary">
+            <p id="summary"></p><button id="undo" class="plain" hidden type="button">Undo change</button>
+          </div>
+          <div id="review" hidden>
+            <div><h3 id="reviewTitle" tabindex="-1">Review your changes</h3><p id="diff"></p></div>
+            <div class="actions">
+              <button id="discard" type="button">Discard</button>
+              <button id="confirm" class="primary" type="button"><svg aria-hidden="true"><use href="#check"/></svg>Confirm plan</button>
+            </div>
+          </div>
+          <div id="notice" role="status"></div>
+          <nav id="months" aria-label="Filter by month"></nav>
+          <div id="events"></div>
+          <p class="subtle" id="footnote">Each reminder opens to explain the date. Calendar files contain the entire confirmed plan.</p>
+        </section>
+      </div>
+      <details class="method">
+        <summary>How Sage calculates the dates <svg aria-hidden="true"><use href="#expand"/></svg></summary>
+        <div class="methods">
+          <div><h3>Warm season</h3><p>From green-up, check growth on day 14, compare photos on day 42 and inspect high-traffic areas on day 60.</p></div>
+          <div><h3>Cool season</h3><p>Check growth 7 days after green-up. Count back from first frost for the traffic check at 75 days and photos at 42 days.</p></div>
+          <div><h3>Both plans</h3><p>Take a starting photo at green-up. Repeat moisture checks at the chosen interval until the final week. Review the season 7 days before frost.</p></div>
+        </div>
+        <p>These sample rules schedule observations. They use the dates you enter, without weather or location data. Use local guidance for lawn care. Plans can span 90 to 365 days and cross New Year.</p>
+      </details>
+      <noscript>Enable JavaScript to calculate a season and export a calendar.</noscript>
+    </main>
+    <footer><span>Sage &nbsp; / &nbsp; Kashif Merchant</span><span>Local demo · No sign-in</span></footer>
+  </div>
+</body>
+</html>

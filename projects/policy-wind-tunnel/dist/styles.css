@@ -100,7 +100,7 @@ small { font-size: .8125rem; }
 .status-message { min-height: 26px; padding: 5px 0; margin-bottom: 17px; font-size: .875rem; color: #69767f; }
 .status-message:empty { display: none; }
 .status-message.error { color: var(--red); }
-.scenario-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.scenario-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .scenario-field { display: flex; gap: 12px; align-items: center; }
 .scenario-field > span { font-size: .875rem; color: var(--muted); }
 .scenario-actions { display: flex; align-items: center; gap: 3px; }

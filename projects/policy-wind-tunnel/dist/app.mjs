@@ -18,6 +18,21 @@ let history = [];
 let referenceRun;
 let lastElapsed = 0;
 let dirty = false;
+let importedCases = false;
+let importFailed = false;
+let comparedAt;
+const replayPrompt = $('replay-output').firstElementChild.cloneNode(true);
+
+function clearReplay() {
+  $('replay-output').replaceChildren(replayPrompt.cloneNode(true));
+}
+
+function showComparisonSource() {
+  const source = importedCases ? 'Local file' : 'Example cases · ' + SCENARIOS.find(s => s.id === scenario).name;
+  const notice = importFailed ? 'Import failed. Showing the previous data. ' : '';
+  const pending = dirty ? ' · Settings changed. Results are out of date.' : '';
+  $('comparison-source').textContent = notice + source + ' · Last compared ' + comparedAt.toLocaleString() + pending;
+}
 
 function status(message, error = false) {
   $('status-message').textContent = message;
@@ -44,6 +59,8 @@ function updatePolicySummary() {
 
 function markDirty() {
   dirty = true;
+  clearReplay();
+  showComparisonSource();
   updatePolicySummary();
   status('Settings changed. Run comparison to update the results.');
 }
@@ -113,6 +130,9 @@ function runComparison(title='Policy comparison', remember=true) {
     lastElapsed = performance.now()-start;
     suite = next;
     dirty = false;
+    comparedAt = new Date();
+    showComparisonSource();
+    clearReplay();
     if(!referenceRun) referenceRun = clone(suite);
     renderMetrics();renderTable();renderDetail();updateReplayOptions();
     if(remember) addHistory({title,description:`${suite.summary.total} cases · ${suite.summary.mismatches} disagreements · ${suite.summary.regressions} historical regressions`,snapshot:clone(suite)});
@@ -153,6 +173,7 @@ function renderReplay() {
 }
 
 function resetScenario(id='returns') {
+  importedCases=false;importFailed=false;
   scenario=id;cases=createFixtures(id);profiles=clone(DEFAULT_IMPLEMENTATIONS);selectedId=cases[0].id;referenceRun=null;
   $('scenario-select').value=id;$('case-search').value='';$('filter-select').value='all';
   setPolicy(PRESETS[id]);renderProfiles();runComparison('Reference scenario');
@@ -171,9 +192,11 @@ $('results-body').addEventListener('click',event=>{const row=event.target.closes
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
 $('detail-panel').addEventListener('click',event=>{const b=event.target.closest('[data-open-replay]');if(!b)return;$('replay-case').value=b.dataset.openReplay;const row=suite.results.find(r=>r.record.id===b.dataset.openReplay);$('replay-system').value=row?.mismatches[0]??'agent';setView('replay');renderReplay();});
 $('replay-button').addEventListener('click',renderReplay);
+$('replay-case').addEventListener('change',clearReplay);
+$('replay-system').addEventListener('change',clearReplay);
 $('replay-output').addEventListener('click',event=>{const b=event.target.closest('[data-replay-fix],[data-replay-naive]');if(!b)return;const system=b.dataset.replayFix??b.dataset.replayNaive;profiles[system]={mode:'proposed',respectEffectiveDate:!!b.dataset.replayFix};renderProfiles();runComparison(b.dataset.replayFix?'Date-aware repair':'Latest-policy experiment');renderReplay();});
 $('history-list').addEventListener('click',event=>{const b=event.target.closest('[data-load-run]');if(!b)return;const entry=history.find(h=>h.id===b.dataset.loadRun);if(entry?.snapshot){referenceRun=clone(entry.snapshot);status(`Replay baseline set to ${entry.title}. Recorded facts and decisions are frozen.`);renderReplay();}});
-$('clear-history-button').addEventListener('click',()=>{history=[];referenceRun=clone(suite);renderHistory();status('Session history cleared. The current comparison is the replay baseline.');});
+$('clear-history-button').addEventListener('click',()=>{history=[];referenceRun=clone(suite);clearReplay();renderHistory();status('Session history cleared. The current comparison is the replay baseline.');});
 $('import-button').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',async event=>{
   const file=event.target.files?.[0];if(!file)return;
@@ -181,9 +204,10 @@ $('import-file').addEventListener('change',async event=>{
     if(file.size>2*1024*1024)throw new Error('Choose a file smaller than 2 MB.');
     const imported=parseCaseFile(await file.text(),file.name);
     const next=evaluateSuite(imported,readPolicy(),profiles);
+    importedCases=true;importFailed=false;
     cases=imported;selectedId=cases[0].id;referenceRun=clone(next);$('case-search').value='';$('filter-select').value='all';
     runComparison('Imported case review');status(`Imported ${cases.length} cases. Evaluation stays in this browser. ${suite.summary.unknown} cases need more evidence.`);
-  }catch(error){status(`Import failed: ${error.message}`,true);}finally{event.target.value='';}
+  }catch(error){importFailed=true;showComparisonSource();status(`Import failed: ${error.message}`,true);}finally{event.target.value='';}
 });
 $('export-button').addEventListener('click',()=>{
   if(dirty&&!runComparison())return;

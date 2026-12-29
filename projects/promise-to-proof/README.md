@@ -2,7 +2,7 @@
 
 A case can be marked resolved while the corrected invoice is still a draft. Promise-to-Proof lets a service owner follow a commitment from the original promise to the exact document, access grant, and delivery receipt that fulfill it.
 
-[Open the demo](https://promise-to-proof-kashif.ksm5351.chatgpt.site) · [Project portfolio](https://policy-wind-tunnel-kashif.ksm5351.chatgpt.site/about)
+[Open the demo](https://kashifsmerchant.github.io/kashifsmerchant/projects/promise-to-proof/dist/) · [Project portfolio](https://kashifsmerchant.github.io/kashifsmerchant/)
 
 ## Try two cases
 

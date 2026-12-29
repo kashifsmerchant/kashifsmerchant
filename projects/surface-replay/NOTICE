@@ -1,0 +1,5 @@
+MediaPipe canonical face model
+Copyright The MediaPipe Authors
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Apache License 2.0 (see LICENSE-MEDIAPIPE)
+The mesh in reference.js is a conversion to zero-based triangle indices and XYZ vertex coordinates. UV coordinates have been omitted. The viewer applies its own procedural transformations.
