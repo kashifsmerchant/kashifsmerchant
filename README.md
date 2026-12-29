@@ -1,6 +1,6 @@
 <a href="https://kashifsmerchant.github.io/kashifsmerchant/"><img src="assets/banner.svg" width="100%" alt="Kashif Merchant · AI Product Leader"></a>
 
-[**Interactive portfolio**](https://kashifsmerchant.github.io/kashifsmerchant/) &nbsp; · &nbsp; [Career & case studies](https://kashifmerchant.com/portfolio) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/kashifsmerchant/) &nbsp; · &nbsp; Dallas, TX
+[**Interactive portfolio**](https://kashifsmerchant.github.io/kashifsmerchant/) &nbsp; · &nbsp; [Career & case studies](https://kashifmerchant.com/portfolio) &nbsp; · &nbsp; [Résumé](https://kashifmerchant.com/resume.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/kashifsmerchant/) &nbsp; · &nbsp; Dallas, TX
 
 I lead teams building AI assistants for enterprise workflows. In **12+ years in product**, I’ve helped bring **15+ AI and machine learning products** to production across **five industries**.
 
