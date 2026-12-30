@@ -1,0 +1,11 @@
+BRIAR SYSTEMS AND LANTERN WORKS | Software subscription
+This agreement takes effect on January 1, 2027. The initial term expires on December 31, 2027.
+Payment terms are Net 15 from receipt of an undisputed invoice.
+The subscription automatically renews for one year unless Buyer gives 90 days’ written notice before expiry.
+Either party may terminate for material breach after a 30-day cure period.
+Supplier must notify Buyer of a security incident within 72 hours of discovery.
+Buyer accepts unlimited liability for third-party claims.
+Supplier may assign this agreement without consent.
+Supplier must delete customer data following cancellation.
+This agreement is governed by the laws of Oregon.
+Supplier must deliver the rollout plan no later than February 15, 2027.

@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-c4c2482a6c24f1e75dae47158011356f'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Contract Navigator · Review</title>
+<style>
+:root{--ink:#112e32;--deep:#10272e;--mint:#afe2d4;--teal:#096c60;--dim:#53686a;--bg:#f7f8f5;--edge:#d9e2dd;--warm:#ff9e75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{max-width:1280px;padding-inline:clamp(15px,4vw,64px);margin:auto}
+header{background:var(--deep);color:white}
+.row,.nav,.brand,.filters,.actions,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.nav{justify-content:space-between}
+.nav{min-height:74px;padding-block:15px;border-bottom:1px solid #395157}
+.brand{font-weight:650;font-size:18px;letter-spacing:-.04em;gap:9px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:11px 0}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.04em;margin:10px 0 8px}
+.hero{padding-block:30px 35px}
+.hero p{color:#c1d4d3}
+.tag,time{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+header .tag{color:var(--mint)}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid var(--edge);border-radius:9px;padding:10px 12px;min-width:0;min-height:42px}
+button,a,select{cursor:pointer;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #d77739;outline-offset:3px}
+#save{background:var(--warm);color:var(--deep);border:none;padding:10px 16px}
+#save:hover{background:#ffb491}
+#tracker{background:#1b3d40;border:1px solid #3b5b5b;border-radius:13px;padding:16px 22px;width:235px}
+#tracker strong{font-weight:620;letter-spacing:-.03em}
+progress{display:block;margin-top:10px;accent-color:var(--mint);width:100%;height:8px;background:#365459;border:none}
+progress::-webkit-progress-bar{background:#365459}
+progress::-webkit-progress-value{background:var(--mint)}
+nav{display:flex;gap:clamp(10px,3vw,38px);border-bottom:1px solid var(--edge);flex-wrap:wrap;margin-bottom:20px}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:18px 0;background:transparent;color:var(--dim)}
+nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+nav b{border-radius:6px;background:#e6ebe7;margin-left:5px;padding:3px 7px;font-size:12px}
+nav [aria-pressed=true] b{background:#d2eee6}
+#notices{text-align:left;background:#fff1df;color:#7c451d;padding:13px 17px;border-radius:10px;margin-bottom:17px}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.filters{gap:8px;margin:0 0 12px;flex-wrap:nowrap}
+.filters input{flex:1;width:100%;font-size:14px}
+.filters select{max-width:48%}
+[hidden]{display:none!important}
+#list{display:grid;gap:8px}
+.item{text-align:left;display:block;width:100%;padding:15px 17px;background:white}
+.item[aria-current=true]{background:#eaf7f2;border-color:var(--teal);box-shadow:inset 4px 0 var(--teal)}
+.item strong{display:block;font-size:16px;letter-spacing:-.02em;margin-bottom:6px}
+.item p{font-size:13px;color:var(--dim);font-weight:460}
+.severity{background:#edf0ef;color:#445d60;display:inline-block;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:650;text-transform:capitalize}
+.high{background:#ffdfd1;color:#942e07}
+.medium{background:#f9edcb;color:#76500b}
+.low{background:#e2f2eb;color:var(--teal)}
+#pager{padding-top:12px}
+#detail{border:1px solid var(--edge);border-radius:15px;padding:clamp(18px,2.5vw,32px);background:white;scroll-margin-top:16px}
+#detail p{color:var(--dim)}
+#detail:focus{outline:none}
+blockquote{margin:20px 0 10px;padding:17px 19px;border-left:3px solid var(--teal);background:#f3f7f3;white-space:pre-wrap;border-radius:0 9px 9px 0;font:18px/1.5 Georgia,serif}
+blockquote span{display:block;margin-bottom:6px}
+.before{border-color:#bd5c3d;background:#fff5ed}
+.before .tag{color:#9d442a}
+.status{margin-top:23px;padding-top:18px;border-top:1px solid var(--edge);align-items:stretch;flex-direction:column}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+textarea{min-height:72px;resize:vertical;font-weight:400}
+.hint,footer{font-size:13px;color:var(--dim)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{border-top:1px solid var(--edge);padding-block:26px 35px;margin-top:28px}
+footer p{max-width:750px;margin-top:10px}
+#back{display:none}
+@media(max-width:840px){
+.grid{grid-template-columns:1fr}
+#back{display:inline-block;margin-bottom:16px}
+#tracker{width:100%}
+.hero{padding-block:18px}
+nav{column-gap:16px;row-gap:0}
+nav button{padding:12px 0}
+}
+@media(max-width:500px){
+.nav .tag{display:none}
+.brand{font-size:16px}
+.brand svg{width:22px}
+#save{font-size:13px;padding:8px 10px}
+nav{display:grid;grid-template-columns:1fr 1fr}
+.item{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="nav">
+<div class="brand"><svg width="32" height="35" viewBox="0 0 32 35" aria-hidden="true">
+<path fill="#a8e4d5" d="M1 8h17v25H1z"/>
+<path fill="#fff" stroke="#10272e" stroke-width="2" d="M7 1h17l7 7v21H7z"/>
+<path fill="none" stroke="#096c60" stroke-width="2" d="M12 9h7M12 14h13M12 19h7"/>
+<path stroke="#ff976c" stroke-width="3" d="m19 23 4 4 7-9" fill="none"/></svg>Contract Navigator</div>
+<div class="actions"><span class="tag">Local review</span><button id="save">Export notes ↓</button></div>
+</div>
+<div class="hero row">
+<div><span class="tag" id="context"></span><h1 id="title"></h1><p id="policy"></p></div>
+<div id="tracker"><strong id="progressText" aria-live="polite"></strong><progress id="progress" aria-label="Findings assessed"></progress></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<nav id="tabs" aria-label="Review sections"></nav>
+<details id="notices" hidden><summary id="warnings"></summary><ul id="warningList"></ul></details>
+<div class="grid">
+<div>
+<div class="filters">
+<input id="search" placeholder="Search topics and evidence" aria-label="Search current section" type="search">
+<select id="severity" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+</div>
+<div id="list"></div>
+<div id="pager" class="row"><button id="prev">Previous</button><span id="pages" class="hint"></span><button id="next">Next</button></div>
+</div>
+<section id="detail" tabindex="-1" aria-label="Review details"></section>
+</div>
+<noscript>This interactive report needs JavaScript. Open the CSV registers for a text-based review.</noscript>
+<footer>
+<div class="actions" id="registers">
+<a href="data:application/octet-stream;base64,77u/c2V2ZXJpdHksdG9waWMsb3duZXIscmVhc29uLGZpbmRpbmcsZXZpZGVuY2UNCm1lZGl1bSxSZW5ld2FsIGFuZCBub3RpY2UsUHJvY3VyZW1lbnQsbGFuZ3VhZ2UsUmV2aWV3IGZsYWdnZWQgbGFuZ3VhZ2Ug4oCUIGF1dG9tYXRpY2FsbHkgcmVuZXdzLEUwMDQgwrcgTGluZSA0DQo=" download="risks.csv">Findings</a><a href="data:application/octet-stream;base64,77u/dG9waWMsb3duZXIscmVmZXJlbmNlLHF1b3RlLG1ldHJpYyxvYnNlcnZhdGlvbnMNCkNvbnRyYWN0IHRlcm0sTGVnYWwsRTAwMiDCtyBMaW5lIDIsIlRoaXMgYWdyZWVtZW50IHRha2VzIGVmZmVjdCBvbiBKYW51YXJ5IDEsIDIwMjcuIFRoZSBpbml0aWFsIHRlcm0gZXhwaXJlcyBvbiBEZWNlbWJlciAzMSwgMjAyNy4iLCwNCkludm9pY2UgcGF5bWVudCxGaW5hbmNlLEUwMDMgwrcgTGluZSAzLFBheW1lbnQgdGVybXMgYXJlIE5ldCA0NSBmcm9tIHJlY2VpcHQgb2YgYW4gdW5kaXNwdXRlZCBpbnZvaWNlLixwYXltZW50X2RheXMsTmV0IDQ1DQpSZW5ld2FsIGFuZCBub3RpY2UsUHJvY3VyZW1lbnQsRTAwNCDCtyBMaW5lIDQsVGhlIHN1YnNjcmlwdGlvbiBhdXRvbWF0aWNhbGx5IHJlbmV3cyBmb3Igb25lIHllYXIgdW5sZXNzIEJ1eWVyIGdpdmVzIDMwIGRheXPigJkgd3JpdHRlbiBub3RpY2UgYmVmb3JlIGV4cGlyeS4sbm90aWNlX2RheXMsMzAgZGF5c+KAmSB3cml0dGVuIG5vdGljZQ0KVGVybWluYXRpb24sTGVnYWwsRTAwNSDCtyBMaW5lIDUsRWl0aGVyIHBhcnR5IG1heSB0ZXJtaW5hdGUgZm9yIG1hdGVyaWFsIGJyZWFjaCBhZnRlciBhIDMwLWRheSBjdXJlIHBlcmlvZC4sLA0KSW5jaWRlbnQgcmVwb3J0aW5nLFNlY3VyaXR5LEUwMDYgwrcgTGluZSA2LFN1cHBsaWVyIG11c3Qgbm90aWZ5IEJ1eWVyIG9mIGEgc2VjdXJpdHkgaW5jaWRlbnQgd2l0aGluIDI0IGhvdXJzIG9mIGRpc2NvdmVyeS4saW5jaWRlbnRfaG91cnMsd2l0aGluIDI0IGhvdXJzDQpMaWFiaWxpdHkgbGltaXRzLExlZ2FsLEUwMDcgwrcgTGluZSA3LEJ1eWVyIGxpYWJpbGl0eSBpcyBsaW1pdGVkIHRvIHRoZSBwcmlvciB0d2VsdmUgbW9udGhzIG9mIGZlZXMuLCwNCkdvdmVybmluZyBsYXcsTGVnYWwsRTAxMCDCtyBMaW5lIDEwLFRoaXMgYWdyZWVtZW50IGlzIGdvdmVybmVkIGJ5IHRoZSBsYXdzIG9mIE9yZWdvbi4sLA0KQXNzaWdubWVudCxMZWdhbCxFMDA4IMK3IExpbmUgOCxTdXBwbGllciBtYXkgYXNzaWduIHRoaXMgYWdyZWVtZW50IHdpdGggcHJpb3Igd3JpdHRlbiBjb25zZW50LiwsDQpEYXRhIGhhbmRsaW5nLFByaXZhY3ksRTAwOSDCtyBMaW5lIDksU3VwcGxpZXIgbXVzdCBkZWxldGUgY3VzdG9tZXIgZGF0YSBmb2xsb3dpbmcgY2FuY2VsbGF0aW9uLiwsDQo=" download="clauses.csv">Clause register</a>
+<a href="data:application/octet-stream;base64,77u/ZGF0ZSxldmVudCx0eXBlLGV2aWRlbmNlLGJhc2lzDQoyMDI3LTAxLTAxLEVmZmVjdGl2ZSBkYXRlLHN0YXJ0LEUwMDIgwrcgTGluZSAyLCJKYW51YXJ5IDEsIDIwMjciDQoyMDI3LTAxLTMwLEV4cGxpY2l0IGRlYWRsaW5lLGR1ZSxFMDExIMK3IExpbmUgMTEsIkphbnVhcnkgMzAsIDIwMjciDQoyMDI3LTEyLTAxLFJldmlldyBub24tcmVuZXdhbCBub3RpY2UsZGVyaXZlZCxFMDAyIMK3IExpbmUgMiB8IEUwMDQgwrcgTGluZSA0LDIwMjctMTItMzEgbWludXMgMzAgY2FsZW5kYXIgZGF5cy4gQ29uZmlybSBub3RpY2UgYW5kIHJlY2VpcHQgdGVybXMuDQoyMDI3LTEyLTMxLFRlcm0gZW5kLGVuZCxFMDAyIMK3IExpbmUgMiwiRGVjZW1iZXIgMzEsIDIwMjciDQo=" download="dates.csv">Dates</a><a href="data:application/octet-stream;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0NvbnRyYWN0IE5hdmlnYXRvci8vUmV2aWV3Ly9FTg0KQ0FMU0NBTEU6R1JFR09SSUFODQpCRUdJTjpWRVZFTlQNClVJRDo4NTAwOGM4OTM0MWQ5NmY3MzE0YmYwY2NlZmMxMTcyNkBjb250cmFjdC1uYXZpZ2F0b3IubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzBUMDgxODA5Wg0KRFRTVEFSVDtWQUxVRT1EQVRFOjIwMjcwMTAxDQpTVU1NQVJZOkNoZWNrIGVmZmVjdGl2ZSBkYXRlDQpDTEFTUzpQUklWQVRFDQpUUkFOU1A6VFJBTlNQQVJFTlQNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOjk0YWE1MmIxNTk1NDM5OWJhNTJjZjMxMmIzODcyYTEwQGNvbnRyYWN0LW5hdmlnYXRvci5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMFQwODE4MDlaDQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNzAxMzANClNVTU1BUlk6Q2hlY2sgZXhwbGljaXQgZGVhZGxpbmUNCkNMQVNTOlBSSVZBVEUNClRSQU5TUDpUUkFOU1BBUkVOVA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6NjUyYmYwNGRkMjc2OTRjYmExZjJjMzgyZTM5NGRjMjBAY29udHJhY3QtbmF2aWdhdG9yLmxvY2FsDQpEVFNUQU1QOjIwMjYxMjMwVDA4MTgwOVoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MTIwMQ0KU1VNTUFSWTpSZXZpZXcgbm9uLXJlbmV3YWwgbm90aWNlDQpDTEFTUzpQUklWQVRFDQpUUkFOU1A6VFJBTlNQQVJFTlQNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOjU4MmQ4NGFkMTNhMjdlN2FiZDE3NDQyM2ZkY2E4YmMzQGNvbnRyYWN0LW5hdmlnYXRvci5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMFQwODE4MDlaDQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNzEyMzENClNVTU1BUlk6Q2hlY2sgdGVybSBlbmQNCkNMQVNTOlBSSVZBVEUNClRSQU5TUDpUUkFOU1BBUkVOVA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K" download="calendar.ics">Calendar</a><a href="data:application/octet-stream;base64,ewogICJyZXZpZXciOiB7CiAgICAic2NoZW1hIjogMSwKICAgICJzb3VyY2UiOiB7CiAgICAgICJuYW1lIjogImFtZW5kbWVudC50eHQiLAogICAgICAic2hhMjU2IjogIjgxMjkxY2I0ZmY5ZWQ2ODkyNDg3ZTQ5YTZhYzk0ZDI4ZDEzZWI1NmJhNDMxNDYwZTRkODBmM2QzMGM1OTBmOTgiCiAgICB9LAogICAgInBvbGljeSI6ICJCdXllciByZXZpZXcgwrcgc29mdHdhcmUgYW5kIHNlcnZpY2VzIiwKICAgICJwb2xpY3lfc2hhMjU2IjogIjg5MzUxMTNlYzI5ZTliMzk4OWI2OWZjYjNjNzk3YmJiOGQ1NDk3OTU4ODgyOThlMjdkMTY3OGQwMTE0YTc4YjAiLAogICAgImlzc3VlcyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJyZW5ld2FsIiwKICAgICAgICAidGl0bGUiOiAiUmVuZXdhbCBhbmQgbm90aWNlIiwKICAgICAgICAib3duZXIiOiAiUHJvY3VyZW1lbnQiLAogICAgICAgICJyZWFzb24iOiAibGFuZ3VhZ2UiLAogICAgICAgICJtZXNzYWdlIjogIlJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCBhdXRvbWF0aWNhbGx5IHJlbmV3cyIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDQiCiAgICAgICAgXSwKICAgICAgICAic2V2ZXJpdHkiOiAibWVkaXVtIgogICAgICB9CiAgICBdLAogICAgImNsYXVzZXMiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAidGVybSIsCiAgICAgICAgInRpdGxlIjogIkNvbnRyYWN0IHRlcm0iLAogICAgICAgICJvd25lciI6ICJMZWdhbCIsCiAgICAgICAgIm1ldHJpYyI6IG51bGwsCiAgICAgICAgIm1hdGNoZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJldmlkZW5jZSI6ICJFMDAyIiwKICAgICAgICAgICAgImZsYWdzIjogW10sCiAgICAgICAgICAgICJtZWFzdXJlbWVudHMiOiBbXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJwYXltZW50IiwKICAgICAgICAidGl0bGUiOiAiSW52b2ljZSBwYXltZW50IiwKICAgICAgICAib3duZXIiOiAiRmluYW5jZSIsCiAgICAgICAgIm1ldHJpYyI6ICJwYXltZW50X2RheXMiLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwMyIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJ2YWx1ZSI6IDQ1LAogICAgICAgICAgICAgICAgInVuaXQiOiAiZGF5cyIsCiAgICAgICAgICAgICAgICAicGhyYXNlIjogIk5ldCA0NSIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAicmVuZXdhbCIsCiAgICAgICAgInRpdGxlIjogIlJlbmV3YWwgYW5kIG5vdGljZSIsCiAgICAgICAgIm93bmVyIjogIlByb2N1cmVtZW50IiwKICAgICAgICAibWV0cmljIjogIm5vdGljZV9kYXlzIiwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMDQiLAogICAgICAgICAgICAiZmxhZ3MiOiBbCiAgICAgICAgICAgICAgImF1dG9tYXRpY2FsbHkgcmVuZXdzIgogICAgICAgICAgICBdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJ2YWx1ZSI6IDMwLAogICAgICAgICAgICAgICAgInVuaXQiOiAiZGF5cyIsCiAgICAgICAgICAgICAgICAicGhyYXNlIjogIjMwIGRheXPigJkgd3JpdHRlbiBub3RpY2UiCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInRlcm1pbmF0aW9uIiwKICAgICAgICAidGl0bGUiOiAiVGVybWluYXRpb24iLAogICAgICAgICJvd25lciI6ICJMZWdhbCIsCiAgICAgICAgIm1ldHJpYyI6IG51bGwsCiAgICAgICAgIm1hdGNoZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJldmlkZW5jZSI6ICJFMDA1IiwKICAgICAgICAgICAgImZsYWdzIjogW10sCiAgICAgICAgICAgICJtZWFzdXJlbWVudHMiOiBbXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJpbmNpZGVudCIsCiAgICAgICAgInRpdGxlIjogIkluY2lkZW50IHJlcG9ydGluZyIsCiAgICAgICAgIm93bmVyIjogIlNlY3VyaXR5IiwKICAgICAgICAibWV0cmljIjogImluY2lkZW50X2hvdXJzIiwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMDYiLAogICAgICAgICAgICAiZmxhZ3MiOiBbXSwKICAgICAgICAgICAgIm1lYXN1cmVtZW50cyI6IFsKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAidmFsdWUiOiAyNCwKICAgICAgICAgICAgICAgICJ1bml0IjogImhvdXJzIiwKICAgICAgICAgICAgICAgICJwaHJhc2UiOiAid2l0aGluIDI0IGhvdXJzIgogICAgICAgICAgICAgIH0KICAgICAgICAgICAgXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJsaWFiaWxpdHkiLAogICAgICAgICJ0aXRsZSI6ICJMaWFiaWxpdHkgbGltaXRzIiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwNyIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAibGF3IiwKICAgICAgICAidGl0bGUiOiAiR292ZXJuaW5nIGxhdyIsCiAgICAgICAgIm93bmVyIjogIkxlZ2FsIiwKICAgICAgICAibWV0cmljIjogbnVsbCwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMTAiLAogICAgICAgICAgICAiZmxhZ3MiOiBbXSwKICAgICAgICAgICAgIm1lYXN1cmVtZW50cyI6IFtdCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogImFzc2lnbm1lbnQiLAogICAgICAgICJ0aXRsZSI6ICJBc3NpZ25tZW50IiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwOCIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAicHJpdmFjeSIsCiAgICAgICAgInRpdGxlIjogIkRhdGEgaGFuZGxpbmciLAogICAgICAgICJvd25lciI6ICJQcml2YWN5IiwKICAgICAgICAibWV0cmljIjogbnVsbCwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMDkiLAogICAgICAgICAgICAiZmxhZ3MiOiBbXSwKICAgICAgICAgICAgIm1lYXN1cmVtZW50cyI6IFtdCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9CiAgICBdLAogICAgImRhdGVzIjogWwogICAgICB7CiAgICAgICAgImxhYmVsIjogIkVmZmVjdGl2ZSBkYXRlIiwKICAgICAgICAia2luZCI6ICJzdGFydCIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0wMS0wMSIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDIiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiSmFudWFyeSAxLCAyMDI3IgogICAgICB9LAogICAgICB7CiAgICAgICAgImxhYmVsIjogIkV4cGxpY2l0IGRlYWRsaW5lIiwKICAgICAgICAia2luZCI6ICJkdWUiLAogICAgICAgICJkYXRlIjogIjIwMjctMDEtMzAiLAogICAgICAgICJldmlkZW5jZSI6IFsKICAgICAgICAgICJFMDExIgogICAgICAgIF0sCiAgICAgICAgImJhc2lzIjogIkphbnVhcnkgMzAsIDIwMjciCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiUmV2aWV3IG5vbi1yZW5ld2FsIG5vdGljZSIsCiAgICAgICAgImtpbmQiOiAiZGVyaXZlZCIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0xMi0wMSIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDIiLAogICAgICAgICAgIkUwMDQiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiMjAyNy0xMi0zMSBtaW51cyAzMCBjYWxlbmRhciBkYXlzLiBDb25maXJtIG5vdGljZSBhbmQgcmVjZWlwdCB0ZXJtcy4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiVGVybSBlbmQiLAogICAgICAgICJraW5kIjogImVuZCIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0xMi0zMSIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDIiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiRGVjZW1iZXIgMzEsIDIwMjciCiAgICAgIH0KICAgIF0sCiAgICAiZXZpZGVuY2UiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwMSIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgMSIsCiAgICAgICAgInRleHQiOiAiQlJJQVIgU1lTVEVNUyBBTkQgTEFOVEVSTiBXT1JLUyB8IFJldmlzZWQgc29mdHdhcmUgc3Vic2NyaXB0aW9uIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDIiLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDIiLAogICAgICAgICJ0ZXh0IjogIlRoaXMgYWdyZWVtZW50IHRha2VzIGVmZmVjdCBvbiBKYW51YXJ5IDEsIDIwMjcuIFRoZSBpbml0aWFsIHRlcm0gZXhwaXJlcyBvbiBEZWNlbWJlciAzMSwgMjAyNy4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwMyIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgMyIsCiAgICAgICAgInRleHQiOiAiUGF5bWVudCB0ZXJtcyBhcmUgTmV0IDQ1IGZyb20gcmVjZWlwdCBvZiBhbiB1bmRpc3B1dGVkIGludm9pY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDQiLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDQiLAogICAgICAgICJ0ZXh0IjogIlRoZSBzdWJzY3JpcHRpb24gYXV0b21hdGljYWxseSByZW5ld3MgZm9yIG9uZSB5ZWFyIHVubGVzcyBCdXllciBnaXZlcyAzMCBkYXlz4oCZIHdyaXR0ZW4gbm90aWNlIGJlZm9yZSBleHBpcnkuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDUiLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDUiLAogICAgICAgICJ0ZXh0IjogIkVpdGhlciBwYXJ0eSBtYXkgdGVybWluYXRlIGZvciBtYXRlcmlhbCBicmVhY2ggYWZ0ZXIgYSAzMC1kYXkgY3VyZSBwZXJpb2QuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDYiLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDYiLAogICAgICAgICJ0ZXh0IjogIlN1cHBsaWVyIG11c3Qgbm90aWZ5IEJ1eWVyIG9mIGEgc2VjdXJpdHkgaW5jaWRlbnQgd2l0aGluIDI0IGhvdXJzIG9mIGRpc2NvdmVyeS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwNyIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgNyIsCiAgICAgICAgInRleHQiOiAiQnV5ZXIgbGlhYmlsaXR5IGlzIGxpbWl0ZWQgdG8gdGhlIHByaW9yIHR3ZWx2ZSBtb250aHMgb2YgZmVlcy4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwOCIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgOCIsCiAgICAgICAgInRleHQiOiAiU3VwcGxpZXIgbWF5IGFzc2lnbiB0aGlzIGFncmVlbWVudCB3aXRoIHByaW9yIHdyaXR0ZW4gY29uc2VudC4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwOSIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgOSIsCiAgICAgICAgInRleHQiOiAiU3VwcGxpZXIgbXVzdCBkZWxldGUgY3VzdG9tZXIgZGF0YSBmb2xsb3dpbmcgY2FuY2VsbGF0aW9uLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDEwIiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSAxMCIsCiAgICAgICAgInRleHQiOiAiVGhpcyBhZ3JlZW1lbnQgaXMgZ292ZXJuZWQgYnkgdGhlIGxhd3Mgb2YgT3JlZ29uLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDExIiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSAxMSIsCiAgICAgICAgInRleHQiOiAiU3VwcGxpZXIgbXVzdCBkZWxpdmVyIHRoZSByb2xsb3V0IHBsYW4gbm8gbGF0ZXIgdGhhbiBKYW51YXJ5IDMwLCAyMDI3LiIKICAgICAgfQogICAgXSwKICAgICJ3YXJuaW5ncyI6IFtdCiAgfSwKICAiY29tcGFyaXNvbiI6IHsKICAgICJiZWZvcmUiOiB7CiAgICAgICJuYW1lIjogInN1cHBseS50eHQiLAogICAgICAic2hhMjU2IjogIjZhZDU3ODI5YTQxNWJhZmQ4ZDcwNmFlZGI3ZDNkMThiYmQ4ZjRjMTY1ZTgzYTIwNjVlOTM1Y2NkOWUzYWYyOGEiCiAgICB9LAogICAgImFmdGVyIjogewogICAgICAibmFtZSI6ICJhbWVuZG1lbnQudHh0IiwKICAgICAgInNoYTI1NiI6ICI4MTI5MWNiNGZmOWVkNjg5MjQ4N2U0OWE2YWM5NGQyOGQxM2ViNTZiYTQzMTQ2MGU0ZDgwZjNkMzBjNTkwZjk4IgogICAgfSwKICAgICJ0b3BpY3MiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAicGF5bWVudCIsCiAgICAgICAgInRpdGxlIjogIkludm9pY2UgcGF5bWVudCIsCiAgICAgICAgImtpbmQiOiAiY2hhbmdlZCIsCiAgICAgICAgImJlZm9yZSI6IHsKICAgICAgICAgICJ0aXRsZSI6ICJJbnZvaWNlIHBheW1lbnQiLAogICAgICAgICAgInBhc3NhZ2VzIjogWwogICAgICAgICAgICAiUGF5bWVudCB0ZXJtcyBhcmUgTmV0IDE1IGZyb20gcmVjZWlwdCBvZiBhbiB1bmRpc3B1dGVkIGludm9pY2UuIgogICAgICAgICAgXSwKICAgICAgICAgICJpc3N1ZXMiOiBbCiAgICAgICAgICAgICIxNSBkYXlzIGlzIGJlbG93IHRoZSBtaW5pbXVtIG9mIDMwIGRheXMuIgogICAgICAgICAgXQogICAgICAgIH0sCiAgICAgICAgImFmdGVyIjogewogICAgICAgICAgInRpdGxlIjogIkludm9pY2UgcGF5bWVudCIsCiAgICAgICAgICAicGFzc2FnZXMiOiBbCiAgICAgICAgICAgICJQYXltZW50IHRlcm1zIGFyZSBOZXQgNDUgZnJvbSByZWNlaXB0IG9mIGFuIHVuZGlzcHV0ZWQgaW52b2ljZS4iCiAgICAgICAgICBdLAogICAgICAgICAgImlzc3VlcyI6IFtdCiAgICAgICAgfQogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInJlbmV3YWwiLAogICAgICAgICJ0aXRsZSI6ICJSZW5ld2FsIGFuZCBub3RpY2UiLAogICAgICAgICJraW5kIjogImNoYW5nZWQiLAogICAgICAgICJiZWZvcmUiOiB7CiAgICAgICAgICAidGl0bGUiOiAiUmVuZXdhbCBhbmQgbm90aWNlIiwKICAgICAgICAgICJwYXNzYWdlcyI6IFsKICAgICAgICAgICAgIlRoZSBzdWJzY3JpcHRpb24gYXV0b21hdGljYWxseSByZW5ld3MgZm9yIG9uZSB5ZWFyIHVubGVzcyBCdXllciBnaXZlcyA5MCBkYXlz4oCZIHdyaXR0ZW4gbm90aWNlIGJlZm9yZSBleHBpcnkuIgogICAgICAgICAgXSwKICAgICAgICAgICJpc3N1ZXMiOiBbCiAgICAgICAgICAgICJSZXZpZXcgZmxhZ2dlZCBsYW5ndWFnZSDigJQgYXV0b21hdGljYWxseSByZW5ld3MiLAogICAgICAgICAgICAiOTAgZGF5cyBpcyBhYm92ZSB0aGUgbWF4aW11bSBvZiA2MCBkYXlzLiIKICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgICJhZnRlciI6IHsKICAgICAgICAgICJ0aXRsZSI6ICJSZW5ld2FsIGFuZCBub3RpY2UiLAogICAgICAgICAgInBhc3NhZ2VzIjogWwogICAgICAgICAgICAiVGhlIHN1YnNjcmlwdGlvbiBhdXRvbWF0aWNhbGx5IHJlbmV3cyBmb3Igb25lIHllYXIgdW5sZXNzIEJ1eWVyIGdpdmVzIDMwIGRheXPigJkgd3JpdHRlbiBub3RpY2UgYmVmb3JlIGV4cGlyeS4iCiAgICAgICAgICBdLAogICAgICAgICAgImlzc3VlcyI6IFsKICAgICAgICAgICAgIlJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCBhdXRvbWF0aWNhbGx5IHJlbmV3cyIKICAgICAgICAgIF0KICAgICAgICB9CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiaW5jaWRlbnQiLAogICAgICAgICJ0aXRsZSI6ICJJbmNpZGVudCByZXBvcnRpbmciLAogICAgICAgICJraW5kIjogImNoYW5nZWQiLAogICAgICAgICJiZWZvcmUiOiB7CiAgICAgICAgICAidGl0bGUiOiAiSW5jaWRlbnQgcmVwb3J0aW5nIiwKICAgICAgICAgICJwYXNzYWdlcyI6IFsKICAgICAgICAgICAgIlN1cHBsaWVyIG11c3Qgbm90aWZ5IEJ1eWVyIG9mIGEgc2VjdXJpdHkgaW5jaWRlbnQgd2l0aGluIDcyIGhvdXJzIG9mIGRpc2NvdmVyeS4iCiAgICAgICAgICBdLAogICAgICAgICAgImlzc3VlcyI6IFsKICAgICAgICAgICAgIjcyIGhvdXJzIGlzIGFib3ZlIHRoZSBtYXhpbXVtIG9mIDQ4IGhvdXJzLiIKICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgICJhZnRlciI6IHsKICAgICAgICAgICJ0aXRsZSI6ICJJbmNpZGVudCByZXBvcnRpbmciLAogICAgICAgICAgInBhc3NhZ2VzIjogWwogICAgICAgICAgICAiU3VwcGxpZXIgbXVzdCBub3RpZnkgQnV5ZXIgb2YgYSBzZWN1cml0eSBpbmNpZGVudCB3aXRoaW4gMjQgaG91cnMgb2YgZGlzY292ZXJ5LiIKICAgICAgICAgIF0sCiAgICAgICAgICAiaXNzdWVzIjogW10KICAgICAgICB9CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAibGlhYmlsaXR5IiwKICAgICAgICAidGl0bGUiOiAiTGlhYmlsaXR5IGxpbWl0cyIsCiAgICAgICAgImtpbmQiOiAiY2hhbmdlZCIsCiAgICAgICAgImJlZm9yZSI6IHsKICAgICAgICAgICJ0aXRsZSI6ICJMaWFiaWxpdHkgbGltaXRzIiwKICAgICAgICAgICJwYXNzYWdlcyI6IFsKICAgICAgICAgICAgIkJ1eWVyIGFjY2VwdHMgdW5saW1pdGVkIGxpYWJpbGl0eSBmb3IgdGhpcmQtcGFydHkgY2xhaW1zLiIKICAgICAgICAgIF0sCiAgICAgICAgICAiaXNzdWVzIjogWwogICAgICAgICAgICAiUmV2aWV3IGZsYWdnZWQgbGFuZ3VhZ2Ug4oCUIHVubGltaXRlZCBsaWFiaWxpdHkiCiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICAiYWZ0ZXIiOiB7CiAgICAgICAgICAidGl0bGUiOiAiTGlhYmlsaXR5IGxpbWl0cyIsCiAgICAgICAgICAicGFzc2FnZXMiOiBbCiAgICAgICAgICAgICJCdXllciBsaWFiaWxpdHkgaXMgbGltaXRlZCB0byB0aGUgcHJpb3IgdHdlbHZlIG1vbnRocyBvZiBmZWVzLiIKICAgICAgICAgIF0sCiAgICAgICAgICAiaXNzdWVzIjogW10KICAgICAgICB9CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiYXNzaWdubWVudCIsCiAgICAgICAgInRpdGxlIjogIkFzc2lnbm1lbnQiLAogICAgICAgICJraW5kIjogImNoYW5nZWQiLAogICAgICAgICJiZWZvcmUiOiB7CiAgICAgICAgICAidGl0bGUiOiAiQXNzaWdubWVudCIsCiAgICAgICAgICAicGFzc2FnZXMiOiBbCiAgICAgICAgICAgICJTdXBwbGllciBtYXkgYXNzaWduIHRoaXMgYWdyZWVtZW50IHdpdGhvdXQgY29uc2VudC4iCiAgICAgICAgICBdLAogICAgICAgICAgImlzc3VlcyI6IFsKICAgICAgICAgICAgIlJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCB3aXRob3V0IGNvbnNlbnQiCiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICAiYWZ0ZXIiOiB7CiAgICAgICAgICAidGl0bGUiOiAiQXNzaWdubWVudCIsCiAgICAgICAgICAicGFzc2FnZXMiOiBbCiAgICAgICAgICAgICJTdXBwbGllciBtYXkgYXNzaWduIHRoaXMgYWdyZWVtZW50IHdpdGggcHJpb3Igd3JpdHRlbiBjb25zZW50LiIKICAgICAgICAgIF0sCiAgICAgICAgICAiaXNzdWVzIjogW10KICAgICAgICB9CiAgICAgIH0KICAgIF0sCiAgICAiZGF0ZXNfYWRkZWQiOiBbCiAgICAgICIyMDI3LTAxLTMwIMK3IEV4cGxpY2l0IGRlYWRsaW5lIiwKICAgICAgIjIwMjctMTItMDEgwrcgUmV2aWV3IG5vbi1yZW5ld2FsIG5vdGljZSIKICAgIF0sCiAgICAiZGF0ZXNfcmVtb3ZlZCI6IFsKICAgICAgIjIwMjctMDItMTUgwrcgRXhwbGljaXQgZGVhZGxpbmUiLAogICAgICAiMjAyNy0xMC0wMiDCtyBSZXZpZXcgbm9uLXJlbmV3YWwgbm90aWNlIgogICAgXQogIH0sCiAgImJhc2VsaW5lIjogewogICAgInNjaGVtYSI6IDEsCiAgICAic291cmNlIjogewogICAgICAibmFtZSI6ICJzdXBwbHkudHh0IiwKICAgICAgInNoYTI1NiI6ICI2YWQ1NzgyOWE0MTViYWZkOGQ3MDZhZWRiN2QzZDE4YmJkOGY0YzE2NWU4M2EyMDY1ZTkzNWNjZDllM2FmMjhhIgogICAgfSwKICAgICJwb2xpY3kiOiAiQnV5ZXIgcmV2aWV3IMK3IHNvZnR3YXJlIGFuZCBzZXJ2aWNlcyIsCiAgICAicG9saWN5X3NoYTI1NiI6ICI4OTM1MTEzZWMyOWU5YjM5ODliNjlmY2IzYzc5N2JiYjhkNTQ5Nzk1ODg4Mjk4ZTI3ZDE2NzhkMDExNGE3OGIwIiwKICAgICJpc3N1ZXMiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiaW5jaWRlbnQiLAogICAgICAgICJ0aXRsZSI6ICJJbmNpZGVudCByZXBvcnRpbmciLAogICAgICAgICJvd25lciI6ICJTZWN1cml0eSIsCiAgICAgICAgInJlYXNvbiI6ICJtYXgiLAogICAgICAgICJtZXNzYWdlIjogIjcyIGhvdXJzIGlzIGFib3ZlIHRoZSBtYXhpbXVtIG9mIDQ4IGhvdXJzLiIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDYiCiAgICAgICAgXSwKICAgICAgICAic2V2ZXJpdHkiOiAiaGlnaCIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJsaWFiaWxpdHkiLAogICAgICAgICJ0aXRsZSI6ICJMaWFiaWxpdHkgbGltaXRzIiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJyZWFzb24iOiAibGFuZ3VhZ2UiLAogICAgICAgICJtZXNzYWdlIjogIlJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCB1bmxpbWl0ZWQgbGlhYmlsaXR5IiwKICAgICAgICAiZXZpZGVuY2UiOiBbCiAgICAgICAgICAiRTAwNyIKICAgICAgICBdLAogICAgICAgICJzZXZlcml0eSI6ICJoaWdoIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInBheW1lbnQiLAogICAgICAgICJ0aXRsZSI6ICJJbnZvaWNlIHBheW1lbnQiLAogICAgICAgICJvd25lciI6ICJGaW5hbmNlIiwKICAgICAgICAicmVhc29uIjogIm1pbiIsCiAgICAgICAgIm1lc3NhZ2UiOiAiMTUgZGF5cyBpcyBiZWxvdyB0aGUgbWluaW11bSBvZiAzMCBkYXlzLiIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDMiCiAgICAgICAgXSwKICAgICAgICAic2V2ZXJpdHkiOiAibWVkaXVtIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInJlbmV3YWwiLAogICAgICAgICJ0aXRsZSI6ICJSZW5ld2FsIGFuZCBub3RpY2UiLAogICAgICAgICJvd25lciI6ICJQcm9jdXJlbWVudCIsCiAgICAgICAgInJlYXNvbiI6ICJsYW5ndWFnZSIsCiAgICAgICAgIm1lc3NhZ2UiOiAiUmV2aWV3IGZsYWdnZWQgbGFuZ3VhZ2Ug4oCUIGF1dG9tYXRpY2FsbHkgcmVuZXdzIiwKICAgICAgICAiZXZpZGVuY2UiOiBbCiAgICAgICAgICAiRTAwNCIKICAgICAgICBdLAogICAgICAgICJzZXZlcml0eSI6ICJtZWRpdW0iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAicmVuZXdhbCIsCiAgICAgICAgInRpdGxlIjogIlJlbmV3YWwgYW5kIG5vdGljZSIsCiAgICAgICAgIm93bmVyIjogIlByb2N1cmVtZW50IiwKICAgICAgICAicmVhc29uIjogIm1heCIsCiAgICAgICAgIm1lc3NhZ2UiOiAiOTAgZGF5cyBpcyBhYm92ZSB0aGUgbWF4aW11bSBvZiA2MCBkYXlzLiIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDQiCiAgICAgICAgXSwKICAgICAgICAic2V2ZXJpdHkiOiAibWVkaXVtIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogImFzc2lnbm1lbnQiLAogICAgICAgICJ0aXRsZSI6ICJBc3NpZ25tZW50IiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJyZWFzb24iOiAibGFuZ3VhZ2UiLAogICAgICAgICJtZXNzYWdlIjogIlJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCB3aXRob3V0IGNvbnNlbnQiLAogICAgICAgICJldmlkZW5jZSI6IFsKICAgICAgICAgICJFMDA4IgogICAgICAgIF0sCiAgICAgICAgInNldmVyaXR5IjogIm1lZGl1bSIKICAgICAgfQogICAgXSwKICAgICJjbGF1c2VzIjogWwogICAgICB7CiAgICAgICAgImlkIjogInRlcm0iLAogICAgICAgICJ0aXRsZSI6ICJDb250cmFjdCB0ZXJtIiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwMiIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAicGF5bWVudCIsCiAgICAgICAgInRpdGxlIjogIkludm9pY2UgcGF5bWVudCIsCiAgICAgICAgIm93bmVyIjogIkZpbmFuY2UiLAogICAgICAgICJtZXRyaWMiOiAicGF5bWVudF9kYXlzIiwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMDMiLAogICAgICAgICAgICAiZmxhZ3MiOiBbXSwKICAgICAgICAgICAgIm1lYXN1cmVtZW50cyI6IFsKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAidmFsdWUiOiAxNSwKICAgICAgICAgICAgICAgICJ1bml0IjogImRheXMiLAogICAgICAgICAgICAgICAgInBocmFzZSI6ICJOZXQgMTUiCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInJlbmV3YWwiLAogICAgICAgICJ0aXRsZSI6ICJSZW5ld2FsIGFuZCBub3RpY2UiLAogICAgICAgICJvd25lciI6ICJQcm9jdXJlbWVudCIsCiAgICAgICAgIm1ldHJpYyI6ICJub3RpY2VfZGF5cyIsCiAgICAgICAgIm1hdGNoZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJldmlkZW5jZSI6ICJFMDA0IiwKICAgICAgICAgICAgImZsYWdzIjogWwogICAgICAgICAgICAgICJhdXRvbWF0aWNhbGx5IHJlbmV3cyIKICAgICAgICAgICAgXSwKICAgICAgICAgICAgIm1lYXN1cmVtZW50cyI6IFsKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAidmFsdWUiOiA5MCwKICAgICAgICAgICAgICAgICJ1bml0IjogImRheXMiLAogICAgICAgICAgICAgICAgInBocmFzZSI6ICI5MCBkYXlz4oCZIHdyaXR0ZW4gbm90aWNlIgogICAgICAgICAgICAgIH0KICAgICAgICAgICAgXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJ0ZXJtaW5hdGlvbiIsCiAgICAgICAgInRpdGxlIjogIlRlcm1pbmF0aW9uIiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwNSIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiaW5jaWRlbnQiLAogICAgICAgICJ0aXRsZSI6ICJJbmNpZGVudCByZXBvcnRpbmciLAogICAgICAgICJvd25lciI6ICJTZWN1cml0eSIsCiAgICAgICAgIm1ldHJpYyI6ICJpbmNpZGVudF9ob3VycyIsCiAgICAgICAgIm1hdGNoZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJldmlkZW5jZSI6ICJFMDA2IiwKICAgICAgICAgICAgImZsYWdzIjogW10sCiAgICAgICAgICAgICJtZWFzdXJlbWVudHMiOiBbCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgInZhbHVlIjogNzIsCiAgICAgICAgICAgICAgICAidW5pdCI6ICJob3VycyIsCiAgICAgICAgICAgICAgICAicGhyYXNlIjogIndpdGhpbiA3MiBob3VycyIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAibGlhYmlsaXR5IiwKICAgICAgICAidGl0bGUiOiAiTGlhYmlsaXR5IGxpbWl0cyIsCiAgICAgICAgIm93bmVyIjogIkxlZ2FsIiwKICAgICAgICAibWV0cmljIjogbnVsbCwKICAgICAgICAibWF0Y2hlcyI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImV2aWRlbmNlIjogIkUwMDciLAogICAgICAgICAgICAiZmxhZ3MiOiBbCiAgICAgICAgICAgICAgInVubGltaXRlZCBsaWFiaWxpdHkiCiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJtZWFzdXJlbWVudHMiOiBbXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJsYXciLAogICAgICAgICJ0aXRsZSI6ICJHb3Zlcm5pbmcgbGF3IiwKICAgICAgICAib3duZXIiOiAiTGVnYWwiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAxMCIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiYXNzaWdubWVudCIsCiAgICAgICAgInRpdGxlIjogIkFzc2lnbm1lbnQiLAogICAgICAgICJvd25lciI6ICJMZWdhbCIsCiAgICAgICAgIm1ldHJpYyI6IG51bGwsCiAgICAgICAgIm1hdGNoZXMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJldmlkZW5jZSI6ICJFMDA4IiwKICAgICAgICAgICAgImZsYWdzIjogWwogICAgICAgICAgICAgICJ3aXRob3V0IGNvbnNlbnQiCiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJtZWFzdXJlbWVudHMiOiBbXQogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJwcml2YWN5IiwKICAgICAgICAidGl0bGUiOiAiRGF0YSBoYW5kbGluZyIsCiAgICAgICAgIm93bmVyIjogIlByaXZhY3kiLAogICAgICAgICJtZXRyaWMiOiBudWxsLAogICAgICAgICJtYXRjaGVzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiZXZpZGVuY2UiOiAiRTAwOSIsCiAgICAgICAgICAgICJmbGFncyI6IFtdLAogICAgICAgICAgICAibWVhc3VyZW1lbnRzIjogW10KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIF0sCiAgICAiZGF0ZXMiOiBbCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiRWZmZWN0aXZlIGRhdGUiLAogICAgICAgICJraW5kIjogInN0YXJ0IiwKICAgICAgICAiZGF0ZSI6ICIyMDI3LTAxLTAxIiwKICAgICAgICAiZXZpZGVuY2UiOiBbCiAgICAgICAgICAiRTAwMiIKICAgICAgICBdLAogICAgICAgICJiYXNpcyI6ICJKYW51YXJ5IDEsIDIwMjciCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiRXhwbGljaXQgZGVhZGxpbmUiLAogICAgICAgICJraW5kIjogImR1ZSIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0wMi0xNSIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMTEiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiRmVicnVhcnkgMTUsIDIwMjciCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiUmV2aWV3IG5vbi1yZW5ld2FsIG5vdGljZSIsCiAgICAgICAgImtpbmQiOiAiZGVyaXZlZCIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0xMC0wMiIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDIiLAogICAgICAgICAgIkUwMDQiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiMjAyNy0xMi0zMSBtaW51cyA5MCBjYWxlbmRhciBkYXlzLiBDb25maXJtIG5vdGljZSBhbmQgcmVjZWlwdCB0ZXJtcy4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibGFiZWwiOiAiVGVybSBlbmQiLAogICAgICAgICJraW5kIjogImVuZCIsCiAgICAgICAgImRhdGUiOiAiMjAyNy0xMi0zMSIsCiAgICAgICAgImV2aWRlbmNlIjogWwogICAgICAgICAgIkUwMDIiCiAgICAgICAgXSwKICAgICAgICAiYmFzaXMiOiAiRGVjZW1iZXIgMzEsIDIwMjciCiAgICAgIH0KICAgIF0sCiAgICAiZXZpZGVuY2UiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwMSIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgMSIsCiAgICAgICAgInRleHQiOiAiQlJJQVIgU1lTVEVNUyBBTkQgTEFOVEVSTiBXT1JLUyB8IFNvZnR3YXJlIHN1YnNjcmlwdGlvbiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDAyIiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSAyIiwKICAgICAgICAidGV4dCI6ICJUaGlzIGFncmVlbWVudCB0YWtlcyBlZmZlY3Qgb24gSmFudWFyeSAxLCAyMDI3LiBUaGUgaW5pdGlhbCB0ZXJtIGV4cGlyZXMgb24gRGVjZW1iZXIgMzEsIDIwMjcuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDMiLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDMiLAogICAgICAgICJ0ZXh0IjogIlBheW1lbnQgdGVybXMgYXJlIE5ldCAxNSBmcm9tIHJlY2VpcHQgb2YgYW4gdW5kaXNwdXRlZCBpbnZvaWNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDA0IiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSA0IiwKICAgICAgICAidGV4dCI6ICJUaGUgc3Vic2NyaXB0aW9uIGF1dG9tYXRpY2FsbHkgcmVuZXdzIGZvciBvbmUgeWVhciB1bmxlc3MgQnV5ZXIgZ2l2ZXMgOTAgZGF5c+KAmSB3cml0dGVuIG5vdGljZSBiZWZvcmUgZXhwaXJ5LiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDA1IiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSA1IiwKICAgICAgICAidGV4dCI6ICJFaXRoZXIgcGFydHkgbWF5IHRlcm1pbmF0ZSBmb3IgbWF0ZXJpYWwgYnJlYWNoIGFmdGVyIGEgMzAtZGF5IGN1cmUgcGVyaW9kLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDA2IiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSA2IiwKICAgICAgICAidGV4dCI6ICJTdXBwbGllciBtdXN0IG5vdGlmeSBCdXllciBvZiBhIHNlY3VyaXR5IGluY2lkZW50IHdpdGhpbiA3MiBob3VycyBvZiBkaXNjb3ZlcnkuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogIkUwMDciLAogICAgICAgICJsb2NhdGlvbiI6ICJMaW5lIDciLAogICAgICAgICJ0ZXh0IjogIkJ1eWVyIGFjY2VwdHMgdW5saW1pdGVkIGxpYWJpbGl0eSBmb3IgdGhpcmQtcGFydHkgY2xhaW1zLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDA4IiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSA4IiwKICAgICAgICAidGV4dCI6ICJTdXBwbGllciBtYXkgYXNzaWduIHRoaXMgYWdyZWVtZW50IHdpdGhvdXQgY29uc2VudC4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAiRTAwOSIsCiAgICAgICAgImxvY2F0aW9uIjogIkxpbmUgOSIsCiAgICAgICAgInRleHQiOiAiU3VwcGxpZXIgbXVzdCBkZWxldGUgY3VzdG9tZXIgZGF0YSBmb2xsb3dpbmcgY2FuY2VsbGF0aW9uLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDEwIiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSAxMCIsCiAgICAgICAgInRleHQiOiAiVGhpcyBhZ3JlZW1lbnQgaXMgZ292ZXJuZWQgYnkgdGhlIGxhd3Mgb2YgT3JlZ29uLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJpZCI6ICJFMDExIiwKICAgICAgICAibG9jYXRpb24iOiAiTGluZSAxMSIsCiAgICAgICAgInRleHQiOiAiU3VwcGxpZXIgbXVzdCBkZWxpdmVyIHRoZSByb2xsb3V0IHBsYW4gbm8gbGF0ZXIgdGhhbiBGZWJydWFyeSAxNSwgMjAyNy4iCiAgICAgIH0KICAgIF0sCiAgICAid2FybmluZ3MiOiBbXQogIH0KfQo=" download="review.json">Evidence JSON</a>
+<a href="data:application/octet-stream;base64,77u/dG9waWMsY2hhbmdlLGJlZm9yZSxhZnRlcixwcmlvciBmaW5kaW5ncyxjdXJyZW50IGZpbmRpbmdzDQpJbnZvaWNlIHBheW1lbnQsY2hhbmdlZCxQYXltZW50IHRlcm1zIGFyZSBOZXQgMTUgZnJvbSByZWNlaXB0IG9mIGFuIHVuZGlzcHV0ZWQgaW52b2ljZS4sUGF5bWVudCB0ZXJtcyBhcmUgTmV0IDQ1IGZyb20gcmVjZWlwdCBvZiBhbiB1bmRpc3B1dGVkIGludm9pY2UuLDE1IGRheXMgaXMgYmVsb3cgdGhlIG1pbmltdW0gb2YgMzAgZGF5cy4sDQpSZW5ld2FsIGFuZCBub3RpY2UsY2hhbmdlZCxUaGUgc3Vic2NyaXB0aW9uIGF1dG9tYXRpY2FsbHkgcmVuZXdzIGZvciBvbmUgeWVhciB1bmxlc3MgQnV5ZXIgZ2l2ZXMgOTAgZGF5c+KAmSB3cml0dGVuIG5vdGljZSBiZWZvcmUgZXhwaXJ5LixUaGUgc3Vic2NyaXB0aW9uIGF1dG9tYXRpY2FsbHkgcmVuZXdzIGZvciBvbmUgeWVhciB1bmxlc3MgQnV5ZXIgZ2l2ZXMgMzAgZGF5c+KAmSB3cml0dGVuIG5vdGljZSBiZWZvcmUgZXhwaXJ5LixSZXZpZXcgZmxhZ2dlZCBsYW5ndWFnZSDigJQgYXV0b21hdGljYWxseSByZW5ld3MgfCA5MCBkYXlzIGlzIGFib3ZlIHRoZSBtYXhpbXVtIG9mIDYwIGRheXMuLFJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCBhdXRvbWF0aWNhbGx5IHJlbmV3cw0KSW5jaWRlbnQgcmVwb3J0aW5nLGNoYW5nZWQsU3VwcGxpZXIgbXVzdCBub3RpZnkgQnV5ZXIgb2YgYSBzZWN1cml0eSBpbmNpZGVudCB3aXRoaW4gNzIgaG91cnMgb2YgZGlzY292ZXJ5LixTdXBwbGllciBtdXN0IG5vdGlmeSBCdXllciBvZiBhIHNlY3VyaXR5IGluY2lkZW50IHdpdGhpbiAyNCBob3VycyBvZiBkaXNjb3ZlcnkuLDcyIGhvdXJzIGlzIGFib3ZlIHRoZSBtYXhpbXVtIG9mIDQ4IGhvdXJzLiwNCkxpYWJpbGl0eSBsaW1pdHMsY2hhbmdlZCxCdXllciBhY2NlcHRzIHVubGltaXRlZCBsaWFiaWxpdHkgZm9yIHRoaXJkLXBhcnR5IGNsYWltcy4sQnV5ZXIgbGlhYmlsaXR5IGlzIGxpbWl0ZWQgdG8gdGhlIHByaW9yIHR3ZWx2ZSBtb250aHMgb2YgZmVlcy4sUmV2aWV3IGZsYWdnZWQgbGFuZ3VhZ2Ug4oCUIHVubGltaXRlZCBsaWFiaWxpdHksDQpBc3NpZ25tZW50LGNoYW5nZWQsU3VwcGxpZXIgbWF5IGFzc2lnbiB0aGlzIGFncmVlbWVudCB3aXRob3V0IGNvbnNlbnQuLFN1cHBsaWVyIG1heSBhc3NpZ24gdGhpcyBhZ3JlZW1lbnQgd2l0aCBwcmlvciB3cml0dGVuIGNvbnNlbnQuLFJldmlldyBmbGFnZ2VkIGxhbmd1YWdlIOKAlCB3aXRob3V0IGNvbnNlbnQsDQo=" download="changes.csv" id="changes" hidden>Changes</a>
+</div>
+<p>Review pointers only. Confirm dates, language and obligations with counsel before acting. This report contains contract text. Keep it private. Notes last only until this page closes or reloads.</p>
+</footer>
+</main>
+<script type="application/json" id="data">{
+  "review": {
+    "schema": 1,
+    "source": {
+      "name": "amendment.txt",
+      "sha256": "81291cb4ff9ed6892487e49a6ac94d28d13eb56ba431460e4d80f3d30c590f98"
+    },
+    "policy": "Buyer review · software and services",
+    "policy_sha256": "8935113ec29e9b3989b69fcb3c797bbb8d549795888298e27d1678d0114a78b0",
+    "issues": [
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "owner": "Procurement",
+        "reason": "language",
+        "message": "Review flagged language — automatically renews",
+        "evidence": [
+          "E004"
+        ],
+        "severity": "medium"
+      }
+    ],
+    "clauses": [
+      {
+        "id": "term",
+        "title": "Contract term",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E002",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "Invoice payment",
+        "owner": "Finance",
+        "metric": "payment_days",
+        "matches": [
+          {
+            "evidence": "E003",
+            "flags": [],
+            "measurements": [
+              {
+                "value": 45,
+                "unit": "days",
+                "phrase": "Net 45"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "owner": "Procurement",
+        "metric": "notice_days",
+        "matches": [
+          {
+            "evidence": "E004",
+            "flags": [
+              "automatically renews"
+            ],
+            "measurements": [
+              {
+                "value": 30,
+                "unit": "days",
+                "phrase": "30 days’ written notice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "termination",
+        "title": "Termination",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E005",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "incident",
+        "title": "Incident reporting",
+        "owner": "Security",
+        "metric": "incident_hours",
+        "matches": [
+          {
+            "evidence": "E006",
+            "flags": [],
+            "measurements": [
+              {
+                "value": 24,
+                "unit": "hours",
+                "phrase": "within 24 hours"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "Liability limits",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E007",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Governing law",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E010",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "assignment",
+        "title": "Assignment",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E008",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Data handling",
+        "owner": "Privacy",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E009",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      }
+    ],
+    "dates": [
+      {
+        "label": "Effective date",
+        "kind": "start",
+        "date": "2027-01-01",
+        "evidence": [
+          "E002"
+        ],
+        "basis": "January 1, 2027"
+      },
+      {
+        "label": "Explicit deadline",
+        "kind": "due",
+        "date": "2027-01-30",
+        "evidence": [
+          "E011"
+        ],
+        "basis": "January 30, 2027"
+      },
+      {
+        "label": "Review non-renewal notice",
+        "kind": "derived",
+        "date": "2027-12-01",
+        "evidence": [
+          "E002",
+          "E004"
+        ],
+        "basis": "2027-12-31 minus 30 calendar days. Confirm notice and receipt terms."
+      },
+      {
+        "label": "Term end",
+        "kind": "end",
+        "date": "2027-12-31",
+        "evidence": [
+          "E002"
+        ],
+        "basis": "December 31, 2027"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E001",
+        "location": "Line 1",
+        "text": "BRIAR SYSTEMS AND LANTERN WORKS | Revised software subscription"
+      },
+      {
+        "id": "E002",
+        "location": "Line 2",
+        "text": "This agreement takes effect on January 1, 2027. The initial term expires on December 31, 2027."
+      },
+      {
+        "id": "E003",
+        "location": "Line 3",
+        "text": "Payment terms are Net 45 from receipt of an undisputed invoice."
+      },
+      {
+        "id": "E004",
+        "location": "Line 4",
+        "text": "The subscription automatically renews for one year unless Buyer gives 30 days’ written notice before expiry."
+      },
+      {
+        "id": "E005",
+        "location": "Line 5",
+        "text": "Either party may terminate for material breach after a 30-day cure period."
+      },
+      {
+        "id": "E006",
+        "location": "Line 6",
+        "text": "Supplier must notify Buyer of a security incident within 24 hours of discovery."
+      },
+      {
+        "id": "E007",
+        "location": "Line 7",
+        "text": "Buyer liability is limited to the prior twelve months of fees."
+      },
+      {
+        "id": "E008",
+        "location": "Line 8",
+        "text": "Supplier may assign this agreement with prior written consent."
+      },
+      {
+        "id": "E009",
+        "location": "Line 9",
+        "text": "Supplier must delete customer data following cancellation."
+      },
+      {
+        "id": "E010",
+        "location": "Line 10",
+        "text": "This agreement is governed by the laws of Oregon."
+      },
+      {
+        "id": "E011",
+        "location": "Line 11",
+        "text": "Supplier must deliver the rollout plan no later than January 30, 2027."
+      }
+    ],
+    "warnings": []
+  },
+  "comparison": {
+    "before": {
+      "name": "supply.txt",
+      "sha256": "6ad57829a415bafd8d706aedb7d3d18bbd8f4c165e83a2065e935ccd9e3af28a"
+    },
+    "after": {
+      "name": "amendment.txt",
+      "sha256": "81291cb4ff9ed6892487e49a6ac94d28d13eb56ba431460e4d80f3d30c590f98"
+    },
+    "topics": [
+      {
+        "id": "payment",
+        "title": "Invoice payment",
+        "kind": "changed",
+        "before": {
+          "title": "Invoice payment",
+          "passages": [
+            "Payment terms are Net 15 from receipt of an undisputed invoice."
+          ],
+          "issues": [
+            "15 days is below the minimum of 30 days."
+          ]
+        },
+        "after": {
+          "title": "Invoice payment",
+          "passages": [
+            "Payment terms are Net 45 from receipt of an undisputed invoice."
+          ],
+          "issues": []
+        }
+      },
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "kind": "changed",
+        "before": {
+          "title": "Renewal and notice",
+          "passages": [
+            "The subscription automatically renews for one year unless Buyer gives 90 days’ written notice before expiry."
+          ],
+          "issues": [
+            "Review flagged language — automatically renews",
+            "90 days is above the maximum of 60 days."
+          ]
+        },
+        "after": {
+          "title": "Renewal and notice",
+          "passages": [
+            "The subscription automatically renews for one year unless Buyer gives 30 days’ written notice before expiry."
+          ],
+          "issues": [
+            "Review flagged language — automatically renews"
+          ]
+        }
+      },
+      {
+        "id": "incident",
+        "title": "Incident reporting",
+        "kind": "changed",
+        "before": {
+          "title": "Incident reporting",
+          "passages": [
+            "Supplier must notify Buyer of a security incident within 72 hours of discovery."
+          ],
+          "issues": [
+            "72 hours is above the maximum of 48 hours."
+          ]
+        },
+        "after": {
+          "title": "Incident reporting",
+          "passages": [
+            "Supplier must notify Buyer of a security incident within 24 hours of discovery."
+          ],
+          "issues": []
+        }
+      },
+      {
+        "id": "liability",
+        "title": "Liability limits",
+        "kind": "changed",
+        "before": {
+          "title": "Liability limits",
+          "passages": [
+            "Buyer accepts unlimited liability for third-party claims."
+          ],
+          "issues": [
+            "Review flagged language — unlimited liability"
+          ]
+        },
+        "after": {
+          "title": "Liability limits",
+          "passages": [
+            "Buyer liability is limited to the prior twelve months of fees."
+          ],
+          "issues": []
+        }
+      },
+      {
+        "id": "assignment",
+        "title": "Assignment",
+        "kind": "changed",
+        "before": {
+          "title": "Assignment",
+          "passages": [
+            "Supplier may assign this agreement without consent."
+          ],
+          "issues": [
+            "Review flagged language — without consent"
+          ]
+        },
+        "after": {
+          "title": "Assignment",
+          "passages": [
+            "Supplier may assign this agreement with prior written consent."
+          ],
+          "issues": []
+        }
+      }
+    ],
+    "dates_added": [
+      "2027-01-30 · Explicit deadline",
+      "2027-12-01 · Review non-renewal notice"
+    ],
+    "dates_removed": [
+      "2027-02-15 · Explicit deadline",
+      "2027-10-02 · Review non-renewal notice"
+    ]
+  },
+  "baseline": {
+    "schema": 1,
+    "source": {
+      "name": "supply.txt",
+      "sha256": "6ad57829a415bafd8d706aedb7d3d18bbd8f4c165e83a2065e935ccd9e3af28a"
+    },
+    "policy": "Buyer review · software and services",
+    "policy_sha256": "8935113ec29e9b3989b69fcb3c797bbb8d549795888298e27d1678d0114a78b0",
+    "issues": [
+      {
+        "id": "incident",
+        "title": "Incident reporting",
+        "owner": "Security",
+        "reason": "max",
+        "message": "72 hours is above the maximum of 48 hours.",
+        "evidence": [
+          "E006"
+        ],
+        "severity": "high"
+      },
+      {
+        "id": "liability",
+        "title": "Liability limits",
+        "owner": "Legal",
+        "reason": "language",
+        "message": "Review flagged language — unlimited liability",
+        "evidence": [
+          "E007"
+        ],
+        "severity": "high"
+      },
+      {
+        "id": "payment",
+        "title": "Invoice payment",
+        "owner": "Finance",
+        "reason": "min",
+        "message": "15 days is below the minimum of 30 days.",
+        "evidence": [
+          "E003"
+        ],
+        "severity": "medium"
+      },
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "owner": "Procurement",
+        "reason": "language",
+        "message": "Review flagged language — automatically renews",
+        "evidence": [
+          "E004"
+        ],
+        "severity": "medium"
+      },
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "owner": "Procurement",
+        "reason": "max",
+        "message": "90 days is above the maximum of 60 days.",
+        "evidence": [
+          "E004"
+        ],
+        "severity": "medium"
+      },
+      {
+        "id": "assignment",
+        "title": "Assignment",
+        "owner": "Legal",
+        "reason": "language",
+        "message": "Review flagged language — without consent",
+        "evidence": [
+          "E008"
+        ],
+        "severity": "medium"
+      }
+    ],
+    "clauses": [
+      {
+        "id": "term",
+        "title": "Contract term",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E002",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "Invoice payment",
+        "owner": "Finance",
+        "metric": "payment_days",
+        "matches": [
+          {
+            "evidence": "E003",
+            "flags": [],
+            "measurements": [
+              {
+                "value": 15,
+                "unit": "days",
+                "phrase": "Net 15"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "renewal",
+        "title": "Renewal and notice",
+        "owner": "Procurement",
+        "metric": "notice_days",
+        "matches": [
+          {
+            "evidence": "E004",
+            "flags": [
+              "automatically renews"
+            ],
+            "measurements": [
+              {
+                "value": 90,
+                "unit": "days",
+                "phrase": "90 days’ written notice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "termination",
+        "title": "Termination",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E005",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "incident",
+        "title": "Incident reporting",
+        "owner": "Security",
+        "metric": "incident_hours",
+        "matches": [
+          {
+            "evidence": "E006",
+            "flags": [],
+            "measurements": [
+              {
+                "value": 72,
+                "unit": "hours",
+                "phrase": "within 72 hours"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "Liability limits",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E007",
+            "flags": [
+              "unlimited liability"
+            ],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Governing law",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E010",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "assignment",
+        "title": "Assignment",
+        "owner": "Legal",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E008",
+            "flags": [
+              "without consent"
+            ],
+            "measurements": []
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Data handling",
+        "owner": "Privacy",
+        "metric": null,
+        "matches": [
+          {
+            "evidence": "E009",
+            "flags": [],
+            "measurements": []
+          }
+        ]
+      }
+    ],
+    "dates": [
+      {
+        "label": "Effective date",
+        "kind": "start",
+        "date": "2027-01-01",
+        "evidence": [
+          "E002"
+        ],
+        "basis": "January 1, 2027"
+      },
+      {
+        "label": "Explicit deadline",
+        "kind": "due",
+        "date": "2027-02-15",
+        "evidence": [
+          "E011"
+        ],
+        "basis": "February 15, 2027"
+      },
+      {
+        "label": "Review non-renewal notice",
+        "kind": "derived",
+        "date": "2027-10-02",
+        "evidence": [
+          "E002",
+          "E004"
+        ],
+        "basis": "2027-12-31 minus 90 calendar days. Confirm notice and receipt terms."
+      },
+      {
+        "label": "Term end",
+        "kind": "end",
+        "date": "2027-12-31",
+        "evidence": [
+          "E002"
+        ],
+        "basis": "December 31, 2027"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E001",
+        "location": "Line 1",
+        "text": "BRIAR SYSTEMS AND LANTERN WORKS | Software subscription"
+      },
+      {
+        "id": "E002",
+        "location": "Line 2",
+        "text": "This agreement takes effect on January 1, 2027. The initial term expires on December 31, 2027."
+      },
+      {
+        "id": "E003",
+        "location": "Line 3",
+        "text": "Payment terms are Net 15 from receipt of an undisputed invoice."
+      },
+      {
+        "id": "E004",
+        "location": "Line 4",
+        "text": "The subscription automatically renews for one year unless Buyer gives 90 days’ written notice before expiry."
+      },
+      {
+        "id": "E005",
+        "location": "Line 5",
+        "text": "Either party may terminate for material breach after a 30-day cure period."
+      },
+      {
+        "id": "E006",
+        "location": "Line 6",
+        "text": "Supplier must notify Buyer of a security incident within 72 hours of discovery."
+      },
+      {
+        "id": "E007",
+        "location": "Line 7",
+        "text": "Buyer accepts unlimited liability for third-party claims."
+      },
+      {
+        "id": "E008",
+        "location": "Line 8",
+        "text": "Supplier may assign this agreement without consent."
+      },
+      {
+        "id": "E009",
+        "location": "Line 9",
+        "text": "Supplier must delete customer data following cancellation."
+      },
+      {
+        "id": "E010",
+        "location": "Line 10",
+        "text": "This agreement is governed by the laws of Oregon."
+      },
+      {
+        "id": "E011",
+        "location": "Line 11",
+        "text": "Supplier must deliver the rollout plan no later than February 15, 2027."
+      }
+    ],
+    "warnings": []
+  }
+}</script>
+<script nonce="c4c2482a6c24f1e75dae47158011356f">
+"use strict";
+const $ = id => document.getElementById(id);
+const bundle=JSON.parse($("data").textContent), review=bundle.review, diff=bundle.comparison;
+const evidence=new Map(review.evidence.map(b=>[b.id,b]));
+const notes=review.issues.map(()=>({status:"Open",note:""}));
+const el=(tag,text,cls="")=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;};
+const annotation=(title,text,cls="")=>{
+ const quote=el("blockquote",text,cls);
+ quote.prepend(el("span",title,"tag"));return quote;
+};
+const getText=ids=>ids.map(id=>evidence.get(id).text).join(" ");
+const ownerLabel=(owner,status)=>owner+" · "+status;
+const cardData={
+ Findings:review.issues.map((r,n)=>({title:r.title,subtitle:r.owner,badge:r.severity,ids:r.evidence,body:r.message,n})),
+ Clauses:review.clauses.map(c=>({title:c.title,subtitle:c.owner,badge:c.matches.length+" matches",
+   ids:c.matches.map(m=>m.evidence),body:c.matches.flatMap(m=>m.measurements.map(v=>v.phrase)).join(" · ")})),
+ Dates:review.dates.map(d=>({title:d.label,subtitle:d.date,badge:d.kind==="derived"?"Calculated":"In text",body:d.basis,ids:d.evidence}))
+};
+if(diff){
+ if($("changes"))$("changes").hidden=false;
+ cardData.Changes=diff.topics.map(c=>({title:c.title,badge:c.kind,body:diff.before.name+" → "+diff.after.name,
+  subtitle:c.before.issues.length+" → "+c.after.issues.length+" findings",change:c}));
+ if(diff.dates_added.length || diff.dates_removed.length)cardData.Changes.push({
+  title:"Timeline",badge:"dates",subtitle:"Added and removed dates",body:"Confirm any calendar updates manually.",
+  change:{before:{passages:diff.dates_removed,issues:[]},after:{passages:diff.dates_added,issues:[]}}});
+}
+$("context").textContent=diff?"Revision review":"Contract review";
+$("title").textContent=review.source.name;
+$("policy").textContent=review.policy+" · "+review.evidence.length+" passages";
+const warnings=review.warnings.concat((bundle.baseline?.warnings||[]).map(s=>"Earlier draft · "+s));
+if(warnings.length){
+ $("notices").hidden=false;$("warnings").textContent="Extraction notes ("+warnings.length+")";
+ for(const w of warnings)$("warningList").append(el("li",w));
+}
+let view=diff?"Changes":"Findings",page=0,selected=null;
+const limit=5;
+const progress=()=>{
+ const n=notes.filter(x=>x.status!=="Open").length;
+ $("progressText").textContent=notes.length?n+" of "+notes.length+" assessed":"No rule findings";
+ $("progress").max=notes.length||1;$("progress").value=n;
+};
+function show(){
+ const d=$("detail");d.replaceChildren();
+ if(!selected){d.append(el("h2","Nothing to display"),el("p","Clear filters or explore another section."));return;}
+ const r=selected;
+ const back=el("button","↑ Back to results");back.id="back";back.onclick=()=>$("search").focus();
+ d.append(back,el("div",r.subtitle,"tag"),el("h2",r.title),el("p",r.body));
+ if(r.change){
+  for(const key of ["before","after"]){
+   const item=r.change[key],label=key==="before"?"Earlier":"Current";
+   d.append(annotation(label,item.passages.join("\n")||"No corresponding passage",key));
+   for(const reason of item.issues)d.append(el("p",reason));
+  }
+ }else{
+  if(!r.ids.length)d.append(el("p","No matching passage. Check the original for alternative wording."));
+  for(const id of r.ids){
+   const b=evidence.get(id);d.append(annotation(id+" · "+b.location,b.text));
+  }
+ }
+ if(r.n!==undefined){
+  const note=notes[r.n], panel=el("div","","status");
+  const status=el("select",""),label=el("label","Disposition");
+  for(const s of ["Open","Escalate","Request revision","Accept with rationale"])status.add(new Option(s,s));
+  status.value=note.status;
+  status.onchange=()=>{note.status=status.value;progress();draw(false)};
+  label.append(status);
+  const noteLabel=el("label","Review notes"),text=el("textarea","");
+  text.value=note.note;text.placeholder="Record a rationale or next action.";
+  text.oninput=()=>{note.note=text.value};noteLabel.append(text);
+  panel.append(label,noteLabel,el("p","Export notes before closing this page.","hint"));
+  d.append(panel);
+ }
+}
+function draw(details=true){
+ const q=$("search").value.toLowerCase().trim(),priority=$("severity").value.toLowerCase();
+ const rows=cardData[view].filter(r=>(view!=="Findings"||!priority||r.badge===priority)&&
+ (!q || (JSON.stringify(r)+" "+getText(r.ids||[])).toLowerCase().includes(q)));
+ const slice=rows.slice(page*limit,(page+1)*limit);
+ if(!slice.includes(selected))selected=slice[0];
+ $("list").replaceChildren();
+ if(!rows.length)$("list").append(el("p","No records found.","hint"));
+ slice.forEach(r=>{
+  const button=el("button","","item"),row=el("div","","row");
+  row.append(el("strong",r.title),el("span",r.badge,"severity "+(r.n===undefined?"":r.badge)));
+  button.append(row,el("p",r.n===undefined?r.subtitle:ownerLabel(r.subtitle,notes[r.n].status)));
+  if(r.n!==undefined)button.append(el("p",r.body));
+  button.setAttribute("aria-current",r===selected);
+  button.onclick=()=>{selected=r;draw();$("detail").focus({preventScroll:true});
+    if(matchMedia("(max-width:840px)").matches)$("detail").scrollIntoView({block:"start"});};
+  $("list").append(button);
+ });
+ $("pager").hidden=rows.length<=limit;
+ $("prev").disabled=page===0;$("next").disabled=(page+1)*limit>=rows.length;
+ $("pages").textContent=(page+1)+" / "+Math.ceil(rows.length/limit);
+ if(details)show();
+}
+function selectView(name){
+ view=name;page=0;selected=null;$("search").value="";$("severity").value="";
+ $("severity").hidden=view!=="Findings";
+ for(const button of $("tabs").children)button.setAttribute("aria-pressed",button.dataset.view===view);
+ draw();
+}
+for(const [name,items] of Object.entries(cardData)){
+ const tab=el("button",name);tab.dataset.view=name;tab.append(el("b",items.length));tab.onclick=()=>selectView(name);$("tabs").append(tab);
+}
+$("prev").onclick=()=>{page--;draw()};
+$("next").onclick=()=>{page++;draw()};
+$("search").oninput=$("severity").onchange=()=>{page=0;draw()};
+$("save").onclick=()=>{
+ const quote=s=>'"'+(/^[\s]*[=+@\-＝＋＠－]|^[\t\r\n]/.test(s)?"'":"")+String(s).replaceAll('"','""')+'"';
+ const rows=[["Source SHA256","Item","Topic","Finding","Owner","Evidence","Status","Notes"]];
+ notes.forEach((n,i)=>{const r=review.issues[i];rows.push([review.source.sha256,i+1,r.title,r.message,r.owner,r.evidence.join(" "),n.status,n.note]);});
+ const blob=new Blob(["\ufeff"+rows.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="review-notes.csv";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+progress();selectView(view);
+</script>
+</body>
+</html>

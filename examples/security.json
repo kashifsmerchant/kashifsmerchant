@@ -1,0 +1,8 @@
+{
+  "name": "Security review",
+  "rules": [
+    {"id": "incident", "title": "Breach response", "owner": "Security", "match": ["security incident", "breach notification"], "required": true, "metric": "incident_hours", "max": 24, "severity": "high"},
+    {"id": "residency", "title": "Data residency", "owner": "Privacy", "match": ["data residency", "data location"], "required": true},
+    {"id": "deletion", "title": "Deletion", "owner": "Privacy", "match": ["delete customer data"], "flag": ["following cancellation"]}
+  ]
+}

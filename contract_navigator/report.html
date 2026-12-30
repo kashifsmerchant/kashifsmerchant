@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-SCRIPT_NONCE'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Contract Navigator · Review</title>
+<style>
+:root{--ink:#112e32;--deep:#10272e;--mint:#afe2d4;--teal:#096c60;--dim:#53686a;--bg:#f7f8f5;--edge:#d9e2dd;--warm:#ff9e75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{max-width:1280px;padding-inline:clamp(15px,4vw,64px);margin:auto}
+header{background:var(--deep);color:white}
+.row,.nav,.brand,.filters,.actions,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.nav{justify-content:space-between}
+.nav{min-height:74px;padding-block:15px;border-bottom:1px solid #395157}
+.brand{font-weight:650;font-size:18px;letter-spacing:-.04em;gap:9px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:11px 0}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.04em;margin:10px 0 8px}
+.hero{padding-block:30px 35px}
+.hero p{color:#c1d4d3}
+.tag,time{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+header .tag{color:var(--mint)}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid var(--edge);border-radius:9px;padding:10px 12px;min-width:0;min-height:42px}
+button,a,select{cursor:pointer;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--teal)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #d77739;outline-offset:3px}
+#save{background:var(--warm);color:var(--deep);border:none;padding:10px 16px}
+#save:hover{background:#ffb491}
+#tracker{background:#1b3d40;border:1px solid #3b5b5b;border-radius:13px;padding:16px 22px;width:235px}
+#tracker strong{font-weight:620;letter-spacing:-.03em}
+progress{display:block;margin-top:10px;accent-color:var(--mint);width:100%;height:8px;background:#365459;border:none}
+progress::-webkit-progress-bar{background:#365459}
+progress::-webkit-progress-value{background:var(--mint)}
+nav{display:flex;gap:clamp(10px,3vw,38px);border-bottom:1px solid var(--edge);flex-wrap:wrap;margin-bottom:20px}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:18px 0;background:transparent;color:var(--dim)}
+nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+nav b{border-radius:6px;background:#e6ebe7;margin-left:5px;padding:3px 7px;font-size:12px}
+nav [aria-pressed=true] b{background:#d2eee6}
+#notices{text-align:left;background:#fff1df;color:#7c451d;padding:13px 17px;border-radius:10px;margin-bottom:17px}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.filters{gap:8px;margin:0 0 12px;flex-wrap:nowrap}
+.filters input{flex:1;width:100%;font-size:14px}
+.filters select{max-width:48%}
+[hidden]{display:none!important}
+#list{display:grid;gap:8px}
+.item{text-align:left;display:block;width:100%;padding:15px 17px;background:white}
+.item[aria-current=true]{background:#eaf7f2;border-color:var(--teal);box-shadow:inset 4px 0 var(--teal)}
+.item strong{display:block;font-size:16px;letter-spacing:-.02em;margin-bottom:6px}
+.item p{font-size:13px;color:var(--dim);font-weight:460}
+.severity{background:#edf0ef;color:#445d60;display:inline-block;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:650;text-transform:capitalize}
+.high{background:#ffdfd1;color:#942e07}
+.medium{background:#f9edcb;color:#76500b}
+.low{background:#e2f2eb;color:var(--teal)}
+#pager{padding-top:12px}
+#detail{border:1px solid var(--edge);border-radius:15px;padding:clamp(18px,2.5vw,32px);background:white;scroll-margin-top:16px}
+#detail p{color:var(--dim)}
+#detail:focus{outline:none}
+blockquote{margin:20px 0 10px;padding:17px 19px;border-left:3px solid var(--teal);background:#f3f7f3;white-space:pre-wrap;border-radius:0 9px 9px 0;font:18px/1.5 Georgia,serif}
+blockquote span{display:block;margin-bottom:6px}
+.before{border-color:#bd5c3d;background:#fff5ed}
+.before .tag{color:#9d442a}
+.status{margin-top:23px;padding-top:18px;border-top:1px solid var(--edge);align-items:stretch;flex-direction:column}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+textarea{min-height:72px;resize:vertical;font-weight:400}
+.hint,footer{font-size:13px;color:var(--dim)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{border-top:1px solid var(--edge);padding-block:26px 35px;margin-top:28px}
+footer p{max-width:750px;margin-top:10px}
+#back{display:none}
+@media(max-width:840px){
+.grid{grid-template-columns:1fr}
+#back{display:inline-block;margin-bottom:16px}
+#tracker{width:100%}
+.hero{padding-block:18px}
+nav{column-gap:16px;row-gap:0}
+nav button{padding:12px 0}
+}
+@media(max-width:500px){
+.nav .tag{display:none}
+.brand{font-size:16px}
+.brand svg{width:22px}
+#save{font-size:13px;padding:8px 10px}
+nav{display:grid;grid-template-columns:1fr 1fr}
+.item{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="nav">
+<div class="brand"><svg width="32" height="35" viewBox="0 0 32 35" aria-hidden="true">
+<path fill="#a8e4d5" d="M1 8h17v25H1z"/>
+<path fill="#fff" stroke="#10272e" stroke-width="2" d="M7 1h17l7 7v21H7z"/>
+<path fill="none" stroke="#096c60" stroke-width="2" d="M12 9h7M12 14h13M12 19h7"/>
+<path stroke="#ff976c" stroke-width="3" d="m19 23 4 4 7-9" fill="none"/></svg>Contract Navigator</div>
+<div class="actions"><span class="tag">Local review</span><button id="save">Export notes ↓</button></div>
+</div>
+<div class="hero row">
+<div><span class="tag" id="context"></span><h1 id="title"></h1><p id="policy"></p></div>
+<div id="tracker"><strong id="progressText" aria-live="polite"></strong><progress id="progress" aria-label="Findings assessed"></progress></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<nav id="tabs" aria-label="Review sections"></nav>
+<details id="notices" hidden><summary id="warnings"></summary><ul id="warningList"></ul></details>
+<div class="grid">
+<div>
+<div class="filters">
+<input id="search" placeholder="Search topics and evidence" aria-label="Search current section" type="search">
+<select id="severity" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+</div>
+<div id="list"></div>
+<div id="pager" class="row"><button id="prev">Previous</button><span id="pages" class="hint"></span><button id="next">Next</button></div>
+</div>
+<section id="detail" tabindex="-1" aria-label="Review details"></section>
+</div>
+<noscript>This interactive report needs JavaScript. Open the CSV registers for a text-based review.</noscript>
+<footer>
+<div class="actions" id="registers">
+<a href="risks.csv" download>Findings</a><a href="clauses.csv" download>Clause register</a>
+<a href="dates.csv" download>Dates</a><a href="calendar.ics" download>Calendar</a><a href="review.json" download>Evidence JSON</a>
+<a href="changes.csv" download id="changes" hidden>Changes</a>
+</div>
+<p>Review pointers only. Confirm dates, language and obligations with counsel before acting. This report contains contract text. Keep it private. Notes last only until this page closes or reloads.</p>
+</footer>
+</main>
+<script type="application/json" id="data">BUNDLE_JSON</script>
+<script nonce="SCRIPT_NONCE">
+"use strict";
+const $ = id => document.getElementById(id);
+const bundle=JSON.parse($("data").textContent), review=bundle.review, diff=bundle.comparison;
+const evidence=new Map(review.evidence.map(b=>[b.id,b]));
+const notes=review.issues.map(()=>({status:"Open",note:""}));
+const el=(tag,text,cls="")=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;};
+const annotation=(title,text,cls="")=>{
+ const quote=el("blockquote",text,cls);
+ quote.prepend(el("span",title,"tag"));return quote;
+};
+const getText=ids=>ids.map(id=>evidence.get(id).text).join(" ");
+const ownerLabel=(owner,status)=>owner+" · "+status;
+const cardData={
+ Findings:review.issues.map((r,n)=>({title:r.title,subtitle:r.owner,badge:r.severity,ids:r.evidence,body:r.message,n})),
+ Clauses:review.clauses.map(c=>({title:c.title,subtitle:c.owner,badge:c.matches.length+" matches",
+   ids:c.matches.map(m=>m.evidence),body:c.matches.flatMap(m=>m.measurements.map(v=>v.phrase)).join(" · ")})),
+ Dates:review.dates.map(d=>({title:d.label,subtitle:d.date,badge:d.kind==="derived"?"Calculated":"In text",body:d.basis,ids:d.evidence}))
+};
+if(diff){
+ if($("changes"))$("changes").hidden=false;
+ cardData.Changes=diff.topics.map(c=>({title:c.title,badge:c.kind,body:diff.before.name+" → "+diff.after.name,
+  subtitle:c.before.issues.length+" → "+c.after.issues.length+" findings",change:c}));
+ if(diff.dates_added.length || diff.dates_removed.length)cardData.Changes.push({
+  title:"Timeline",badge:"dates",subtitle:"Added and removed dates",body:"Confirm any calendar updates manually.",
+  change:{before:{passages:diff.dates_removed,issues:[]},after:{passages:diff.dates_added,issues:[]}}});
+}
+$("context").textContent=diff?"Revision review":"Contract review";
+$("title").textContent=review.source.name;
+$("policy").textContent=review.policy+" · "+review.evidence.length+" passages";
+const warnings=review.warnings.concat((bundle.baseline?.warnings||[]).map(s=>"Earlier draft · "+s));
+if(warnings.length){
+ $("notices").hidden=false;$("warnings").textContent="Extraction notes ("+warnings.length+")";
+ for(const w of warnings)$("warningList").append(el("li",w));
+}
+let view=diff?"Changes":"Findings",page=0,selected=null;
+const limit=5;
+const progress=()=>{
+ const n=notes.filter(x=>x.status!=="Open").length;
+ $("progressText").textContent=notes.length?n+" of "+notes.length+" assessed":"No rule findings";
+ $("progress").max=notes.length||1;$("progress").value=n;
+};
+function show(){
+ const d=$("detail");d.replaceChildren();
+ if(!selected){d.append(el("h2","Nothing to display"),el("p","Clear filters or explore another section."));return;}
+ const r=selected;
+ const back=el("button","↑ Back to results");back.id="back";back.onclick=()=>$("search").focus();
+ d.append(back,el("div",r.subtitle,"tag"),el("h2",r.title),el("p",r.body));
+ if(r.change){
+  for(const key of ["before","after"]){
+   const item=r.change[key],label=key==="before"?"Earlier":"Current";
+   d.append(annotation(label,item.passages.join("\n")||"No corresponding passage",key));
+   for(const reason of item.issues)d.append(el("p",reason));
+  }
+ }else{
+  if(!r.ids.length)d.append(el("p","No matching passage. Check the original for alternative wording."));
+  for(const id of r.ids){
+   const b=evidence.get(id);d.append(annotation(id+" · "+b.location,b.text));
+  }
+ }
+ if(r.n!==undefined){
+  const note=notes[r.n], panel=el("div","","status");
+  const status=el("select",""),label=el("label","Disposition");
+  for(const s of ["Open","Escalate","Request revision","Accept with rationale"])status.add(new Option(s,s));
+  status.value=note.status;
+  status.onchange=()=>{note.status=status.value;progress();draw(false)};
+  label.append(status);
+  const noteLabel=el("label","Review notes"),text=el("textarea","");
+  text.value=note.note;text.placeholder="Record a rationale or next action.";
+  text.oninput=()=>{note.note=text.value};noteLabel.append(text);
+  panel.append(label,noteLabel,el("p","Export notes before closing this page.","hint"));
+  d.append(panel);
+ }
+}
+function draw(details=true){
+ const q=$("search").value.toLowerCase().trim(),priority=$("severity").value.toLowerCase();
+ const rows=cardData[view].filter(r=>(view!=="Findings"||!priority||r.badge===priority)&&
+ (!q || (JSON.stringify(r)+" "+getText(r.ids||[])).toLowerCase().includes(q)));
+ const slice=rows.slice(page*limit,(page+1)*limit);
+ if(!slice.includes(selected))selected=slice[0];
+ $("list").replaceChildren();
+ if(!rows.length)$("list").append(el("p","No records found.","hint"));
+ slice.forEach(r=>{
+  const button=el("button","","item"),row=el("div","","row");
+  row.append(el("strong",r.title),el("span",r.badge,"severity "+(r.n===undefined?"":r.badge)));
+  button.append(row,el("p",r.n===undefined?r.subtitle:ownerLabel(r.subtitle,notes[r.n].status)));
+  if(r.n!==undefined)button.append(el("p",r.body));
+  button.setAttribute("aria-current",r===selected);
+  button.onclick=()=>{selected=r;draw();$("detail").focus({preventScroll:true});
+    if(matchMedia("(max-width:840px)").matches)$("detail").scrollIntoView({block:"start"});};
+  $("list").append(button);
+ });
+ $("pager").hidden=rows.length<=limit;
+ $("prev").disabled=page===0;$("next").disabled=(page+1)*limit>=rows.length;
+ $("pages").textContent=(page+1)+" / "+Math.ceil(rows.length/limit);
+ if(details)show();
+}
+function selectView(name){
+ view=name;page=0;selected=null;$("search").value="";$("severity").value="";
+ $("severity").hidden=view!=="Findings";
+ for(const button of $("tabs").children)button.setAttribute("aria-pressed",button.dataset.view===view);
+ draw();
+}
+for(const [name,items] of Object.entries(cardData)){
+ const tab=el("button",name);tab.dataset.view=name;tab.append(el("b",items.length));tab.onclick=()=>selectView(name);$("tabs").append(tab);
+}
+$("prev").onclick=()=>{page--;draw()};
+$("next").onclick=()=>{page++;draw()};
+$("search").oninput=$("severity").onchange=()=>{page=0;draw()};
+$("save").onclick=()=>{
+ const quote=s=>'"'+(/^[\s]*[=+@\-＝＋＠－]|^[\t\r\n]/.test(s)?"'":"")+String(s).replaceAll('"','""')+'"';
+ const rows=[["Source SHA256","Item","Topic","Finding","Owner","Evidence","Status","Notes"]];
+ notes.forEach((n,i)=>{const r=review.issues[i];rows.push([review.source.sha256,i+1,r.title,r.message,r.owner,r.evidence.join(" "),n.status,n.note]);});
+ const blob=new Blob(["\ufeff"+rows.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="review-notes.csv";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+progress();selectView(view);
+</script>
+</body>
+</html>
