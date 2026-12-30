@@ -2,9 +2,11 @@
 
 [**Interactive portfolio**](https://kashifsmerchant.github.io/kashifsmerchant/) &nbsp; · &nbsp; [Career & case studies](https://kashifmerchant.com/portfolio) &nbsp; · &nbsp; [Résumé](https://kashifmerchant.com/resume.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/kashifsmerchant/) &nbsp; · &nbsp; Dallas, TX
 
-I lead product teams building AI assistants for enterprise workflows. Over **12+ years in product**, I’ve helped ship **15+ AI and machine learning products** across **five industries**.
+I lead product teams reimagining business workflows with **AI agents and assistants**. In **12+ years in product**, I’ve helped ship **15+ AI and machine learning products** across **five industries**.
 
-My focus is **how people stay in control when AI takes action**. In [AssistIQ](#inside-assistiq), a booking can look right even when the agent submits it twice. I build these independent demos so you can test what an agent actually did against what you approved.
+My work on **AI and agent platforms** focuses on capabilities teams can reuse across workflows. A shared **registry** helps teams discover agents and tools. A **context plane** supplies the information each agent is allowed to use. **Governance** sets the boundaries for when agents can act and when they need human approval.
+
+I build independent demos so you can test those boundaries. Try revoking access to a data source, changing a booking after approval or handing a task from one agent to another.
 
 ## Test the guardrails
 
