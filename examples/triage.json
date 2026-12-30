@@ -1,0 +1,33 @@
+{
+  "name": "Ticket triage",
+  "nodes": [
+    {
+      "id": "router",
+      "tool": "route_text",
+      "args": {
+        "text": {"$ref": "input.ticket"},
+        "routes": {
+          "billing": ["invoice", "charged", "refund"],
+          "support": ["failed", "broken", "error"]
+        }
+      }
+    },
+    {
+      "id": "review",
+      "tool": "approval",
+      "needs": ["router"],
+      "when": {"left": {"$ref": "nodes.router.matched"}, "op": "eq", "right": false},
+      "args": {
+        "message": "Approve routing this ambiguous ticket to manual review?",
+        "preview": {"$ref": "nodes.router.evidence"}
+      }
+    },
+    {
+      "id": "handoff",
+      "tool": "record",
+      "needs": ["router", "review"],
+      "join": "settled",
+      "args": {"destination": {"$ref": "nodes.router.route"}, "ticket": {"$ref": "input.ticket"}}
+    }
+  ]
+}

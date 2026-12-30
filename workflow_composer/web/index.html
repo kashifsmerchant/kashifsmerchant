@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="composer" content="__TOKEN__">
+<title>Workflow Composer</title>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0b6157"/><path d="M18 10v8m-9 7v-7h18v7" stroke="white" fill="none" stroke-width="2"/><circle cx="18" cy="10" r="4" fill="#ffa279"/><circle cx="9" cy="25" r="3.5" fill="white"/><circle cx="27" cy="25" r="3.5" fill="white"/></svg>
+    Workflow Composer
+  </div>
+  <nav><button id="reset">Reset</button><button id="import">Import</button><button id="export">Export JSON ↓</button></nav>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="title"><input id="name" aria-label="Workflow name" placeholder="Untitled workflow"><span id="stats"></span></div>
+    <div class="actions"><button id="validate">Validate</button><button id="run" class="primary"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2L14 8L3 14Z" fill="currentColor"/></svg>Run workflow</button></div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <section aria-label="Graph" id="canvas">
+      <div class="bar"><button id="add">＋ Add node</button><span id="summary"></span></div>
+      <div id="scroll" tabindex="0" aria-label="Scrollable workflow graph">
+        <div id="graph"></div>
+      </div>
+      <div class="hint">Select a node to edit its inputs, connections and conditions.</div>
+    </section>
+    <aside>
+      <nav aria-label="Inspector"><button id="nodeTab">Node</button><button id="inputTab">Input</button><button id="runTab">Run log</button></nav>
+      <div id="nodePanel" class="panel">
+        <div id="output" hidden><div class="row"><strong>Node output</strong><button id="saveResult">Save JSON ↓</button></div><pre id="outputJSON"></pre></div>
+        <div class="row"><label>Node ID<input id="nodeId" spellcheck="false" maxlength="64"></label>
+        <label>Tool<select id="tool"></select></label></div>
+        <p id="description"></p>
+        <fieldset><legend>Run after</legend><div id="edges"></div></fieldset>
+        <label>Arguments <small>JSON</small><textarea id="args" spellcheck="false" rows="8"></textarea></label>
+        <details id="settings">
+          <summary>Conditions, joins and retries</summary>
+          <label>Condition <small>Optional JSON</small><textarea id="when" spellcheck="false" rows="5" placeholder='{"left":{"$ref":"input.total"},"op":"gt","right":10}'></textarea></label>
+          <label>When a dependency is skipped<select id="join"><option value="all">Skip this node</option><option value="settled">Continue with missing values as null</option></select></label>
+          <label>Transient retries<input type="number" step="1" min="0" max="5" id="retries"></label>
+        </details>
+        <div class="row"><button id="remove" class="danger">Remove</button><button id="apply" class="primary">Apply edits</button></div>
+      </div>
+      <div id="inputPanel" class="panel" hidden>
+        <label>Workflow input <small>JSON</small><textarea rows="18" id="data" spellcheck="false"></textarea></label>
+        <button id="loadData">Load input file</button>
+        <p>Use <code>{"$ref":"input.field"}</code> in a node argument. Change the data here and start a new run.</p>
+      </div>
+      <div id="runPanel" class="panel" hidden>
+        <div id="activity"></div>
+        <div id="downloads"><button id="checkpoint">Save checkpoint ↓</button><button id="results">Outputs ↓</button></div>
+        <ol id="history"></ol>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer>Local runner · Changes stay in memory. Export your workflow and save checkpoints before closing.</footer>
+</body></html>

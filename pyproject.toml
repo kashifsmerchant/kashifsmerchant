@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "km-workflow-composer"
+version = "1.0.0"
+license = {file="LICENSE"}
+authors = [{name="Kashif Merchant"}]
+requires-python = ">=3.11"
+description = "A local workflow editor and resumable DAG runner for JSON data"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+workflow-composer = "workflow_composer.__main__:main"
+
+[tool.setuptools]
+packages = ["workflow_composer"]
+
+[tool.setuptools.package-data]
+workflow_composer = ["web/*", "*.json"]
