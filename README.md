@@ -2,9 +2,9 @@
 
 [**Interactive portfolio**](https://kashifsmerchant.github.io/kashifsmerchant/) &nbsp; · &nbsp; [Career & case studies](https://kashifmerchant.com/portfolio) &nbsp; · &nbsp; [Résumé](https://kashifmerchant.com/resume.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/kashifsmerchant/) &nbsp; · &nbsp; Dallas, TX
 
-I lead teams building AI assistants for enterprise workflows. In **12+ years in product**, I’ve helped bring **15+ AI and machine learning products** to production across **five industries**.
+I lead product teams building AI assistants for enterprise workflows. Over **12+ years in product**, I’ve helped ship **15+ AI and machine learning products** across **five industries**.
 
-A correct answer can hide a duplicate action. I build these independent demos to check whether an agent did exactly what a person approved.
+My focus is **how people stay in control when AI takes action**. In [AssistIQ](#inside-assistiq), a booking can look right even when the agent submits it twice. I build these independent demos so you can test what an agent actually did against what you approved.
 
 ## Test the guardrails
 
