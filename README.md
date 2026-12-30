@@ -1,144 +1,108 @@
-<a href="https://kashifsmerchant.github.io/kashifsmerchant/"><img src="assets/banner.svg" width="100%" alt="Kashif Merchant · AI Product Leader"></a>
-
-<p align="center"><strong>Reimagining business workflows with AI agents, assistants and reusable enterprise platforms.</strong></p>
+<a href="https://kashifsmerchant.github.io/kashifsmerchant/"><img src="assets/banner.svg" width="100%" alt="Kashif Merchant · AI Product Leader · AI agents for enterprise workflows"></a>
 
 [**Interactive portfolio**](https://kashifsmerchant.github.io/kashifsmerchant/) &nbsp; · &nbsp; [Career & case studies](https://kashifmerchant.com/portfolio) &nbsp; · &nbsp; [Résumé](https://kashifmerchant.com/resume.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/kashifsmerchant/) &nbsp; · &nbsp; Dallas, TX
 
-I lead product teams building **AI agents and assistants** that help people make decisions and carry them out. In **12+ years in product**, I’ve helped ship **15+ AI and machine learning products** across **five industries**.
+I lead teams building **AI agents and assistants** for enterprise workflows. In **12+ years in product**, I’ve helped ship **15+ AI and machine learning products** across **five industries**.
 
-I focus on **AI and agent platforms** that let teams reuse capabilities across products. A **registry** helps teams find agents and tools. A **context plane** supplies information each agent can access. **Governance** defines when an agent can act and when it needs approval.
+I design platforms so teams can reuse capabilities across workflows. An [agent registry](https://kashifsmerchant.github.io/kashifsmerchant/projects/relay/) helps them find the right tool. The [context plane](https://kashifsmerchant.github.io/kashifsmerchant/projects/briefcase/) limits what each agent can see. [Governance rules](https://kashifsmerchant.github.io/kashifsmerchant/projects/counteroffer/) decide when a person needs to step in.
 
-[**Open-source tools**](#open-source-tools) · [Try AssistIQ](#assistiq) · [Agent demos](#agent-demos) · [Featured projects](#featured-projects) · [Browse by capability](#browse-by-capability)
+## Open-source agent tools
 
-## Open-source tools
+[![Python 3.11+](assets/agents/python.svg)](https://github.com/kashifsmerchant/kashifsmerchant/tree/main/agents) [![SQLite](assets/agents/sqlite.svg)](https://github.com/kashifsmerchant/mission-control) [![MIT license](assets/agents/mit.svg)](https://github.com/kashifsmerchant/workflow-composer/blob/main/LICENSE) [![Agent integration status](https://github.com/kashifsmerchant/kashifsmerchant/actions/workflows/agent-suite.yml/badge.svg)](https://github.com/kashifsmerchant/kashifsmerchant/actions/workflows/agent-suite.yml)
 
-Fork any of these seven MIT-licensed Python projects, or run them together. Each repository includes source, tests and examples you can adapt to your own data.
-
-[**Fork the collection**](https://github.com/kashifsmerchant/kashifsmerchant/fork) · [Setup guide](agents/) · [One workflow using all seven](agents/integration.md)
-
-| Project | What it does | Get started |
-| --- | --- | --- |
-| [**Mission Control**](https://github.com/kashifsmerchant/mission-control) | Queue real jobs, pause workers and approve a specific proposal before execution. | [Fork](https://github.com/kashifsmerchant/mission-control/fork) · [ZIP](https://github.com/kashifsmerchant/mission-control/archive/refs/heads/main.zip) |
-| [**Workflow Composer**](https://github.com/kashifsmerchant/workflow-composer) | Connect tools visually, branch on results and resume from saved checkpoints. | [Fork](https://github.com/kashifsmerchant/workflow-composer/fork) · [ZIP](https://github.com/kashifsmerchant/workflow-composer/archive/refs/heads/main.zip) |
-| [**Policy Studio**](https://github.com/kashifsmerchant/policy-studio) | Tune decision thresholds, test labeled cases and roll back a policy release. | [Fork](https://github.com/kashifsmerchant/policy-studio/fork) · [ZIP](https://github.com/kashifsmerchant/policy-studio/archive/refs/heads/main.zip) |
-| [**Agent Time Machine**](https://github.com/kashifsmerchant/agent-time-machine) | Replay decisions against new rules and detect changed or duplicate actions. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html) · [Fork](https://github.com/kashifsmerchant/agent-time-machine/fork) · [ZIP](https://github.com/kashifsmerchant/agent-time-machine/archive/refs/heads/main.zip) |
-| [**Shadow Mode**](https://github.com/kashifsmerchant/shadow-mode) | Compare candidate decisions with human reviews and flag unsafe approvals. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html) · [Fork](https://github.com/kashifsmerchant/shadow-mode/fork) · [ZIP](https://github.com/kashifsmerchant/shadow-mode/archive/refs/heads/main.zip) |
-| [**Contract Navigator**](https://github.com/kashifsmerchant/contract-navigator) | Compare contract revisions, cite clauses and export renewal deadlines. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html) · [Fork](https://github.com/kashifsmerchant/contract-navigator/fork) · [ZIP](https://github.com/kashifsmerchant/contract-navigator/archive/refs/heads/main.zip) |
-| [**Context Detective**](https://github.com/kashifsmerchant/context-detective) | Trace unsupported claims to stale, missing or restricted sources and rerun retrieval. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html) · [Fork](https://github.com/kashifsmerchant/context-detective/fork) · [ZIP](https://github.com/kashifsmerchant/context-detective/archive/refs/heads/main.zip) |
-
-## AssistIQ
-
-**Flagship project · Booking assistant**
-
-A customer approves a move to 10 a.m. The request changes to 4 p.m. before the assistant submits it. Should the move go through?
-
-[![AssistIQ booking preview with the proposed time, approval step and decision trace](assets/assistiq.jpg)](https://kashifsmerchant.github.io/assistiq-portfolio/)
-
-<details>
-<summary><strong>Submit the approved time of 10 a.m.</strong> · Reveal the outcome</summary>
-
-The approved request matches the proposed move. The assistant makes one call and records the change in the audit log. Try **Move a booking** in the [simulator](https://kashifsmerchant.github.io/assistiq-portfolio/).
-
-</details>
-
-<details>
-<summary><strong>Submit the new time of 4 p.m.</strong> · Reveal the outcome</summary>
-
-The booking stays put. Asking again adds a step, but keeps the customer in control of the exact time. Try **Changed request** in the [simulator](https://kashifsmerchant.github.io/assistiq-portfolio/).
-
-</details>
-
-<details>
-<summary><strong>Submit the approved move twice</strong> · Reveal the test result</summary>
-
-The final time looks right. The extra call still fails one of 73 checks and puts the simulated release on hold. Open **Evaluations** and choose **Inject duplicate call** to see why the action history matters.
-
-</details>
-
-[**Launch AssistIQ**](https://kashifsmerchant.github.io/assistiq-portfolio/) · [Decision engine](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/engine.js) · [73 evaluation cases](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/evaluations.js) · [Architecture](https://github.com/kashifsmerchant/assistiq-portfolio)
-
-## Agent demos
-
-Explore three reusable capabilities in the [interactive platform diagram](https://kashifsmerchant.github.io/kashifsmerchant/). Each demo uses fictional data and runs locally in your browser.
-
-| Live demo | Decision to test | Product trade-off |
-| --- | --- | --- |
-| [**Relay**](https://kashifsmerchant.github.io/kashifsmerchant/projects/relay/)<br>[Source](projects/relay/) | Choose speed or cost when the registry routes a $200 US credit. | Saving five cents adds 2.6 seconds. Neither setting changes an agent’s spending limit. |
-| [**Briefcase**](https://kashifsmerchant.github.io/kashifsmerchant/projects/briefcase/)<br>[Source](projects/briefcase/) | Give a payment partner consent to investigate a refund, then revoke ledger access. | The transfer ID disappears. Withholding the packet protects the customer but delays the investigation. |
-| [**Counteroffer**](https://kashifsmerchant.github.io/kashifsmerchant/projects/counteroffer/)<br>[Source](projects/counteroffer/) | Buy 240 scanner cases. Try a split shipment and then select manager sign-off. | Two deliveries save $370. A shorter deadline pushes the order above the agent’s $4,000 limit. |
-
-## Featured projects
+Fork any of these **seven Python projects** or [run them together](agents/integration.md) to review a contract renewal. Each includes a library, CLI, examples and tests. The examples run locally without an API key.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/groundtruth/"><img width="100%" src="assets/groundtruth.jpg" alt="GroundTruth policy review"></a>
-      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/groundtruth/"><b>GroundTruth</b></a><br>
-      Which policy can the assistant cite?
-      <br><br><a href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/groundtruth/">Source</a>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kashifsmerchant/workflow-composer#start-in-the-browser"><img src="assets/agents/workflow-composer.png" width="100%" alt="Invoice workflow paused before export"></a>
+      <br><a href="https://github.com/kashifsmerchant/workflow-composer"><strong>Workflow Composer</strong></a>
+      <br>Build an invoice workflow that pauses for approval and resumes from a checkpoint.
+      <br><a href="https://github.com/kashifsmerchant/workflow-composer#start-in-the-browser">Setup</a> · <a href="https://github.com/kashifsmerchant/workflow-composer/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/workflow-composer/archive/refs/heads/main.zip">ZIP</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/agentops/"><img width="100%" src="assets/agentops.jpg" alt="AgentOps shared workspace"></a>
-      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/agentops/"><b>AgentOps</b></a><br>
-      Who can edit a file after a handoff?
-      <br><br><a href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/agentops/">Source</a>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kashifsmerchant/mission-control#open-the-operator-console"><img src="assets/agents/mission-control.png" width="100%" alt="Operator console with three jobs and one awaiting review"></a>
+      <br><a href="https://github.com/kashifsmerchant/mission-control"><strong>Mission Control</strong></a>
+      <br>Queue agent jobs, inspect a $5 invoice discrepancy and approve the proposed resolution.
+      <br><a href="https://github.com/kashifsmerchant/mission-control#open-the-operator-console">Setup</a> · <a href="https://github.com/kashifsmerchant/mission-control/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/mission-control/archive/refs/heads/main.zip">ZIP</a>
     </td>
-    <td width="33%" valign="top">
-      <a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/morrow/"><img width="100%" src="assets/morrow.jpg" alt="Morrow trip planner"></a>
-      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/projects/morrow/"><b>Morrow</b></a><br>
-      What happens when a traveler withdraws approval?
-      <br><br><a href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/morrow/">Source</a>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html"><img src="assets/agents/contract-navigator.png" width="100%" alt="Payment terms changing from Net 15 to Net 45"></a>
+      <br><a href="https://github.com/kashifsmerchant/contract-navigator"><strong>Contract Navigator</strong></a>
+      <br>Spot a change from Net 15 to Net 45, check the original clause and export renewal deadlines.
+      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html">Report</a> · <a href="https://github.com/kashifsmerchant/contract-navigator/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/contract-navigator/archive/refs/heads/main.zip">ZIP</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html"><img src="assets/agents/context-detective.png" width="100%" alt="Retrieval audit showing which claims have supporting evidence"></a>
+      <br><a href="https://github.com/kashifsmerchant/context-detective"><strong>Context Detective</strong></a>
+      <br>Trace a stale citation. Replay the search with the permissions in effect at the time.
+      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html">Audit</a> · <a href="https://github.com/kashifsmerchant/context-detective/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/context-detective/archive/refs/heads/main.zip">ZIP</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kashifsmerchant/policy-studio#try-a-release"><img src="assets/agents/policy-studio.png" width="100%" alt="Policy test results with one changed decision in four cases"></a>
+      <br><a href="https://github.com/kashifsmerchant/policy-studio"><strong>Policy Studio</strong></a>
+      <br>Test a higher refund limit, inspect each decision and roll back a policy release.
+      <br><a href="https://github.com/kashifsmerchant/policy-studio#try-a-release">Setup</a> · <a href="https://github.com/kashifsmerchant/policy-studio/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/policy-studio/archive/refs/heads/main.zip">ZIP</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html"><img src="assets/agents/agent-time-machine.png" width="100%" alt="Replay comparing the old and new decisions on four returns"></a>
+      <br><a href="https://github.com/kashifsmerchant/agent-time-machine"><strong>Agent Time Machine</strong></a>
+      <br>Replay past returns to see which decisions and tool calls a new policy would change.
+      <br><a href="https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html">Replay</a> · <a href="https://github.com/kashifsmerchant/agent-time-machine/fork">Fork</a> · <a href="https://github.com/kashifsmerchant/agent-time-machine/archive/refs/heads/main.zip">ZIP</a>
     </td>
   </tr>
 </table>
 
-[**Run all three checks**](https://kashifsmerchant.github.io/kashifsmerchant/#guardrails) in your browser. The [checks](portfolio-checks.js) use each demo’s own rules and fictional data.
+### Would you let an agent approve refunds?
+
+[**Shadow Mode**](https://github.com/kashifsmerchant/shadow-mode) compares an agent’s recommendations with past decisions before it can act. In the sample, three of four decisions match. On the fourth, the agent would approve a refund that the current policy flags for review.
+
+[**Inspect the release decision**](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html) · [Fork Shadow Mode](https://github.com/kashifsmerchant/shadow-mode/fork) · [Download ZIP](https://github.com/kashifsmerchant/shadow-mode/archive/refs/heads/main.zip)
 
 <details>
-<summary><strong>GroundTruth</strong> · Two policies give guests 14 and 30 days. Pick one or wait?</summary>
+<summary><strong>Preview Shadow Mode</strong> · Compare the four decisions</summary>
 
-The assistant withholds the answer and citation until a reviewer resolves the conflict. That delay prevents a confident answer based on an arbitrary choice. Undo the review to reopen the conflict.
+[![Shadow Mode report with one new approval and a hold on the release](assets/agents/shadow-mode.png)](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html)
 
 </details>
 
 <details>
-<summary><strong>AgentOps</strong> · Atlas sends a late edit after Nova takes over. Accept it?</summary>
+<summary><strong>Run all seven tools</strong> · Review a contract renewal</summary>
 
-The workspace blocks the edit. Atlas must coordinate further changes with Nova. That extra step protects the recovered draft from a late overwrite.
+A supplier cuts the notice period from **90 days to 30**. Can an assistant skip procurement review when drafting a reminder? Run three drafts through the same workflow and see why one outdated citation still needs a reviewer.
+
+[**Follow the walkthrough**](agents/integration.md) · [Read the Python example](agents/integrated.py) · [Fork the collection](https://github.com/kashifsmerchant/kashifsmerchant/fork) · [Setup guide](agents/)
+
+</details>
+
+## Try an assistant in your browser
+
+[**Launch AssistIQ**](https://kashifsmerchant.github.io/assistiq-portfolio/) and select **Changed request**. Approve a move to 10 a.m. and watch what happens when the submitted time changes to 4 p.m. Then open **Evaluations** and try **Inject duplicate call**.
+
+[Decision engine](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/engine.js) · [73 evaluation cases](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/evaluations.js) · [Run three more safety checks](https://kashifsmerchant.github.io/kashifsmerchant/#guardrails)
+
+<details>
+<summary><strong>Preview AssistIQ</strong> · Inspect the booking and decision trace</summary>
+
+[![AssistIQ asking for approval before changing a studio booking](assets/assistiq.jpg)](https://kashifsmerchant.github.io/assistiq-portfolio/)
 
 </details>
 
 <details>
-<summary><strong>Morrow</strong> · A traveler withdraws approval for a $48 canoe rental. Cancel the trip?</summary>
+<summary><strong>Explore 15 more interactive projects</strong> · Fictional scenarios, no setup</summary>
 
-Only the rental stops. The walk and picnic stay on the itinerary. Tracking approval for each activity takes more work, but travelers can change one decision without rebuilding the trip.
+| Capability | Projects |
+| --- | --- |
+| Tool selection and handoffs | [Relay](https://kashifsmerchant.github.io/kashifsmerchant/projects/relay/) · [Briefcase](https://kashifsmerchant.github.io/kashifsmerchant/projects/briefcase/) · [AgentOps](https://kashifsmerchant.github.io/kashifsmerchant/projects/agentops/) |
+| Evidence and policy | [GroundTruth](https://kashifsmerchant.github.io/kashifsmerchant/projects/groundtruth/) · [Context Stack](https://kashifsmerchant.github.io/kashifsmerchant/projects/context-stack/) · [Policy Wind Tunnel](https://kashifsmerchant.github.io/kashifsmerchant/projects/policy-wind-tunnel/dist/) |
+| Negotiation and consent | [Counteroffer](https://kashifsmerchant.github.io/kashifsmerchant/projects/counteroffer/) · [Morrow](https://kashifsmerchant.github.io/kashifsmerchant/projects/morrow/) · [Sage](https://kashifsmerchant.github.io/kashifsmerchant/projects/sage/) |
+| Workflow design and recovery | [Workflow Compiler](https://workflow-compiler-kashif.vercel.app/) · [Workstream Rebuilder](https://workstream-rebuilder-kashif.vercel.app/) · [Undo Plan](https://undo-plan-kashif.vercel.app/) |
+| Verification and measurement | [Promise-to-Proof](https://kashifsmerchant.github.io/kashifsmerchant/projects/promise-to-proof/dist/) · [Nightfall](https://kashifsmerchant.github.io/kashifsmerchant/projects/nightfall/) · [Surface Replay](https://kashifsmerchant.github.io/kashifsmerchant/projects/surface-replay/) |
+
+[Browse the full portfolio and source code](https://kashifsmerchant.github.io/kashifsmerchant/#work)
 
 </details>
-
-## Browse by capability
-
-### Context and governance
-
-| Live demo | Try this | Product trade-off |
-| --- | --- | --- |
-| [**Context Stack**](https://kashifsmerchant.github.io/kashifsmerchant/projects/context-stack/)<br>[Source](projects/context-stack/) | Revoke ledger access. Watch the measured 72% disappear from the brief. | A shorter brief respects current permissions and keeps forecasts separate from facts. |
-| [**Policy Wind Tunnel**](https://kashifsmerchant.github.io/kashifsmerchant/projects/policy-wind-tunnel/dist/)<br>[Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/policy-wind-tunnel) | Apply a new return policy to older orders. | Testing past orders slows rollout but exposes changes to earlier commitments. |
-| [**Promise-to-Proof**](https://kashifsmerchant.github.io/kashifsmerchant/projects/promise-to-proof/dist/)<br>[Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/promise-to-proof) | Trace a corrected invoice to its intended recipient. | Checking delivery takes longer than marking the task complete when the invoice changes. |
-
-### Workflow design and recovery
-
-| Live demo | Try this | Product trade-off |
-| --- | --- | --- |
-| [**Workflow Compiler**](https://workflow-compiler-kashif.vercel.app/)<br>[Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/release/workflow-compiler-20261229/projects/workflow-compiler) | Build a workflow from one example. Find a rule the example leaves open. | Asking for clarification slows setup but avoids turning a guess into a rule. |
-| [**Workstream Rebuilder**](https://workstream-rebuilder-kashif.vercel.app/)<br>[Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/portfolio/workstream-rebuilder-release-4/projects/workstream-rebuilder) | Speed up intake and inspect the next queue. | Faster intake can increase wait times downstream. |
-| [**Undo Plan**](https://undo-plan-kashif.vercel.app/)<br>[Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/release/undo-plan-2026-12-29/projects/undo-plan) | Reverse an update after someone edits the same record. | Selective undo can leave cleanup work, but it protects later edits. |
-| [**Sage**](https://kashifsmerchant.github.io/kashifsmerchant/projects/sage/)<br>[Source](projects/sage/) | Shift the start of spring and review reminders before calendar export. | Review adds a step and gives people a chance to catch unwanted changes. |
-
-### Data privacy and measurement
-
-| Live demo | Try this | Product trade-off |
-| --- | --- | --- |
-| [**Nightfall**](https://kashifsmerchant.github.io/kashifsmerchant/projects/nightfall/)<br>[Source](projects/nightfall/) | Compare 30 sample nights or open an Oura export locally. | Local analysis keeps personal data on the device and requires a manual import. |
-| [**Surface Replay**](https://kashifsmerchant.github.io/kashifsmerchant/projects/surface-replay/)<br>[Source](projects/surface-replay/) | Undo a camera turn, then try a smile or a partial view. | Withholding a comparison leaves gaps when the visible geometry cannot support a reliable match. |
-
-These independent demos start with fictional data. [Explore the full portfolio](https://kashifsmerchant.github.io/kashifsmerchant/) · [Connect on LinkedIn](https://www.linkedin.com/in/kashifsmerchant/)
