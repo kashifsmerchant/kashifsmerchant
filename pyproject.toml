@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "km-context-detective"
+version = "1.0.0"
+license = {file="LICENSE"}
+authors = [{name="Kashif Merchant"}]
+description = "Audit retrieval traces and replay evidence selection against time and access policies."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+context-detective = "context_detective.__main__:main"
+
+[tool.setuptools]
+packages = ["context_detective"]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "refund-2024",
+    "source": "Payments handbook · 2024",
+    "text": "Refund settlement takes 10 business days.",
+    "expires_at": "2025-01-01",
+    "facts": {"payments.refund.business_days": 10}
+  },
+  {
+    "id": "refund-2025",
+    "source": "Payments handbook · 2025",
+    "text": "Refund settlement takes five business days.",
+    "valid_from": "2025-01-01",
+    "facts": {"payments.refund.business_days": 5}
+  },
+  {
+    "id": "review-draft",
+    "source": "Acorn operations · unpublished draft",
+    "tenant": "acorn",
+    "permissions": ["finance"],
+    "text": "Refund settlement proposal for selected accounts.",
+    "facts": {"payments.refund.business_days": 1}
+  },
+  {
+    "id": "returns-east",
+    "source": "Store returns · East",
+    "text": "Store returns require a receipt within 30 days.",
+    "facts": {"retail.standard.return_days": 30}
+  },
+  {
+    "id": "returns-faq",
+    "source": "Customer FAQ · East",
+    "text": "Store returns are available within 14 days.",
+    "facts": {"retail.standard.return_days": 14}
+  },
+  {
+    "id": "seat-terms",
+    "source": "Orbit contracts · Addendum 3",
+    "tenant": "orbit",
+    "permissions": ["contracts"],
+    "text": "Orbit seat upgrades take effect on renewal.",
+    "facts": {"orbit.seat_upgrade": "renewal"}
+  }
+]
