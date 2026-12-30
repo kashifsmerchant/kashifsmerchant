@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "km-shadow-mode"
+version = "1.0.0"
+description = "Evaluate shadow decisions with paired observations and release gates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file="LICENSE"}
+authors = [{name="Kashif Merchant"}]
+dependencies = []
+
+[project.scripts]
+shadow-mode = "shadow_mode.__main__:main"
+
+[tool.setuptools]
+packages = ["shadow_mode"]
+[tool.setuptools.package-data]
+shadow_mode = ["*.html"]

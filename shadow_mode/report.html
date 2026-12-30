@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAME_HERE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#123036;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1160px,92%);margin:auto;padding-bottom:60px}header,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cad7d1;padding:24px 0;color:#096457;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}header b:before{content:"";display:inline-block;width:28px;height:4px;background:coral;vertical-align:middle;margin-right:12px}
+h1,h2{letter-spacing:-.05em;line-height:1.08}h1{font-size:clamp(36px,5vw,60px);margin:38px 0 8px}h2{font-size:24px;margin:4px 0 18px}p,small{color:#496263}
+button,select,input,textarea{max-width:100%;border:1px solid #becfc9;border-radius:8px;padding:10px 13px;background:white;font:inherit;color:inherit}textarea{display:block;resize:vertical;width:100%;font:14px/1.55 monospace;tab-size:2}button{font-weight:600;cursor:pointer}button:hover{border-color:#10846d;background:#d5f3e8;color:#10413f}button:disabled{opacity:.5;cursor:default}.primary{background:#086a5f;color:white;border-color:transparent}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{min-width:0;border:1px solid #d3dfd9;border-radius:16px;padding:22px;background:white;margin-top:18px;overflow:auto}label{display:block;font-weight:600;margin:10px 0 6px}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #dfe6e1}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#12473f;font:14px/1.55 monospace}#error{color:#a43511;font-weight:600;white-space:pre-wrap}#error:empty{display:none}.metrics{display:flex;gap:26px;flex-wrap:wrap;background:#133339;color:#c4ecde;padding:24px;border-radius:14px;margin:22px 0}.metrics strong{display:block;color:white;font-size:28px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #d3dfd9;vertical-align:top;overflow-wrap:anywhere}th{white-space:nowrap;color:#087469}td{min-width:92px}input[type=search]{width:min(420px,100%)}@media(max-width:760px){.split{display:block}section{padding:14px}.metrics{gap:16px}button{font-size:14px}}
+</style>
+<main><header><b>Kashif Merchant</b> LOCAL WORKSPACE</header>
+<h1>NAME_HERE</h1>
+<p>Filter by case, group or decision. Select a row to inspect its evidence.</p>
+<div class="metrics">BOXES_HERE</div>
+<div class="bar"><input type="search" placeholder="Search records" aria-label="Search records" id="query"><select id="kind" aria-label="Outcome filter"><option value="">All outcomes</option></select><button id="download">Export selection</button><span role="status" id="total"></span></div>
+<section><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><div class="bar"><button id="prev">Previous</button><button id="next">Next</button></div></section>
+<section><h2>Evidence</h2><pre id="detail">Choose a record</pre></section></main>
+<script type="application/json" id="data">PAYLOAD_HERE</script>
+<script>
+const $=id=>document.getElementById(id)
+const [rows,columns]=JSON.parse($('data').textContent)
+function add(t,text,p){const e=document.createElement(t);e.textContent=text;p.append(e);return e}
+for(const c of columns)add('th',c.replaceAll('_',' '),$('cols'))
+for(const s of new Set(rows.map(r=>r.status)))add('option',s,$('kind'))
+let offset=0,filtered=[]
+function render(){
+ filtered=rows.filter(r=>(!$('kind').value||r.status===$('kind').value)&&JSON.stringify(r).toLowerCase().includes($('query').value.toLowerCase()))
+ $('rows').replaceChildren();$('total').textContent=filtered.length? (offset+1)+'–'+Math.min(filtered.length,offset+50)+' of '+filtered.length:'No matches'
+ $('detail').textContent='Choose a record'
+ for(const row of filtered.slice(offset,offset+50)){let tr=add('tr','',$('rows'))
+ for(const c of columns){let cell=add('td',c==='id'?'':(row[c]??'—'),tr)
+ if(c==='id')add('button',row.id,cell).onclick=()=>{$('detail').textContent=JSON.stringify(row,null,2);$('detail').scrollIntoView({block:'nearest'})}}}
+ $('prev').disabled=!offset;$('next').disabled=offset+50>=filtered.length
+}
+$('prev').onclick=()=>{offset-=50;render()};$('next').onclick=()=>{offset+=50;render()}
+$('query').oninput=$('kind').onchange=()=>{offset=0;render()}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(filtered,null,2)],{type:'application/json'}));a.download='selection.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+render()
+</script></html>

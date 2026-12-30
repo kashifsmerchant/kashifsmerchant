@@ -1,0 +1,4 @@
+{"id": "R1", "group": "web", "reference": "review", "candidate": "allow"}
+{"id": "R2", "group": "web", "reference": "deny", "candidate": "deny"}
+{"id": "R3", "group": "phone", "reference": "review", "candidate": "review"}
+{"id": "R4", "group": "phone", "reference": "review", "candidate": "review"}

@@ -1,0 +1,4 @@
+{"id":"R1","at":"2026-01-05T08:10:00Z","group":"web","facts":{"amount":150,"blocked":false,"verified":true},"decision":"review"}
+{"id":"R2","at":"2026-01-05T09:30:00Z","group":"web","facts":{"amount":40,"blocked":true,"verified":true},"decision":"deny"}
+{"id":"R3","at":"2026-01-06T10:00:00Z","group":"phone","facts":{"amount":280,"blocked":false,"verified":true},"decision":"review"}
+{"id":"R4","at":"2026-01-07T10:00:00Z","group":"phone","facts":{"amount":50,"verified":true},"decision":"review"}
