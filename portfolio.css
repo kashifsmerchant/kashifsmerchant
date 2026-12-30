@@ -1003,6 +1003,17 @@ footer p {
 .tool-actions a {
   padding: 10px 0;
 }
+.tool-actions .tool-fork {
+  gap: 6px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  background: var(--teal);
+}
+.tool-actions .tool-fork:hover {
+  background: var(--ink);
+  text-decoration: none;
+}
 .tool-actions a:last-child {
   border: 1px solid var(--rule);
   padding: 9px 14px;
@@ -1030,5 +1041,15 @@ footer p {
   }
   #open-source .actions {
     gap: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .tool-actions {
+    grid-column: 1/-1;
+    gap: clamp(8px, 3vw, 14px);
+  }
+  .tool-actions .tool-fork,
+  .tool-actions a:last-child {
+    padding-inline: 10px;
   }
 }

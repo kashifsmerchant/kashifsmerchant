@@ -4,31 +4,31 @@ Seven independent Python projects for building and operating agent workflows. Ea
 
 [**Fork the collection**](https://github.com/kashifsmerchant/kashifsmerchant/fork) · [Run a workflow using all seven](integration.md) · [See the portfolio](https://kashifsmerchant.github.io/kashifsmerchant/#open-source)
 
-| Project | What you can build | Standalone release |
+| Portfolio copy | What you can build | Standalone repository |
 | --- | --- | --- |
-| [**Mission Control**](mission-control/) | Queue real jobs, pause workers and approve a specific proposal before execution. | [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/mission-control) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/mission-control.zip) |
-| [**Workflow Composer**](workflow-composer/) | Connect tools visually, branch on results and resume from saved checkpoints. | [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/workflow-composer) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/workflow-composer.zip) |
-| [**Policy Studio**](policy-studio/) | Tune decision thresholds, test labeled cases and roll back a policy release. | [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/policy-studio) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/policy-studio.zip) |
-| [**Agent Time Machine**](agent-time-machine/) | Replay decisions against new rules and detect changed or duplicate actions. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html) · [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/agent-time-machine) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/agent-time-machine.zip) |
-| [**Shadow Mode**](shadow-mode/) | Compare candidate decisions with human reviews and flag unsafe approvals. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html) · [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/shadow-mode) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/shadow-mode.zip) |
-| [**Contract Navigator**](contract-navigator/) | Compare contract revisions, cite clauses and export renewal deadlines. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html) · [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/contract-navigator) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/contract-navigator.zip) |
-| [**Context Detective**](context-detective/) | Trace unsupported claims to stale, missing or restricted sources and rerun retrieval. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html) · [Source](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/context-detective) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/context-detective.zip) |
+| [**Mission Control**](mission-control/) | Queue real jobs, pause workers and approve a specific proposal before execution. | [Repo](https://github.com/kashifsmerchant/mission-control) · [Fork](https://github.com/kashifsmerchant/mission-control/fork) · [ZIP](https://github.com/kashifsmerchant/mission-control/archive/refs/heads/main.zip) |
+| [**Workflow Composer**](workflow-composer/) | Connect tools visually, branch on results and resume from saved checkpoints. | [Repo](https://github.com/kashifsmerchant/workflow-composer) · [Fork](https://github.com/kashifsmerchant/workflow-composer/fork) · [ZIP](https://github.com/kashifsmerchant/workflow-composer/archive/refs/heads/main.zip) |
+| [**Policy Studio**](policy-studio/) | Tune decision thresholds, test labeled cases and roll back a policy release. | [Repo](https://github.com/kashifsmerchant/policy-studio) · [Fork](https://github.com/kashifsmerchant/policy-studio/fork) · [ZIP](https://github.com/kashifsmerchant/policy-studio/archive/refs/heads/main.zip) |
+| [**Agent Time Machine**](agent-time-machine/)<br>[Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html) | Replay decisions against new rules and detect changed or duplicate actions. | [Repo](https://github.com/kashifsmerchant/agent-time-machine) · [Fork](https://github.com/kashifsmerchant/agent-time-machine/fork) · [ZIP](https://github.com/kashifsmerchant/agent-time-machine/archive/refs/heads/main.zip) |
+| [**Shadow Mode**](shadow-mode/)<br>[Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html) | Compare candidate decisions with human reviews and flag unsafe approvals. | [Repo](https://github.com/kashifsmerchant/shadow-mode) · [Fork](https://github.com/kashifsmerchant/shadow-mode/fork) · [ZIP](https://github.com/kashifsmerchant/shadow-mode/archive/refs/heads/main.zip) |
+| [**Contract Navigator**](contract-navigator/)<br>[Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html) | Compare contract revisions, cite clauses and export renewal deadlines. | [Repo](https://github.com/kashifsmerchant/contract-navigator) · [Fork](https://github.com/kashifsmerchant/contract-navigator/fork) · [ZIP](https://github.com/kashifsmerchant/contract-navigator/archive/refs/heads/main.zip) |
+| [**Context Detective**](context-detective/)<br>[Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html) | Trace unsupported claims to stale, missing or restricted sources and rerun retrieval. | [Repo](https://github.com/kashifsmerchant/context-detective) · [Fork](https://github.com/kashifsmerchant/context-detective/fork) · [ZIP](https://github.com/kashifsmerchant/context-detective/archive/refs/heads/main.zip) |
 
 ## Start with one project
 
-Clone the release branch for just the tool you want. Replace `workflow-composer` with any project directory name. Each release branch contains its own source, tests and GitHub Actions workflow at the root.
+Clone a standalone repository or use its **Fork** link above. Each repository includes its own source, tests and GitHub Actions workflow. For example, start Workflow Composer locally with these commands.
 
 ```sh
-git clone --single-branch --branch agents/workflow-composer https://github.com/kashifsmerchant/kashifsmerchant.git workflow-composer
+git clone https://github.com/kashifsmerchant/workflow-composer.git
 cd workflow-composer
 python -m workflow_composer serve
 ```
 
 Open the printed loopback address. Load a JSON file, edit the graph and run your first workflow. To reuse this project in an application, activate a virtual environment and run `python -m pip install .`. For direct library use see the examples in each README. The optional local model adapters require a separately configured model service. PDF ingestion uses an optional dependency.
 
-## Develop on a fork
+## Test the collection
 
-A default-branch fork includes all seven directories under `agents/`. From the root of your fork run the following.
+The [portfolio repository](https://github.com/kashifsmerchant/kashifsmerchant) includes copies of all seven tools under `agents/`. From the portfolio root, run the following.
 
 ```sh
 python agents/check.py
@@ -44,6 +44,6 @@ This tests each project in an isolated process, checks the portable rule engines
 
 ## Contributing
 
-Change the source in the project directory on your fork. Include a regression test and synthetic inputs. Keep private documents, model responses, operator records, tokens, reports and databases out of version control. Run the suite before opening a pull request. When changing policy semantics, synchronize the three copies of `rules.py` in Policy Studio, Agent Time Machine and Shadow Mode.
+Use the standalone repository for changes to one tool. Use the portfolio repository for changes to the integrated workflow. Include a regression test and synthetic inputs. Keep private documents, model responses, operator records, tokens, reports and databases out of version control. Run the suite before opening a pull request. When changing policy semantics, synchronize the three copies of `rules.py` in Policy Studio, Agent Time Machine and Shadow Mode.
 
-The main tree is the development copy. Individual release branches are self-contained snapshots. Nested workflows run when the project is checked out as a standalone repository. The collection has a separate integration workflow. The [MIT license](LICENSE) covers this directory and the original code in each project. External services, optional dependencies and models have their own terms.
+Each standalone repository runs its own tests on `main`. The portfolio runs a separate integration workflow against the copies in this directory. The [MIT license](LICENSE) covers this directory and the original code in each project. External services, optional dependencies and models have their own terms.
