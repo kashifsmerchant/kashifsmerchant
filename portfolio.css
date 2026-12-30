@@ -93,6 +93,7 @@ a svg {
   outline-offset: 4px;
 }
 .skip {
+  transition: none;
   background: white;
   position: fixed;
   top: 12px;
@@ -947,5 +948,87 @@ footer p {
   }
   .visual a svg {
     display: none;
+  }
+}
+#open-source .line {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.tools {
+  border-block: 1px solid var(--rule);
+  margin: 28px 0;
+}
+.tool {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 4px;
+}
+.tool + .tool {
+  border-top: 1px solid var(--rule);
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #dcedea;
+  color: var(--teal);
+}
+.tool:nth-child(3n + 2) .glyph {
+  background: #ede8de;
+  color: #8b552b;
+}
+.tool:nth-child(3n) .glyph {
+  background: #e2e9f2;
+  color: #395777;
+}
+.tool h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin: 0 0 6px;
+}
+.tool p {
+  font-size: 15px;
+}
+.tool-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--teal);
+  font-size: 14px;
+}
+.tool-actions a {
+  padding: 10px 0;
+}
+.tool-actions a:last-child {
+  border: 1px solid var(--rule);
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+@media (max-width: 780px) {
+  #open-source .line {
+    margin-bottom: 20px;
+  }
+  .tool {
+    grid-template-columns: 40px 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .glyph {
+    width: 40px;
+    height: 40px;
+  }
+  .tool-actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+  }
+  #open-source .actions {
+    gap: 14px;
   }
 }

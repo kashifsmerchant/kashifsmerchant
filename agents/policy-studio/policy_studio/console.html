@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#123036;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1160px,92%);margin:auto;padding-bottom:60px}header,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cad7d1;padding:24px 0;color:#096457;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}header b:before{content:"";display:inline-block;width:28px;height:4px;background:coral;vertical-align:middle;margin-right:12px}
+h1,h2{letter-spacing:-.05em;line-height:1.08}h1{font-size:clamp(36px,5vw,60px);margin:38px 0 8px}h2{font-size:24px;margin:4px 0 18px}p,small{color:#496263}
+button,select,input,textarea{max-width:100%;border:1px solid #becfc9;border-radius:8px;padding:10px 13px;background:white;font:inherit;color:inherit}textarea{display:block;resize:vertical;width:100%;font:14px/1.55 monospace;tab-size:2}button{font-weight:600;cursor:pointer}button:hover{border-color:#10846d;background:#d5f3e8;color:#10413f}button:disabled{opacity:.5;cursor:default}.primary{background:#086a5f;color:white;border-color:transparent}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{min-width:0;border:1px solid #d3dfd9;border-radius:16px;padding:22px;background:white;margin-top:18px;overflow:auto}label{display:block;font-weight:600;margin:10px 0 6px}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #dfe6e1}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#12473f;font:14px/1.55 monospace}#error{color:#a43511;font-weight:600;white-space:pre-wrap}#error:empty{display:none}.metrics{display:flex;gap:26px;flex-wrap:wrap;background:#133339;color:#c4ecde;padding:24px;border-radius:14px;margin:22px 0}.metrics strong{display:block;color:white;font-size:28px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #d3dfd9;vertical-align:top;overflow-wrap:anywhere}th{white-space:nowrap;color:#087469}td{min-width:92px}input[type=search]{width:min(420px,100%)}@media(max-width:760px){.split{display:block}section{padding:14px}.metrics{gap:16px}button{font-size:14px}}
+</style>
+<main><header><b>Kashif Merchant</b> LOCAL WORKSPACE</header>
+<h1>Policy Studio</h1>
+<p>Draft ordered rules, inspect the decision trace and test the impact before release.</p>
+<div class="split"><section><h2>Policy editor</h2><label for="policy">Versioned JSON</label><textarea id="policy" spellcheck="false" rows="18"></textarea></section>
+<section><h2>Regression suite</h2><label for="cases">Cases and expected outcomes</label><textarea id="cases" spellcheck="false" rows="18"></textarea></section></div>
+<section><div class="bar"><button id="run" class="primary">Test policy</button><button id="save">Download policy</button><input aria-label="Release author" placeholder="Release author" id="actor"><button id="publish">Publish locally</button></div>
+<p id="error" role="alert"></p><p id="notice" role="status"></p>
+<div class="metrics" id="metrics"></div><div id="results"></div></section>
+<section><h2>Release history</h2><div id="history"></div></section></main>
+<script nonce="TOKEN_HERE">
+const $=id=>document.getElementById(id), pretty=x=>JSON.stringify(x,null,2)
+function node(t,text,parent){const el=document.createElement(t);el.textContent=text;parent.append(el);return el}
+function metrics(dict){$('metrics').replaceChildren();for(const [k,v] of Object.entries(dict)){let box=node('div','',$('metrics'));node('strong',v,box);node('span',k,box)}}
+function act(fn){return async()=>{try{$('error').textContent='';await fn()}catch(e){$('error').textContent=e.message}}}
+async function call(action,data={}){let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Console':'TOKEN_HERE'},body:JSON.stringify({action,...data})});let value=await r.json();if(!r.ok)throw Error(value.error||'Refresh this console');return value}
+let seq=0
+const read=()=>({policy:JSON.parse($('policy').value),cases:JSON.parse($('cases').value)})
+function dirty(){$('notice').textContent='Edited. Test again to refresh results.';$('results').replaceChildren();$('metrics').hidden=true;$('publish').disabled=true}
+$('policy').oninput=$('cases').oninput=dirty
+async function test(){
+ dirty()
+ const snapshot=read(),r=await call('test',snapshot)
+ if(pretty(snapshot)!==pretty(read()))return
+ $('metrics').hidden=false
+ metrics({'Cases':r.cases,'Changed':r.changed,'Failed':r.failures,'Unlabeled':r.unlabeled,'Uncovered':r.uncovered.length})
+ $('results').replaceChildren()
+ $('notice').textContent=r.uncovered.length?'Missing rule coverage: '+r.uncovered.join(', '):'Review each decision below.'
+ $('publish').disabled=!!(r.failures||r.unlabeled||r.uncovered.length)
+ for(const row of r.rows){let item=node('details','',$('results'));node('summary',row.id+' · '+(row.before?row.before+' → ':'')+row.decision+' · '+row.reason+(row.passed===false?' · expected '+row.expected:''),item);node('pre',pretty(row.trace),item)}
+}
+function historyList(rows){
+ seq=rows[0]?.seq||0;$('history').replaceChildren()
+ if(!seq)node('p','No local releases yet. The first release starts at 1.',$('history'))
+ for(const row of rows){
+ let b=node('button','Load '+row.version,$('history'));b.onclick=act(()=>call('load',{version:row.version}).then(p=>{$('policy').value=pretty(p);dirty()}))
+ node('p','#'+row.seq+' · '+row.kind+' by '+row.actor+' · '+new Date(row.at*1000).toLocaleString(),$('history'))
+ }
+}
+$('run').onclick=act(test)
+$('save').onclick=act(()=>{const a=document.createElement('a');a.download='policy.json';a.href=URL.createObjectURL(new Blob([pretty(read().policy)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)})
+$('publish').onclick=act(async()=>{await call('publish',{...read(),actor:$('actor').value,seq});historyList((await call('open')).history);dirty();$('notice').textContent='Released locally as revision '+seq})
+act(async()=>{let d=await call('open');historyList(d.history);$('policy').value=pretty(d.policy);$('cases').value=pretty(d.cases);await test()})()
+</script></html>

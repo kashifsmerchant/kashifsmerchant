@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#123036;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1160px,92%);margin:auto;padding-bottom:60px}header,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cad7d1;padding:24px 0;color:#096457;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}header b:before{content:"";display:inline-block;width:28px;height:4px;background:coral;vertical-align:middle;margin-right:12px}
+h1,h2{letter-spacing:-.05em;line-height:1.08}h1{font-size:clamp(36px,5vw,60px);margin:38px 0 8px}h2{font-size:24px;margin:4px 0 18px}p,small{color:#496263}
+button,select,input,textarea{max-width:100%;border:1px solid #becfc9;border-radius:8px;padding:10px 13px;background:white;font:inherit;color:inherit}textarea{display:block;resize:vertical;width:100%;font:14px/1.55 monospace;tab-size:2}button{font-weight:600;cursor:pointer}button:hover{border-color:#10846d;background:#d5f3e8;color:#10413f}button:disabled{opacity:.5;cursor:default}.primary{background:#086a5f;color:white;border-color:transparent}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{min-width:0;border:1px solid #d3dfd9;border-radius:16px;padding:22px;background:white;margin-top:18px;overflow:auto}label{display:block;font-weight:600;margin:10px 0 6px}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #dfe6e1}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#12473f;font:14px/1.55 monospace}#error{color:#a43511;font-weight:600;white-space:pre-wrap}#error:empty{display:none}.metrics{display:flex;gap:26px;flex-wrap:wrap;background:#133339;color:#c4ecde;padding:24px;border-radius:14px;margin:22px 0}.metrics strong{display:block;color:white;font-size:28px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #d3dfd9;vertical-align:top;overflow-wrap:anywhere}th{white-space:nowrap;color:#087469}td{min-width:92px}input[type=search]{width:min(420px,100%)}@media(max-width:760px){.split{display:block}section{padding:14px}.metrics{gap:16px}button{font-size:14px}}
+</style>
+<main><header><b>Kashif Merchant</b> LOCAL WORKSPACE</header>
+<h1>Mission Control</h1>
+<p>Run agents, inspect checkpoints and approve specific proposals on this machine.</p>
+<div class="bar"><button id="tick" class="primary">Run one step</button><button id="reload">Refresh queue</button><input id="actor" aria-label="Operator" placeholder="Your name for audit log"><span role="status" id="notice"></span></div>
+<p id="error" role="alert"></p>
+<div id="metrics" class="metrics"></div>
+<details><summary>Submit work</summary><label for="agent">Worker</label><select id="agent"><option>reconcile</option><option>route</option></select>
+<label for="key">Request ID (optional, reuse to deduplicate)</label><input id="key" placeholder="Unique ID">
+<label for="input">Job payload</label><textarea rows="8" spellcheck="false" id="input"></textarea><button id="add" class="primary">Add job</button></details>
+<div class="split"><section><h2>Queue</h2><div class="bar"><button id="prev">Previous</button><button id="next">Next</button></div>
+<table><thead><tr><th>Job</th><th>Status</th><th>Steps</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><h2>Inspector</h2><p id="state">Choose a job to view its input, approval and event history.</p><pre id="evidence"></pre><div class="bar" id="controls"></div><div id="audit"></div></section></div>
+<p>Counts refer to this page. Run a worker in another terminal for continuous processing. Only the built-in handlers run in this console.</p></main>
+<script nonce="TOKEN_HERE">
+const $=id=>document.getElementById(id), pretty=x=>JSON.stringify(x,null,2)
+function node(t,text,parent){const el=document.createElement(t);el.textContent=text;parent.append(el);return el}
+function metrics(dict){$('metrics').replaceChildren();for(const [k,v] of Object.entries(dict)){let box=node('div','',$('metrics'));node('strong',v,box);node('span',k,box)}}
+function act(fn){return async()=>{try{$('error').textContent='';await fn()}catch(e){$('error').textContent=e.message}}}
+async function call(action,data={}){let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Console':'TOKEN_HERE'},body:JSON.stringify({action,...data})});let value=await r.json();if(!r.ok)throw Error(value.error||'Refresh this console');return value}
+let selected=null,offset=0
+const presets={reconcile:{invoices:[{id:'INV-17',due_cents:2000,paid_cents:1700}]},route:{message:'My refund is missing',routes:{billing:['charged','refund'],support:['broken']}}}
+$('agent').onchange=()=>{$('input').value=pretty(presets[$('agent').value])}
+$('agent').onchange()
+const commands={queued:['pause','cancel'],running:['pause','cancel'],paused:['resume','cancel'],waiting:['approve','reject','pause','cancel'],failed:['retry']}
+async function view(id){
+ selected=id
+ const job=await call('get',{id})
+ if(selected!==id)return
+ $('state').textContent=job.id+' · '+job.status+' · revision '+job.version
+ $('evidence').textContent=pretty({agent:job.agent,proposal:job.proposal,result:job.result,error:job.error,input:job.payload,state:job.state})
+ $('controls').replaceChildren()
+ for(const command of commands[job.status]||[]){
+ if(command==='retry'&&job.steps>=job.max_steps)continue
+ const b=node('button',command,$('controls'));b.onclick=act(async()=>{
+ await call('control',{id,command,version:job.version,actor:$('actor').value});await refresh()
+ })}
+ $('audit').replaceChildren()
+ node('h3','Event history',$('audit'))
+ for(const event of [...job.events].reverse()){
+ let item=node('details','',$('audit'));node('summary','#'+event.seq+' · '+event.event+' · '+event.actor,item)
+ node('pre',new Date(event.at*1000).toLocaleString()+'\n'+pretty(event.detail),item)
+ }
+}
+async function refresh(){
+ const jobs=await call('list',{offset})
+ $('prev').disabled=offset===0;$('next').disabled=jobs.length<100
+ $('rows').replaceChildren()
+ const stats={Jobs:jobs.length,queued:0,running:0,waiting:0,done:0}
+ for(const job of jobs){
+ stats[job.status]=(stats[job.status]||0)+1
+ let tr=node('tr','',$('rows'))
+ let b=node('button',job.agent,node('td','',tr))
+ b.onclick=act(()=>view(job.id))
+ node('small',job.id.slice(0,10),b.parentElement)
+ node('td',job.status,tr);node('td',job.steps,tr)
+ }
+ metrics(stats)
+ if(selected)await view(selected)
+}
+$('tick').onclick=act(async()=>{let job=await call('tick');if(job)selected=job.id;$('notice').textContent=job?'Step finished':'No eligible work';await refresh()})
+$('add').onclick=act(async()=>{selected=await call('submit',{agent:$('agent').value,payload:JSON.parse($('input').value),id:$('key').value});$('notice').textContent='Request recorded';offset=0;await refresh()})
+$('reload').onclick=act(refresh)
+$('prev').onclick=act(async()=>{offset=Math.max(0,offset-100);await refresh()});$('next').onclick=act(async()=>{offset+=100;await refresh()})
+act(refresh)()
+</script></html>

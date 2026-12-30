@@ -1,0 +1,14 @@
+{
+  "name": "Buyer review · software and services",
+  "rules": [
+    {"id": "term", "title": "Contract term", "match": ["effective date", "effective on", "takes effect", "expires", "expiration date", "term ends", "expiry date", "initial term"], "required": true, "owner": "Legal"},
+    {"id": "payment", "title": "Invoice payment", "match": ["net", "payable", "payment due", "payment terms", "invoices", "pay invoices"], "required": true, "metric": "payment_days", "min": 30, "owner": "Finance"},
+    {"id": "renewal", "title": "Renewal and notice", "match": ["auto-renews", "auto renewal", "auto-renewal", "renews automatically", "automatically renews", "automatic renewal", "non-renewal", "nonrenewal", "renewal notice"], "flag": ["automatically renews", "renews automatically", "auto-renews", "automatic renewal", "auto-renewal"], "metric": "notice_days", "max": 60, "owner": "Procurement"},
+    {"id": "termination", "title": "Termination", "match": ["terminate", "termination", "terminates"], "required": true, "owner": "Legal"},
+    {"id": "incident", "title": "Incident reporting", "match": ["data breach", "security incident", "breach notification"], "required": true, "metric": "incident_hours", "max": 48, "severity": "high", "owner": "Security"},
+    {"id": "liability", "title": "Liability limits", "match": ["liability", "damages"], "required": true, "flag": ["unlimited liability", "uncapped liability", "no limit on liability"], "severity": "high", "owner": "Legal"},
+    {"id": "law", "title": "Governing law", "match": ["governing law", "governed by", "laws of"], "owner": "Legal"},
+    {"id": "assignment", "title": "Assignment", "match": ["assignment", "assign this agreement"], "flag": ["without consent", "without prior consent"], "owner": "Legal"},
+    {"id": "privacy", "title": "Data handling", "match": ["personal data", "personal information", "customer data", "subprocessor", "data retention"], "owner": "Privacy"}
+  ]
+}

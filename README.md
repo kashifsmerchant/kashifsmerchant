@@ -8,7 +8,23 @@ I lead product teams building **AI agents and assistants** that help people make
 
 I focus on **AI and agent platforms** that let teams reuse capabilities across products. A **registry** helps teams find agents and tools. A **context plane** supplies information each agent can access. **Governance** defines when an agent can act and when it needs approval.
 
-[**Try AssistIQ**](#assistiq) · [Agent demos](#agent-demos) · [Featured projects](#featured-projects) · [Browse by capability](#browse-by-capability)
+[**Open-source tools**](#open-source-tools) · [Try AssistIQ](#assistiq) · [Agent demos](#agent-demos) · [Featured projects](#featured-projects) · [Browse by capability](#browse-by-capability)
+
+## Open-source tools
+
+Build with seven MIT-licensed Python packages. Each includes working source, tests and examples you can replace with your own data.
+
+[**Fork the collection**](https://github.com/kashifsmerchant/kashifsmerchant/fork) · [Setup guide](agents/) · [One workflow using all seven](agents/integration.md)
+
+| Project | What it does | Get started |
+| --- | --- | --- |
+| [**Mission Control**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/mission-control) | Queue real jobs, pause workers and approve a specific proposal before execution. | [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/mission-control.zip) |
+| [**Workflow Composer**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/workflow-composer) | Connect tools visually, branch on results and resume from saved checkpoints. | [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/workflow-composer.zip) |
+| [**Policy Studio**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/policy-studio) | Tune decision thresholds, test labeled cases and roll back a policy release. | [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/policy-studio.zip) |
+| [**Agent Time Machine**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/agent-time-machine) | Replay decisions against new rules and detect changed or duplicate actions. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/agent-time-machine/examples/report.html) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/agent-time-machine.zip) |
+| [**Shadow Mode**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/shadow-mode) | Compare candidate decisions with human reviews and flag unsafe approvals. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/shadow-mode/examples/report.html) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/shadow-mode.zip) |
+| [**Contract Navigator**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/contract-navigator) | Compare contract revisions, cite clauses and export renewal deadlines. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/contract-navigator/examples/report.html) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/contract-navigator.zip) |
+| [**Context Detective**](https://github.com/kashifsmerchant/kashifsmerchant/tree/agents/context-detective) | Trace unsupported claims to stale, missing or restricted sources and rerun retrieval. | [Report](https://kashifsmerchant.github.io/kashifsmerchant/agents/context-detective/examples/report.html) · [ZIP](https://github.com/kashifsmerchant/kashifsmerchant/archive/refs/heads/agents/context-detective.zip) |
 
 ## AssistIQ
 

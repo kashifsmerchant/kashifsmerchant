@@ -1,0 +1,8 @@
+{
+  "limit": 1000,
+  "invoices": [
+    {"reference": "INV-142", "usd": 840, "status": "open"},
+    {"reference": "INV-143", "usd": 290, "status": "paid"},
+    {"reference": "INV-144", "usd": 420, "status": "open"}
+  ]
+}

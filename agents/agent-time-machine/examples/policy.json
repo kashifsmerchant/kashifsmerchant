@@ -1,0 +1,7 @@
+{
+ "version":"returns-v2","default":"review",
+ "rules":[
+  {"id":"restricted","when":{"field":"blocked","op":"eq","value":true},"decision":"deny","reason":"Account restricted"},
+  {"id":"routine","when":{"all":[{"field":"amount","op":"gte","value":0},{"field":"amount","op":"lte","value":200},{"field":"verified","op":"eq","value":true}]},"decision":"allow","reason":"Verified request within delegation limit"}
+ ]
+}

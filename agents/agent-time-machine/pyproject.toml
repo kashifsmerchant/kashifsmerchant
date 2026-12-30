@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "km-agent-time-machine"
+version = "1.0.0"
+description = "Record tool use and replay historical decisions against new policies"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file="LICENSE"}
+authors = [{name="Kashif Merchant"}]
+dependencies = []
+
+[project.scripts]
+agent-time-machine = "agent_time_machine.__main__:main"
+
+[tool.setuptools]
+packages = ["agent_time_machine"]
+[tool.setuptools.package-data]
+agent_time_machine = ["*.html"]

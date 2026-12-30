@@ -1,0 +1,6 @@
+[
+ {"id":"R1","facts":{"blocked":false,"amount":150,"verified":true},"expected":"allow"},
+ {"id":"R2","facts":{"blocked":true,"amount":40,"verified":true},"expected":"deny"},
+ {"id":"R3","facts":{"blocked":false,"amount":280,"verified":true},"expected":"review"},
+ {"id":"R4","facts":{"amount":50,"verified":true},"expected":"review"}
+]

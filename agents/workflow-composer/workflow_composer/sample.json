@@ -1,0 +1,49 @@
+{
+  "name": "Invoice review",
+  "nodes": [
+    {
+      "id": "open_invoices",
+      "tool": "filter",
+      "args": {
+        "rows": {"$ref": "input.invoices"},
+        "field": "status",
+        "op": "eq",
+        "value": "open"
+      }
+    },
+    {
+      "id": "balance",
+      "tool": "sum",
+      "needs": ["open_invoices"],
+      "args": {"rows": {"$ref": "nodes.open_invoices"}, "field": "usd"}
+    },
+    {
+      "id": "review",
+      "tool": "approval",
+      "needs": ["balance", "open_invoices"],
+      "when": {"left": {"$ref": "nodes.balance"}, "op": "gt", "right": {"$ref": "input.limit"}},
+      "args": {
+        "message": "Approve the invoice batch for export?",
+        "preview": {"total_usd": {"$ref": "nodes.balance"}, "invoices": {"$ref": "nodes.open_invoices"}}
+      }
+    },
+    {
+      "id": "automatic",
+      "tool": "record",
+      "needs": ["balance"],
+      "when": {"left": {"$ref": "nodes.balance"}, "op": "lte", "right": {"$ref": "input.limit"}},
+      "args": {"policy": "Within limit"}
+    },
+    {
+      "id": "export_batch",
+      "tool": "record",
+      "join": "settled",
+      "needs": ["review", "automatic", "open_invoices"],
+      "args": {
+        "review": {"$ref": "nodes.review"},
+        "automatic": {"$ref": "nodes.automatic"},
+        "invoices": {"$ref": "nodes.open_invoices"}
+      }
+    }
+  ]
+}
