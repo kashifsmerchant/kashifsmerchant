@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../../assets/monogram.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10272e" />
+    <title>Counteroffer · Purchasing agent | Kashif Merchant</title>
+    <style>
+      :root {
+        --ink: #10272e;
+        --teal: #096c60;
+        --mute: #526767;
+        --line: #d8e1dc;
+        --paper: #f7f8f5;
+        --warm: #ff976c;
+        --mint: #a4e3d4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-variant-numeric: tabular-nums;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1184px;
+        margin: auto;
+        padding-inline: clamp(16px, 4vw, 52px);
+      }
+      header > div,
+      footer > div,
+      .between,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      header > div {
+        border-bottom: 1px solid var(--line);
+        height: 64px;
+      }
+      a {
+        color: var(--teal);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .jump {
+        display: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button,
+      input {
+        font: inherit;
+        cursor: pointer;
+        accent-color: var(--teal);
+      }
+      button {
+        font-weight: 650;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+        font-size: 14px;
+        border-radius: 9px;
+        min-height: 42px;
+        padding: 9px 15px;
+      }
+      button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      button[aria-pressed="true"] {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: white;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #d97136;
+        outline-offset: 3px;
+      }
+      label,
+      output {
+        font-size: 15px;
+        font-weight: 550;
+      }
+      output {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      small,
+      .tag {
+        font:
+          600 11px/1.5 ui-monospace,
+          "SFMono-Regular",
+          Consolas,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--teal);
+      }
+      small {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      small:before {
+        content: "";
+        background: var(--teal);
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 65px);
+        font-weight: 650;
+        letter-spacing: -0.064em;
+        line-height: 1.2;
+        margin: 4px 0 10px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.035em;
+        font-weight: 660;
+      }
+      p,
+      footer {
+        color: var(--mute);
+        font-size: 15px;
+      }
+      .intro {
+        padding: 30px 0 25px;
+      }
+      .intro p {
+        max-width: 625px;
+        font-size: 16px;
+      }
+      .intro svg {
+        width: 22%;
+        margin-right: 2%;
+        flex: none;
+      }
+      #cases {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      main > .row {
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .reset {
+        border: 0;
+        background: none;
+        color: var(--teal);
+        padding-inline: 5px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.52fr) minmax(350px, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .block,
+      aside {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: clamp(18px, 2.3vw, 28px);
+        background: white;
+      }
+      aside {
+        background: var(--ink);
+        border: none;
+        color: white;
+      }
+      .sliders {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 26px;
+        margin-top: 16px;
+      }
+      input[type="range"] {
+        margin: 4px 0 0;
+        display: block;
+        width: 100%;
+        height: 26px;
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        cursor: pointer;
+      }
+      .check input {
+        flex: none;
+        width: 19px;
+        height: 19px;
+        margin: 0;
+      }
+      .check span {
+        font-size: 14px;
+      }
+      .quotes {
+        border-top: 1px solid var(--line);
+        margin-top: 15px;
+        padding-top: 17px;
+      }
+      table {
+        font-size: 14px;
+        width: 100%;
+        border-spacing: 0;
+        text-align: right;
+        margin: 9px 0;
+      }
+      td,
+      th {
+        padding: 10px 0 10px 4px;
+        white-space: nowrap;
+      }
+      th {
+        font-size: 12px;
+        color: var(--mute);
+        font-weight: 550;
+      }
+      td {
+        border-top: 1px solid #e7ece9;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      td:first-child i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-right: 8px;
+        background: var(--swatch);
+      }
+      td:last-child {
+        font-weight: 700;
+        color: var(--teal);
+      }
+      td.late,
+      .detail,
+      .note {
+        font-size: 13px;
+        color: var(--mute);
+      }
+      td.late {
+        color: #9f411f;
+      }
+      .note {
+        margin-top: 6px;
+      }
+      aside .tag {
+        color: var(--mint);
+      }
+      aside p {
+        color: #c5dad8;
+        font-size: 14px;
+      }
+      aside .price {
+        font-size: clamp(38px, 4vw, 51px);
+        letter-spacing: -0.06em;
+        line-height: 1.25;
+        margin: 15px 0 1px;
+      }
+      #flag {
+        border-radius: 7px;
+        background: #214c49;
+        color: #b6f2db;
+        font-size: 12px;
+        font-weight: 650;
+        padding: 5px 9px;
+      }
+      #flag.attention {
+        background: #4d3730;
+        color: #ffc5a9;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 5px;
+        background: #2b464c;
+        overflow: hidden;
+        display: flex;
+        margin: 17px 0;
+      }
+      .bar span + span {
+        border-left: 2px solid var(--ink);
+      }
+      .line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 14px;
+        margin: 8px 0;
+      }
+      .line b {
+        font-weight: 550;
+      }
+      .line span {
+        color: #d7e7e4;
+      }
+      .line:last-child {
+        padding: 10px 0 0;
+        border-top: 1px dashed #446168;
+        margin-top: 13px;
+      }
+      #reason {
+        margin: 16px 0;
+      }
+      #action {
+        background: var(--warm);
+        color: var(--ink);
+        width: 100%;
+        border: none;
+        padding: 13px;
+      }
+      #action:hover {
+        background: #ffb895;
+      }
+      #action:disabled {
+        background: #26454a;
+        color: #bcd6d3;
+        cursor: default;
+      }
+      #limit {
+        margin-top: 10px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .history {
+        margin: 20px 0 32px;
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        gap: 15px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      li span {
+        color: var(--teal);
+        font-family: ui-monospace, monospace;
+      }
+      .history p {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      footer > div {
+        padding: 20px 0 28px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 840px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .jump {
+          display: block;
+          margin-top: 10px;
+          background: #e9f6f2;
+          border-radius: 8px;
+          padding: 11px;
+          text-align: center;
+        }
+        .intro svg {
+          width: 24%;
+        }
+        header,
+        main,
+        footer {
+          max-width: 680px;
+        }
+      }
+      @media (max-width: 590px) {
+        .intro svg,
+        td:first-child i {
+          display: none;
+        }
+        .intro {
+          padding: 24px 0 18px;
+        }
+        #cases {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+        }
+        button {
+          font-size: 13px;
+          padding: 9px;
+        }
+        main > .row {
+          gap: 0;
+          margin-bottom: 4px;
+          justify-content: flex-end;
+        }
+        .sliders {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .check {
+          padding: 4px 0;
+        }
+        .block,
+        aside {
+          padding: 16px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        td.late {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 374px) {
+        td,
+        th,
+        td.late {
+          font-size: 10px;
+        }
+        small,
+        .tag {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="../../#agents">← Portfolio</a><small>Simulation</small>
+      </div>
+    </header>
+    <main>
+      <div class="intro between">
+        <div>
+          <div class="tag">Purchasing agent</div>
+          <h1>Counteroffer</h1>
+          <p>
+            Equip a warehouse team with handheld scanner cases. Find the lowest
+            delivered cost that meets the deadline, then decide who can place
+            the order.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 240 130"
+          aria-hidden="true"
+          fill="none"
+          stroke="#096c60"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M5 89H31L65 116H190L233 73" stroke-dasharray="4 5" />
+          <circle cx="6" cy="89" r="4" fill="#096c60" />
+          <circle cx="233" cy="73" r="4" fill="#ff976c" />
+          <g id="box">
+            <path d="M38 64l35-17 35 17-35 18z" fill="#fff" />
+            <path d="M38 64l35 18v33L38 97z" fill="#c7eee3" />
+            <path d="M73 82l35-18v33l-35 18z" fill="#79c6b4" />
+            <path d="M52 57l35 18v12l7-4V71L59 54z" fill="#ff976c" />
+            <path d="M45 89l12 6m-12-11 12 6" />
+          </g>
+          <use href="#box" x="74" />
+          <use href="#box" x="37" y="-42" />
+        </svg>
+      </div>
+      <div class="row">
+        <div id="cases" role="group" aria-label="Sample requests">
+          <button data-case="0">Split shipment</button>
+          <button data-case="1">Manager sign-off</button>
+          <button data-case="2">Rush order</button>
+          <button data-case="3">Stock shortage</button>
+        </div>
+        <button class="reset" id="reset">↺ Reset simulation</button>
+      </div>
+      <div class="layout">
+        <section class="block" aria-labelledby="request">
+          <h2 id="request">Purchase request</h2>
+          <div class="sliders">
+            <label
+              ><span class="row">Quantity <output for="qty"></output></span
+              ><input
+                id="qty"
+                type="range"
+                min="100"
+                max="500"
+                step="10"
+                aria-label="Quantity"
+            /></label>
+            <label
+              ><span class="row"
+                >Arrive within <output for="days"></output></span
+              ><input
+                id="days"
+                type="range"
+                min="1"
+                max="7"
+                aria-label="Arrive within"
+            /></label>
+            <label
+              ><span class="row">Budget <output for="budget"></output></span
+              ><input
+                id="budget"
+                type="range"
+                min="1500"
+                max="10000"
+                step="50"
+                aria-label="Budget"
+            /></label>
+            <label class="check"
+              ><input type="checkbox" id="split" /><span
+                >Allow two suppliers</span
+              ></label
+            >
+          </div>
+          <a id="jump" class="jump" href="#decision"></a>
+          <div class="quotes">
+            <h2>Supplier quotes</h2>
+            <table aria-label="Supplier quotes and proposed allocation">
+              <thead>
+                <tr>
+                  <th>Supplier</th>
+                  <th>Unit</th>
+                  <th>Freight</th>
+                  <th>Days</th>
+                  <th>Stock</th>
+                  <th>Order</th>
+                </tr>
+              </thead>
+              <tbody id="quotes"></tbody>
+            </table>
+            <p class="note">
+              Each supplier charges freight once. Split orders can lower the
+              price, but the team has to coordinate two deliveries.
+            </p>
+          </div>
+        </section>
+        <aside id="decision" tabindex="-1" aria-label="Agent recommendation">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="between">
+              <div class="tag">Agent decision</div>
+              <span id="flag"></span>
+            </div>
+            <h2 class="price" id="price"></h2>
+            <p id="difference"></p>
+            <div class="bar" id="bar" aria-hidden="true"></div>
+            <div id="invoice"></div>
+            <p id="reason"></p>
+          </div>
+          <button id="action"></button>
+          <p id="limit">Agent spending limit · $4,000 per order</p>
+        </aside>
+      </div>
+      <section class="history block" aria-labelledby="log">
+        <div class="between">
+          <h2 id="log">Decision history</h2>
+          <span class="tag" id="count"></span>
+        </div>
+        <p id="empty">
+          Record a decision to see how the agent handled this request.
+        </p>
+        <ol id="history" aria-live="polite"></ol>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <span>Fictional quotes. No orders or requests leave this page.</span
+        ><a href="../../#agents">Kashif Merchant</a>
+      </div>
+    </footer>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const vendors = [
+        {
+          name: "Dockline",
+          unit: 14,
+          fee: 80,
+          days: 5,
+          stock: 150,
+          color: "#79cbbb",
+        },
+        {
+          name: "Juniper",
+          unit: 17,
+          fee: 120,
+          days: 3,
+          stock: 300,
+          color: "#ffac81",
+        },
+        {
+          name: "Northway",
+          unit: 20,
+          fee: 225,
+          days: 1,
+          stock: 450,
+          color: "#97baf0",
+        },
+      ];
+      const samples = [
+        [240, 5, 4150, true],
+        [240, 3, 4500, true],
+        [240, 1, 4150, true],
+        [500, 2, 9500, true],
+      ];
+      const limit = 4000;
+      const money = (n) => "$" + n.toLocaleString("en-US");
+      const duration = (n) => n + " day" + (n === 1 ? "" : "s");
+      const controls = ["qty", "days", "budget", "split"].map($);
+      const cases = Array.from(document.querySelectorAll("[data-case]"));
+      let phase = "draft",
+        events = 0,
+        result;
+      function solve(qty, days, split) {
+        const onTime = vendors
+          .filter((v) => v.days <= days)
+          .sort((a, b) => a.unit - b.unit);
+        const options = [];
+        function quote(parts) {
+          const cost = parts.reduce(
+            (n, p) => n + p.vendor.unit * p.n + p.vendor.fee,
+            0,
+          );
+          const eta = Math.max(...parts.map((p) => p.vendor.days));
+          options.push({ parts, cost, eta });
+        }
+        for (const [i, a] of onTime.entries()) {
+          if (qty <= a.stock) quote([{ vendor: a, n: qty }]);
+          else if (split) {
+            for (const b of onTime.slice(i + 1)) {
+              if (qty <= a.stock + b.stock)
+                quote([
+                  { vendor: a, n: a.stock },
+                  { vendor: b, n: qty - a.stock },
+                ]);
+            }
+          }
+        }
+        options.sort(
+          (a, b) =>
+            a.cost - b.cost || a.parts.length - b.parts.length || a.eta - b.eta,
+        );
+        const capacity = onTime
+          .map((v) => v.stock)
+          .sort((a, b) => b - a)
+          .slice(0, split ? 2 : 1)
+          .reduce((s, v) => s + v, 0);
+        return {
+          best: options[0],
+          single: options.find((o) => o.parts.length === 1),
+          capacity,
+        };
+      }
+      function record(message) {
+        const item = document.createElement("li");
+        const number = document.createElement("span");
+        number.textContent = String(++events).padStart(2, "0");
+        item.append(number, document.createTextNode(message));
+        $("history").prepend(item);
+        $("empty").hidden = true;
+        $("count").textContent = events + (events === 1 ? " event" : " events");
+      }
+      function render() {
+        const [qty, days, budget, split] = [
+          +controls[0].value,
+          +controls[1].value,
+          +controls[2].value,
+          controls[3].checked,
+        ];
+        const { best, single, capacity } = solve(qty, days, split);
+        const parts = best?.parts || [];
+        const cost = best?.cost;
+        const review = !best || cost > budget;
+        const done = phase === "ordered";
+        const description = best
+          ? parts.map((p) => p.n + " × " + p.vendor.name).join(" + ") +
+            " for " +
+            money(cost)
+          : "No full shipment";
+        result = {
+          review,
+          approval: cost > limit,
+          summary:
+            description +
+            " · " +
+            qty +
+            " cases in " +
+            duration(days) +
+            " · " +
+            money(budget) +
+            " budget",
+        };
+        document.querySelectorAll("output").forEach((o, i) => {
+          o.value = [qty + " cases", duration(days), money(budget)][i];
+          controls[i].setAttribute("aria-valuetext", o.value);
+        });
+        controls.forEach((c) => (c.disabled = done));
+        cases.forEach((btn, i) => {
+          btn.setAttribute(
+            "aria-pressed",
+            samples[i].every((v, j) => v === [qty, days, budget, split][j]),
+          );
+          btn.disabled = done;
+        });
+        $("quotes").innerHTML = vendors
+          .map((v) => {
+            const n = parts.find((p) => p.vendor === v)?.n;
+            return (
+              '<tr><td><i style="--swatch:' +
+              v.color +
+              '"></i>' +
+              v.name +
+              "</td><td>" +
+              money(v.unit) +
+              "</td><td>" +
+              money(v.fee) +
+              "</td><td>" +
+              v.days +
+              "</td><td>" +
+              v.stock +
+              "</td>" +
+              (days < v.days
+                ? '<td class="late">Late</td>'
+                : "<td>" + (n || "—") + "</td>") +
+              "</tr>"
+            );
+          })
+          .join("");
+        $("bar").innerHTML = parts
+          .map(
+            (p) =>
+              '<span style="background:' +
+              p.vendor.color +
+              ";width:" +
+              (100 * p.n) / qty +
+              '%"></span>',
+          )
+          .join("");
+        const line = (label, value) =>
+          '<div class="line"><span>' +
+          label +
+          "</span><b>" +
+          value +
+          "</b></div>";
+        $("invoice").innerHTML = best
+          ? parts
+              .map(({ vendor: v, n }) =>
+                line(
+                  v.name + " · " + n + " × " + money(v.unit),
+                  money(n * v.unit),
+                ),
+              )
+              .join("") +
+            line(
+              "Freight included",
+              money(parts.reduce((s, p) => s + p.vendor.fee, 0)),
+            )
+          : line("On-time capacity", capacity + " cases") +
+            line("Shortfall", qty - capacity + " cases");
+        $("price").textContent = best ? money(cost) : "No match";
+        $("difference").textContent = best
+          ? "Arrives in " +
+            duration(best.eta) +
+            " · " +
+            (cost === budget
+              ? "At budget"
+              : money(Math.abs(budget - cost)) +
+                (cost > budget ? " over budget" : " under budget"))
+          : "The full quantity cannot arrive in time.";
+        const savings =
+          parts.length === 2 && single
+            ? "Splitting saves " +
+              money(single.cost - cost) +
+              " against the best single supplier. "
+            : "";
+        let [flag, reason, label] = !best
+          ? [
+              "Stock shortage",
+              "Extend the deadline, reduce the quantity or ask purchasing to source the remaining cases.",
+              "Send to purchasing",
+            ]
+          : cost > budget
+            ? [
+                "Over budget",
+                "Even the lowest quote exceeds the budget. A manager cannot override this cap. Change the request or send it for review.",
+                "Send to purchasing",
+              ]
+            : cost > limit
+              ? [
+                  "Approval needed",
+                  savings +
+                    "The total exceeds the agent’s limit. A manager must approve this exact request.",
+                  "Request approval",
+                ]
+              : [
+                  "Within limit",
+                  savings +
+                    "The lowest eligible quote meets the deadline, budget and spending limit.",
+                  "Simulate order",
+                ];
+        if (phase === "sent")
+          [flag, reason, label] = [
+            "Escalated",
+            "Purchasing received the exception. Adjust the request to test another plan.",
+            "Sent to purchasing",
+          ];
+        if (phase === "waiting")
+          [flag, reason, label] = [
+            "Under review",
+            "Review the quantities, total and delivery window as the manager. Changing the request cancels this review.",
+            "Approve as manager",
+          ];
+        if (phase === "approved")
+          [flag, reason, label] = [
+            "Approved",
+            "The manager approved this plan. Any change requires a fresh decision.",
+            "Simulate order",
+          ];
+        if (done)
+          [flag, reason, label] = [
+            "Ordered",
+            "Order recorded once. Reset the simulation to try a new purchase.",
+            "Order simulated",
+          ];
+        $("jump").textContent = (best ? money(cost) + " · " : "") + flag + " ↓";
+        $("flag").textContent = flag;
+        $("flag").classList.toggle(
+          "attention",
+          !done && phase !== "approved" && (review || cost > limit),
+        );
+        $("reason").textContent = reason;
+        $("action").textContent = label;
+        $("action").disabled = done || phase === "sent";
+      }
+      function revise() {
+        if (phase === "approved" || phase === "waiting")
+          record(
+            phase === "approved"
+              ? "Approval withdrawn after a request change."
+              : "Review canceled after a request change.",
+          );
+        phase = "draft";
+        render();
+      }
+      function load(i) {
+        controls.forEach(
+          (c, j) => (c[j === 3 ? "checked" : "value"] = samples[i][j]),
+        );
+        revise();
+      }
+      $("action").onclick = () => {
+        if (phase === "ordered" || phase === "sent") return;
+        phase = result.review
+          ? "sent"
+          : phase === "waiting"
+            ? "approved"
+            : result.approval && phase !== "approved"
+              ? "waiting"
+              : "ordered";
+        record(
+          {
+            sent: "Sent to purchasing",
+            waiting: "Approval requested",
+            approved: "Manager approved",
+            ordered: "Order simulated",
+          }[phase] +
+            " · " +
+            result.summary,
+        );
+        render();
+      };
+      controls.forEach((c) => (c.oninput = revise));
+      cases.forEach(
+        (btn, i) =>
+          (btn.onclick = () => {
+            if (btn.getAttribute("aria-pressed") !== "true") load(i);
+          }),
+      );
+      $("reset").onclick = () => {
+        phase = "draft";
+        events = 0;
+        $("history").replaceChildren();
+        $("count").textContent = "";
+        $("empty").hidden = false;
+        load(0);
+      };
+      load(0);
+    </script>
+  </body>
+</html>

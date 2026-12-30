@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../../assets/monogram.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Briefcase · Context handoff agent | Kashif Merchant</title>
+    <meta
+      name="description"
+      content="Route a fictional support case to billing, engineering or a payment partner. Inspect the evidence an agent shares and the details it withholds."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #10272e;
+        --muted: #516669;
+        --teal: #096c60;
+        --line: #dae2df;
+        --soft: #e4f3ed;
+        --orange: #ff986c;
+      }
+      body {
+        color: var(--ink);
+        background: #f7f8f5;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        margin: 0;
+      }
+      main,
+      nav,
+      footer {
+        max-width: 1140px;
+        margin: auto;
+        padding: 0 38px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset,
+      dl,
+      dd {
+        margin: 0;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 4px;
+      }
+      button,
+      input {
+        font: inherit;
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        color: inherit;
+      }
+      nav,
+      nav a,
+      nav button,
+      footer,
+      .head,
+      .line,
+      .status,
+      .meta,
+      .switch,
+      .item,
+      .row,
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      nav {
+        height: 73px;
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav button {
+        font-weight: 500;
+        color: var(--teal);
+        padding: 10px 0;
+      }
+      nav a:hover,
+      nav button:hover {
+        text-decoration: underline;
+      }
+      svg {
+        flex: none;
+        display: block;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .head {
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+        padding: 32px 0;
+      }
+      .logo {
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
+      h1 {
+        font-size: clamp(44px, 5.4vw, 66px);
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+        margin: 8px 0 12px;
+        font-weight: 700;
+      }
+      .head p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 610px;
+        line-height: 1.5;
+      }
+      .flow {
+        width: 29%;
+        margin-right: 2%;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 34% minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .controls,
+      .packet,
+      .review {
+        background: #fff;
+        border-radius: 21px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        box-shadow:
+          0 3px 8px #132f361f,
+          0 1px 0 #10272e02;
+      }
+      .controls {
+        padding: 24px;
+      }
+      .packet {
+        border-color: #d2dfdb;
+      }
+      legend,
+      h2 {
+        font-weight: 670;
+        font-size: 20px;
+        line-height: 1.24;
+        letter-spacing: -0.025em;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      fieldset + fieldset {
+        margin-top: 26px;
+      }
+      legend {
+        padding: 0 0 15px;
+      }
+      input {
+        margin: 0;
+      }
+      .item {
+        padding: 13px 15px;
+        border-radius: 12px;
+        margin-bottom: 9px;
+        border: 1px solid var(--line);
+        cursor: pointer;
+        justify-content: space-between;
+        position: relative;
+      }
+      .item:last-child {
+        margin: 0;
+      }
+      .item:has(:checked) {
+        border-color: var(--teal);
+        box-shadow: inset 0 0 0 1px var(--teal);
+        background: #eff8f4;
+        color: var(--teal);
+      }
+      .item:hover {
+        border-color: var(--teal);
+      }
+      .item input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--teal);
+        flex: none;
+      }
+      b {
+        font-weight: 630;
+      }
+      small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .switch {
+        justify-content: space-between;
+        font-size: 15px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .switch:last-of-type {
+        padding-bottom: 0;
+      }
+      .switch input {
+        appearance: none;
+        height: 24px;
+        width: 42px;
+        background: #6a7b7e;
+        border-radius: 18px;
+        flex: none;
+        position: relative;
+        transition: background 0.2s;
+      }
+      .switch input::before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: white;
+        inset: 3px auto auto 3px;
+        transition: transform 0.2s;
+      }
+      .switch input:checked {
+        background: var(--teal);
+      }
+      .switch input:checked::before {
+        transform: translateX(18px);
+      }
+      :focus-visible {
+        outline: 3px solid #e8733c;
+        outline-offset: 4px;
+      }
+      .out {
+        padding: 23px 26px;
+        color: #fff;
+        background:
+          radial-gradient(circle at 96% 10%, #215556, transparent 65%),
+          var(--ink);
+      }
+      .meta {
+        justify-content: space-between;
+        font-size: 13px;
+        color: #c6e9df;
+        margin-bottom: 15px;
+      }
+      .meta span:first-child {
+        font:
+          12px ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .status {
+        border-radius: 40px;
+        padding: 4px 11px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #c0f4e2;
+        background: #38635f;
+        gap: 7px;
+      }
+      .status:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .wait .status {
+        background: #5e4334;
+        color: #ffdfc9;
+      }
+      .out h2 {
+        font-size: 26px;
+        font-weight: 580;
+        margin-bottom: 6px;
+      }
+      .out p {
+        font-size: 14px;
+        color: #cde3df;
+      }
+      .content {
+        padding: 21px 26px 22px;
+      }
+      dt,
+      .caption {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      dd {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+        margin: 3px 0 0;
+      }
+      dl > div {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      dl > div:first-child {
+        padding-top: 0;
+      }
+      dl > div:last-child {
+        border: 0;
+      }
+      #guidance {
+        margin: 4px 0 18px;
+        font-size: 14px;
+        padding: 12px 15px;
+        border-radius: 9px;
+        background: var(--soft);
+        color: #0b554d;
+      }
+      .wait #guidance {
+        background: #fff2e8;
+        color: #843b16;
+      }
+      #save {
+        background: var(--teal);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 11px;
+        font-weight: 600;
+        padding: 13px 19px;
+        font-size: 15px;
+        width: 100%;
+      }
+      #save:hover {
+        background: #075249;
+      }
+      #save:disabled {
+        cursor: not-allowed;
+        color: #566365;
+        background: #e2e9e7;
+      }
+      .review {
+        margin: 22px 0 24px;
+        padding: 24px 26px 12px;
+      }
+      .line {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 105px 1fr;
+        gap: 24px;
+        font-size: 14px;
+        padding: 15px 0;
+        border-top: 1px solid var(--line);
+      }
+      .row span:first-child small {
+        margin-top: 3px;
+      }
+      .row span:last-child {
+        color: var(--muted);
+      }
+      .tag {
+        display: inline-block;
+        width: fit-content;
+        color: var(--teal);
+        background: var(--soft);
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 3px 9px;
+      }
+      .held {
+        background: #eef1f1;
+        color: #526064;
+      }
+      .rewrite {
+        background: #fff0e5;
+        color: #873f1d;
+      }
+      footer {
+        color: var(--muted);
+        padding-bottom: 30px;
+        justify-content: space-between;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 880px) {
+        .grid {
+          grid-template-columns: 310px minmax(0, 1fr);
+          gap: 16px;
+        }
+        main,
+        nav,
+        footer {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+        .controls,
+        .content,
+        .out {
+          padding: 19px;
+        }
+        .head p {
+          font-size: 16px;
+        }
+        .head {
+          padding: 26px 0;
+        }
+        .meta {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 740px) {
+        .grid {
+          display: block;
+        }
+        .flow {
+          display: none;
+        }
+        .packet {
+          margin-top: 16px;
+        }
+        .review {
+          padding: 20px 18px 6px;
+          margin-top: 16px;
+        }
+        .row {
+          grid-template-columns: 1fr auto;
+          gap: 7px 10px;
+        }
+        .row span:last-child {
+          grid-column: 1/-1;
+        }
+        .controls {
+          padding: 18px;
+        }
+        nav {
+          height: 60px;
+        }
+        .head {
+          padding: 22px 0;
+        }
+        main,
+        nav,
+        footer {
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .item {
+          padding: 10px 13px;
+          font-size: 15px;
+        }
+        .switch {
+          padding: 10px 0;
+        }
+        fieldset + fieldset {
+          margin-top: 22px;
+        }
+        .out h2 {
+          font-size: 23px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      @media (forced-colors: active) {
+        .switch input {
+          appearance: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Portfolio">
+      <a href="../../#agents"
+        ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7" /></svg
+        >Portfolio</a
+      >
+      <button id="reset">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 3v6h6M4 9a8.6 8.6 0 1 1 0 7" /></svg
+        >Reset case
+      </button>
+    </nav>
+    <main>
+      <header class="head">
+        <div>
+          <div class="logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="15" rx="3" />
+              <path d="M8 6V3h8v3M2 11q10 4 20 0M12 11v4" /></svg
+            >Context handoff agent
+          </div>
+          <h1>Briefcase</h1>
+          <p>
+            A customer’s refund is eight days late. Give the next team just
+            enough information to investigate.
+          </p>
+        </div>
+        <svg class="flow" viewBox="0 0 284 122" aria-hidden="true">
+          <g fill="#d8e8e2" stroke="#76a49a">
+            <rect x="23" y="7" width="66" height="83" rx="7" />
+            <rect x="13" y="17" width="66" height="83" rx="7" fill="#f0f7f4" />
+          </g>
+          <rect x="3" y="27" width="66" height="83" rx="7" fill="white" />
+          <path
+            d="M16 45h15M16 61h39M16 76h31M16 91h36"
+            stroke-width="4"
+            stroke="#a0c6bc"
+          />
+          <path d="M16 61h39M16 91h36" stroke="#096c60" stroke-width="4" />
+          <path
+            d="M82 61h48q15 0 25-11t25-11h29M82 91h46q14 0 25-10t26-10h29"
+            stroke="#096c60"
+          />
+          <path
+            d="M82 76h26q14 0 25 15t29 14h13"
+            stroke="#cf6337"
+            stroke-dasharray="3 5"
+          />
+          <circle cx="181" cy="105" r="9" fill="#ff986c" stroke="none" />
+          <path d="M177 105h8" />
+          <rect x="202" y="17" width="74" height="80" rx="8" fill="#103d40" />
+          <path
+            d="M217 39h42M217 54h21M217 71h37"
+            stroke="#8ed1be"
+            stroke-width="4"
+          />
+          <circle
+            cx="269"
+            cy="90"
+            r="13"
+            fill="#ff986c"
+            stroke="#f7f8f5"
+            stroke-width="3"
+          />
+          <path d="m263 90 4 4 7-8" />
+        </svg>
+      </header>
+      <div class="grid">
+        <form class="controls" id="policy">
+          <fieldset>
+            <legend>Recipient</legend>
+            <label class="item"
+              ><span><b>Billing</b><small>Reconcile the refund</small></span
+              ><input type="radio" name="team" value="billing" checked
+            /></label>
+            <label class="item"
+              ><span
+                ><b>Engineering</b><small>Check the event pipeline</small></span
+              ><input type="radio" name="team" value="engineering"
+            /></label>
+            <label class="item"
+              ><span
+                ><b>Payment partner</b
+                ><small>Trace the transfer externally</small></span
+              ><input type="radio" name="team" value="partner"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Access and consent</legend>
+            <label class="switch"
+              ><span
+                ><b>Ledger access</b
+                ><small>Refund amount and transfer ID</small></span
+              ><input name="ledger" type="checkbox" role="switch" checked
+            /></label>
+            <label class="switch"
+              ><span
+                ><b>Diagnostic access</b
+                ><small>Internal event trace</small></span
+              ><input name="trace" type="checkbox" role="switch" checked
+            /></label>
+            <label class="switch"
+              ><span
+                ><b>Partner consent</b
+                ><small>Customer permits external sharing</small></span
+              ><input name="consent" type="checkbox" role="switch"
+            /></label>
+          </fieldset>
+        </form>
+        <section class="packet" id="packet" aria-labelledby="to">
+          <div class="out" aria-live="polite" aria-atomic="true">
+            <div class="meta">
+              <span>Packet preview</span
+              ><span class="status" id="status"></span>
+            </div>
+            <h2 id="to"></h2>
+            <p id="count"></p>
+          </div>
+          <div class="content">
+            <dl id="fields"></dl>
+            <p id="guidance" role="status"></p>
+            <button id="save" aria-describedby="guidance">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+              >Download handoff (.txt)
+            </button>
+          </div>
+        </section>
+      </div>
+      <section class="review" aria-labelledby="review">
+        <div class="line">
+          <h2 id="review">Source review</h2>
+          <small>Support desk only · Case 4821</small>
+        </div>
+        <div id="rows"></div>
+      </section>
+    </main>
+    <footer>
+      <span>Fictional case · Runs locally · No messages are sent</span
+      ><a href="../../#agents">Kashif Merchant’s portfolio</a>
+    </footer>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const form = el("policy");
+      const teams = {
+        billing: {
+          name: "Billing",
+          task: "Reconcile the refund",
+          keys: ["issue", "order", "amount", "transfer"],
+        },
+        engineering: {
+          name: "Engineering",
+          task: "Check the event pipeline",
+          keys: ["issue", "trace"],
+        },
+        partner: {
+          name: "Payment partner",
+          task: "Trace the transfer",
+          keys: ["issue", "transfer"],
+        },
+      };
+      const records = [
+        {
+          key: "issue",
+          label: "Customer report",
+          value:
+            "I’m Mira Ellis. My refund still hasn’t arrived after eight days.",
+          safe: "Refund missing after eight days.",
+          reason:
+            "The agent removes the customer’s name while preserving the delay.",
+        },
+        {
+          key: "order",
+          label: "Order number",
+          value: "ORD-49207",
+          reason: "Only billing needs the order to reconcile the account.",
+        },
+        {
+          key: "amount",
+          label: "Refund amount",
+          value: "$184.50",
+          grant: "ledger",
+          reason: "Billing needs the amount to verify the ledger entry.",
+        },
+        {
+          key: "transfer",
+          label: "Transfer ID",
+          value: "RF-30885",
+          grant: "ledger",
+          reason:
+            "Billing and the payment partner use this to locate the refund.",
+        },
+        {
+          key: "trace",
+          label: "Diagnostic event",
+          value: "EVT-8194 · Refund issued · Callback timed out",
+          grant: "trace",
+          reason: "Only engineering needs the event to check the callback.",
+        },
+        {
+          key: "email",
+          label: "Contact address",
+          value: "mira@example.test",
+          reason:
+            "Support handles customer replies. No recipient needs this address.",
+        },
+        {
+          key: "note",
+          label: "Private note",
+          value: "Offer a courtesy credit if unresolved by Friday.",
+          reason: "The service recovery plan stays with support.",
+        },
+      ];
+      function evaluate() {
+        const inputs = new FormData(form);
+        const key = inputs.get("team");
+        const team = teams[key];
+        const externalHold = key === "partner" && !inputs.has("consent");
+        const missing = [];
+        if (externalHold) missing.push("customer consent for external sharing");
+        if (key !== "engineering" && !inputs.has("ledger"))
+          missing.push("ledger access for the transfer ID");
+        if (key === "engineering" && !inputs.has("trace"))
+          missing.push("diagnostic access for the event trace");
+        const decisions = records.map((field) => {
+          let reason = field.reason;
+          const relevant = team.keys.includes(field.key);
+          const allowed = !field.grant || inputs.has(field.grant);
+          if (relevant && externalHold)
+            reason = "External sharing requires customer consent.";
+          else if (relevant && !allowed)
+            reason =
+              field.grant === "ledger"
+                ? "The agent cannot read the ledger."
+                : "The agent cannot read diagnostic events.";
+          return {
+            ...field,
+            reason,
+            include: relevant && allowed && !externalHold,
+          };
+        });
+        return { team, key, decisions, missing };
+      }
+      function part(tag, text, style = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = style;
+        return node;
+      }
+      function render() {
+        const { team, decisions, missing } = evaluate();
+        const included = decisions.filter((d) => d.include);
+        const ready = missing.length === 0;
+        el("packet").classList.toggle("wait", !ready);
+        el("status").textContent = ready ? "Ready" : "On hold";
+        el("to").textContent = "Support → " + team.name;
+        el("count").textContent =
+          included.length +
+          " of " +
+          decisions.length +
+          " fields included" +
+          (included.some((d) => d.safe) ? " (one redacted)" : "") +
+          " · " +
+          (decisions.length - included.length) +
+          " withheld";
+        el("fields").replaceChildren();
+        el("rows").replaceChildren();
+        for (const item of decisions) {
+          if (item.include) {
+            const entry = part("div", "");
+            entry.append(
+              part("dt", item.label),
+              part("dd", item.safe || item.value),
+            );
+            el("fields").append(entry);
+          }
+          const row = part("div", "", "row");
+          const label = part("span", item.label);
+          label.append(part("small", item.value));
+          row.append(
+            label,
+            part(
+              "span",
+              !item.include ? "Withheld" : item.safe ? "Redacted" : "Included",
+              "tag " + (!item.include ? "held" : item.safe ? "rewrite" : ""),
+            ),
+            part("span", item.reason),
+          );
+          el("rows").append(row);
+        }
+        if (!included.length)
+          el("fields").append(
+            part(
+              "div",
+              "No customer data can leave support for this recipient.",
+            ),
+          );
+        el("guidance").textContent = ready
+          ? "Ready to investigate. Only the fields above will appear in the file."
+          : "Handoff paused. This team needs " + missing.join(" and ") + ".";
+        el("save").disabled = !ready;
+      }
+      el("save").addEventListener("click", () => {
+        const { team, key, decisions, missing } = evaluate();
+        if (missing.length) return;
+        const lines = decisions
+          .filter((d) => d.include)
+          .map((d) => d.label + " — " + (d.safe || d.value));
+        const file = new Blob(
+          [team.name + " · " + team.task + "\n\n" + lines.join("\n") + "\n"],
+          { type: "text/plain;charset=utf-8" },
+        );
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "briefcase-" + key + ".txt";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+      });
+      el("reset").addEventListener("click", () => {
+        form.reset();
+        render();
+      });
+      form.addEventListener("change", render);
+      window.addEventListener("pageshow", render);
+      render();
+    </script>
+  </body>
+</html>

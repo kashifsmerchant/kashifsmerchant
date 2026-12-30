@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../../assets/monogram.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Relay · Agent registry | Kashif Merchant</title>
+    <style>
+      :root {
+        --ink: #10272e;
+        --teal: #096c60;
+        --soft: #e2f3ec;
+        --paper: #f7f8f5;
+        --orange: #ff9867;
+        --dim: #506267;
+        --rule: #dce3df;
+        --row: 78px;
+        font:
+          16px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      fieldset {
+        margin: 0;
+      }
+      main,
+      header,
+      footer {
+        width: min(1100px, 92%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .brand,
+      .title,
+      .range,
+      .boxhead,
+      .out,
+      .choice,
+      .detail,
+      .metrics {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .range,
+      .boxhead {
+        justify-content: space-between;
+      }
+      header {
+        height: 76px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .brand {
+        gap: 10px;
+        font-size: 21px;
+        letter-spacing: -0.7px;
+      }
+      .brand span {
+        font-size: 14px;
+        color: var(--dim);
+        font-weight: 500;
+        letter-spacing: 0;
+        padding-left: 12px;
+        margin-left: 3px;
+        border-left: 1px solid #c5d0cb;
+      }
+      a {
+        color: var(--teal);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      h1 {
+        font-size: clamp(32px, 4.3vw, 52px);
+        letter-spacing: -0.055em;
+        line-height: 1.07;
+        margin-bottom: 12px;
+      }
+      .title {
+        padding: 32px 0 28px;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .title p,
+      footer,
+      p {
+        color: var(--dim);
+      }
+      .title p {
+        max-width: 67ch;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      input[type="range"],
+      label {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      .choice input:focus-visible + span {
+        outline: 3px solid #cf581f;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      #reset {
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 15px;
+        border: 1px solid #c3d0cc;
+        border-radius: 24px;
+      }
+      #reset:hover {
+        background: white;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(290px, 1fr) minmax(500px, 1.92fr);
+        gap: 18px;
+      }
+      .card {
+        border-radius: 19px;
+        background: white;
+        border: 1px solid var(--rule);
+        padding: 22px 24px;
+        box-shadow: 0 3px 6px #142b3003;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.75px;
+        line-height: 1.3;
+      }
+      .boxhead {
+        margin-bottom: 18px;
+      }
+      .card .boxhead span,
+      .code {
+        font:
+          600 11px/1.3 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        color: var(--teal);
+        letter-spacing: 0.08em;
+      }
+      fieldset {
+        padding: 0;
+        border: 0;
+        min-width: 0;
+      }
+      legend,
+      .range label {
+        font-size: 13px;
+        font-weight: 620;
+        padding: 0;
+        margin-bottom: 7px;
+      }
+      .choice {
+        padding: 4px;
+        background: #f1f4f1;
+        border-radius: 10px;
+        gap: 3px;
+      }
+      .choice label {
+        flex: 1;
+        position: relative;
+      }
+      .choice input {
+        opacity: 0;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+      }
+      .choice span {
+        display: block;
+        border-radius: 7px;
+        padding: 8px 0;
+        font-size: 14px;
+        text-align: center;
+        color: var(--dim);
+        font-weight: 550;
+        letter-spacing: -0.2px;
+      }
+      .choice input:checked + span {
+        color: white;
+        background: var(--teal);
+        box-shadow: 0 1px 3px #10272e19;
+      }
+      .choice input:not(:checked) + span:hover {
+        background: #e2ebe6;
+      }
+      .fields {
+        display: grid;
+        gap: 18px;
+      }
+      .range label {
+        margin: 0;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+        font-size: 19px;
+        font-weight: 660;
+        letter-spacing: -0.6px;
+      }
+      #amount {
+        margin: 6px 0 0;
+        width: 100%;
+        height: 22px;
+        accent-color: var(--teal);
+      }
+      .ticks {
+        display: flex;
+        justify-content: space-between;
+        margin-top: -3px;
+        font-size: 11.5px;
+        color: var(--dim);
+      }
+      .registry {
+        display: flex;
+        flex-direction: column;
+      }
+      .registry .boxhead {
+        margin-bottom: 5px;
+      }
+      .registry p,
+      .detail,
+      .metrics small,
+      footer {
+        font-size: 13px;
+      }
+      .map:after {
+        content: "";
+        position: absolute;
+        left: 9px;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        border: 4px solid var(--ink);
+        background: var(--orange);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .map {
+        position: relative;
+        padding-left: 56px;
+        margin: auto 0;
+      }
+      #rails {
+        position: absolute;
+        left: 0;
+        width: 58px;
+        top: 0;
+        height: 100%;
+      }
+      .agent {
+        height: var(--row);
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding: 0 10px 0 18px;
+        border-bottom: 1px solid var(--rule);
+        gap: 8px;
+      }
+      .agent:last-child {
+        border-bottom-color: transparent;
+      }
+      .agent.best:before {
+        content: "";
+        position: absolute;
+        inset: 3px 0;
+        border-radius: 12px;
+        background: var(--soft);
+        z-index: -1;
+      }
+      .agent.best {
+        isolation: isolate;
+        border-color: transparent;
+      }
+      .dot {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        background: white;
+        border: 2px solid #b5c4c0;
+        border-radius: 50%;
+        left: -5px;
+      }
+      .best .dot {
+        border-color: var(--teal);
+        background: var(--teal);
+        box-shadow: 0 0 0 4px #c1e9dc;
+      }
+      .agent .name {
+        font-weight: 670;
+        letter-spacing: -0.4px;
+      }
+      .agent small {
+        font-size: 12px;
+        color: var(--dim);
+        display: block;
+        margin-top: 2px;
+      }
+      .detail {
+        margin-left: auto;
+        gap: 5px;
+        text-align: right;
+        justify-content: end;
+        line-height: 1.2;
+      }
+      .detail.ok {
+        color: var(--teal);
+        font-weight: 650;
+      }
+      .detail.no {
+        color: #8f4626;
+      }
+      .metrics {
+        min-width: 103px;
+        justify-content: flex-end;
+        gap: 11px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .metrics span {
+        min-width: 32px;
+        text-align: right;
+      }
+      .metrics small {
+        font-size: 11px;
+        font-weight: 450;
+      }
+      .out {
+        margin-top: 18px;
+        gap: 20px;
+        background: var(--ink);
+        color: white;
+        border-radius: 19px;
+        padding: 23px 26px;
+      }
+      .out h2 {
+        font-size: 23px;
+        margin: 4px 0 5px;
+      }
+      .out p {
+        color: #c8dbd8;
+        font-size: 14px;
+      }
+      .out .code {
+        color: #94ddc8;
+      }
+      .out.hold .code {
+        color: #ffb894;
+      }
+      #send {
+        margin-left: auto;
+        flex: none;
+        background: var(--orange);
+        color: #272021;
+        font-size: 15px;
+        font-weight: 680;
+        padding: 14px 22px;
+        border-radius: 11px;
+        transition: background 0.18s;
+      }
+      #send:hover {
+        background: #ffb28a;
+      }
+      #send:disabled {
+        color: #b9f1df;
+        background: #28534e;
+      }
+      footer {
+        gap: 16px;
+        padding: 22px 0 32px;
+      }
+      footer a {
+        white-space: nowrap;
+      }
+      @media (max-width: 960px) {
+        .card {
+          padding: 20px 16px;
+        }
+        .workspace {
+          gap: 12px;
+          grid-template-columns: minmax(266px, 1fr) minmax(445px, 1.83fr);
+        }
+        .map:after {
+          left: 7px;
+        }
+        .map {
+          padding-left: 42px;
+        }
+        #rails {
+          width: 44px;
+        }
+        .metrics {
+          min-width: 81px;
+          gap: 6px;
+          font-size: 13px;
+        }
+        .agent {
+          padding: 0 8px 0 14px;
+        }
+        .agent small {
+          font-size: 11.5px;
+        }
+      }
+      #mobile {
+        display: none;
+      }
+      @media (max-width: 795px) {
+        #mobile {
+          display: block;
+          margin-top: 16px;
+          color: var(--teal);
+          font-size: 14px;
+          font-weight: 650;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .fields {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .title {
+          gap: 8px;
+          align-items: start;
+        }
+        .title p {
+          font-size: 14px;
+        }
+        .map {
+          margin-top: 12px;
+        }
+        .out {
+          padding: 22px;
+        }
+      }
+      @media (max-width: 575px) {
+        :root {
+          --row: 91px;
+        }
+        header {
+          height: 62px;
+        }
+        .brand span {
+          font-size: 12px;
+          padding-left: 8px;
+          margin-left: 0;
+        }
+        .title {
+          padding: 24px 0;
+          display: grid;
+          grid-template-columns: 1fr auto;
+        }
+        .title div {
+          display: contents;
+        }
+        h1 {
+          font-size: clamp(25px, 6.2vw, 32px);
+          margin: 0;
+        }
+        .title p {
+          grid-column: 1/-1;
+        }
+        #reset {
+          grid-area: 1/2;
+          padding: 6px 9px;
+          font-size: 12px;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .choice span {
+          font-size: 14px;
+        }
+        .registry {
+          padding: 17px 12px;
+        }
+        .map:after {
+          left: 5px;
+        }
+        .map {
+          padding-left: 29px;
+        }
+        #rails {
+          width: 30px;
+        }
+        .agent {
+          padding: 9px 7px 9px 13px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto auto;
+          gap: 2px 0;
+        }
+        .agent small {
+          line-height: 1.4;
+        }
+        .agent .detail {
+          margin-left: 0;
+          grid-area: 2/1/3/3;
+          justify-content: start;
+          text-align: left;
+          font-size: 12px;
+        }
+        .metrics {
+          min-width: 68px;
+          gap: 0;
+        }
+        .metrics span {
+          min-width: 34px;
+        }
+        .out,
+        footer {
+          align-items: start;
+          flex-direction: column;
+        }
+        #send {
+          width: 100%;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand span,
+        #reset svg {
+          display: none;
+        }
+        .card .boxhead span {
+          font-size: 10px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .registry .agent small {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#10272e" />
+          <path
+            d="M7 18H14C20 18 17 10 23 10H28M14 18C20 18 17 26 23 26H28"
+            fill="none"
+            stroke="#94ddc8"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <circle cx="27" cy="10" r="3" fill="#ff9867" /></svg
+        ><b>Relay</b><span>Agent registry</span>
+      </div>
+      <a href="../../#agents">← Portfolio</a>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <h1>Route a billing request</h1>
+          <p>
+            Choose a task and see which agents can handle it. Compare the cost
+            of a faster response with the savings from a slower one.
+          </p>
+        </div>
+        <button type="button" id="reset">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M2 2v5h5M2.5 7A5.7 5.7 0 1 1 4 12" /></svg
+          >Reset
+        </button>
+      </div>
+      <div class="workspace">
+        <form class="card" id="request">
+          <div class="boxhead">
+            <h2>Request</h2>
+            <span>USD</span>
+          </div>
+          <div class="fields">
+            <fieldset>
+              <legend>Action</legend>
+              <div class="choice">
+                <label
+                  ><input
+                    type="radio"
+                    name="action"
+                    value="credit"
+                    checked
+                  /><span>Issue credit</span></label
+                >
+                <label
+                  ><input type="radio" name="action" value="refund" /><span
+                    >Refund card</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Processing region</legend>
+              <div class="choice">
+                <label
+                  ><input type="radio" name="region" value="US" checked /><span
+                    >United States</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="region" value="EU" /><span
+                    >European Union</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <div>
+              <div class="range">
+                <label for="amount">Amount</label
+                ><output for="amount" id="value">$200</output>
+              </div>
+              <input
+                type="range"
+                name="amount"
+                id="amount"
+                min="25"
+                max="2000"
+                step="25"
+                value="200"
+              />
+              <div class="ticks"><span>$25</span><span>$2,000</span></div>
+            </div>
+            <fieldset>
+              <legend>Routing priority</legend>
+              <div class="choice">
+                <label
+                  ><input
+                    type="radio"
+                    name="priority"
+                    value="speed"
+                    checked
+                  /><span>Fastest</span></label
+                >
+                <label
+                  ><input type="radio" name="priority" value="cost" /><span
+                    >Lowest cost</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+          </div>
+          <div id="mobile"></div>
+        </form>
+        <section class="card registry" aria-labelledby="registry">
+          <div class="boxhead">
+            <h2 id="registry">Agent registry</h2>
+            <span id="eligible"></span>
+          </div>
+          <p>
+            Check the task, region and spending limit before comparing speed and
+            cost.
+          </p>
+          <div class="map">
+            <svg
+              aria-hidden="true"
+              id="rails"
+              viewBox="0 0 58 320"
+              preserveAspectRatio="none"
+            ></svg>
+            <div id="agents"></div>
+          </div>
+        </section>
+      </div>
+      <section class="out" id="out">
+        <div aria-live="polite" aria-atomic="true">
+          <span class="code" id="status"></span>
+          <h2 id="result"></h2>
+          <p id="reason"></p>
+        </div>
+        <button type="button" id="send">Simulate route →</button>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Local simulation with fictional agents and fixed estimates. No money
+        changes hands.</span
+      ><a href="../../#agents">Kashif Merchant</a>
+    </footer>
+    <script>
+      "use strict";
+      const agents = [
+        {
+          name: "Swift",
+          region: "US",
+          task: "both",
+          max: 250,
+          speed: 1.2,
+          cost: 6,
+        },
+        {
+          name: "Drift",
+          region: "both",
+          task: "credit",
+          max: 750,
+          speed: 3.8,
+          cost: 1,
+        },
+        {
+          name: "Cove",
+          region: "both",
+          task: "both",
+          max: 1500,
+          speed: 2.4,
+          cost: 11,
+        },
+        {
+          name: "Alpine",
+          region: "EU",
+          task: "refund",
+          max: 500,
+          speed: 1.5,
+          cost: 4,
+        },
+      ];
+      const $ = (id) => document.getElementById(id);
+      const form = $("request");
+      const usd = (n) => "$" + n.toLocaleString("en-US");
+      function eligibility(agent, req) {
+        if (agent.task !== "both" && req.action !== agent.task)
+          return "Cannot " + req.action;
+        if (agent.region !== "both" && req.region !== agent.region)
+          return "Outside region";
+        if (agent.max < req.amount) return "Over limit";
+        return "";
+      }
+      function draw(submitted = false) {
+        const req = Object.fromEntries(new FormData(form));
+        req.amount = Number(req.amount);
+        $("value").value = usd(req.amount);
+        $("amount").setAttribute("aria-valuetext", usd(req.amount));
+        const eligible = agents
+          .filter((a) => !eligibility(a, req))
+          .sort((a, b) => a[req.priority] - b[req.priority]);
+        const winner = eligible[0];
+        $("eligible").textContent =
+          eligible.length + " of " + agents.length + " eligible";
+        const lines = [];
+        $("agents").innerHTML = agents
+          .map((a, i) => {
+            const y = i * 80 + 40;
+            const selected = a === winner;
+            const problem = eligibility(a, req);
+            const scope =
+              a.task === "both"
+                ? "Credits & refunds"
+                : a.task === "refund"
+                  ? "Refunds"
+                  : "Credits";
+            const region = a.region === "both" ? "US/EU" : a.region;
+            const line =
+              '<path d="M8 160 H14 C38 160 17 ' +
+              y +
+              " 44 " +
+              y +
+              ' H57" fill="none" stroke="' +
+              (selected ? "#096c60" : "#cad5d0") +
+              '" stroke-width="' +
+              (selected ? 3 : 1.5) +
+              '" vector-effect="non-scaling-stroke"/>';
+            if (selected) lines.push(line);
+            else lines.unshift(line);
+            return (
+              '<div class="agent ' +
+              (selected ? "best" : "") +
+              '"><span class="dot"></span><div><div class="name">' +
+              a.name +
+              "</div><small>" +
+              scope +
+              " · " +
+              region +
+              " · ≤ " +
+              usd(a.max) +
+              "</small></div>" +
+              '<div class="detail ' +
+              (problem ? "no" : "ok") +
+              '">' +
+              (problem || (selected ? "✓ Selected" : "Eligible")) +
+              "</div>" +
+              '<div class="metrics"><span>' +
+              a.speed +
+              "s<small>time</small></span><span>" +
+              a.cost +
+              "¢<small>cost</small></span></div></div>"
+            );
+          })
+          .join("");
+        $("rails").innerHTML = lines.join("");
+        $("out").classList.toggle("hold", !winner);
+        $("send").disabled = submitted;
+        $("send").textContent = submitted
+          ? "✓ Simulation complete"
+          : winner
+            ? "Simulate route →"
+            : "Simulate handoff →";
+        $("status").textContent = submitted
+          ? "Simulated handoff"
+          : winner
+            ? "Recommended route"
+            : "Manual review";
+        const description =
+          usd(req.amount) + " " + req.region + " " + req.action;
+        $("result").textContent = submitted
+          ? description +
+            " sent to " +
+            (winner ? winner.name : "a billing specialist")
+          : winner
+            ? winner.name + " · " + winner.speed + "s for " + winner.cost + "¢"
+            : "Hand off to a billing specialist";
+        $("mobile").textContent = winner
+          ? "Route to " +
+            winner.name +
+            " · " +
+            winner.speed +
+            "s for " +
+            winner.cost +
+            "¢"
+          : "Manual review required";
+        let text;
+        if (!winner)
+          text =
+            "No registered agent can handle this amount. Changing the routing priority cannot bypass the spending limit.";
+        else if (eligible.length === 1)
+          text =
+            winner.name +
+            " is the only eligible agent. Neither speed nor price can change the result.";
+        else {
+          const bySpeed = req.priority === "speed";
+          const alternative = eligible
+            .slice()
+            .sort((a, b) => (bySpeed ? a.cost - b.cost : a.speed - b.speed))[0];
+          const diff = Math.abs(winner.speed - alternative.speed).toFixed(1);
+          const cents = Math.abs(winner.cost - alternative.cost);
+          text =
+            winner === alternative
+              ? winner.name +
+                " is both the fastest and least expensive eligible agent."
+              : bySpeed
+                ? "Save " +
+                  diff +
+                  " seconds for " +
+                  cents +
+                  "¢ more than " +
+                  alternative.name +
+                  "."
+                : "Save " +
+                  cents +
+                  "¢ per request by waiting " +
+                  diff +
+                  " seconds longer than " +
+                  alternative.name +
+                  ".";
+        }
+        $("reason").textContent = submitted
+          ? (winner
+              ? "One request routed. Estimated cost " + winner.cost + "¢. "
+              : "One review requested. No automatic action taken. ") +
+            "Change any input to try another route."
+          : text;
+      }
+      form.addEventListener("input", () => draw());
+      $("reset").addEventListener("click", () => {
+        form.reset();
+        draw();
+      });
+      $("send").addEventListener("click", () => draw(true));
+      draw();
+    </script>
+  </body>
+</html>

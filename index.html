@@ -7,112 +7,515 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>Kashif Merchant · AI product leadership</title>
+    <title>Kashif Merchant · AI Product Leader</title>
     <meta
       name="description"
-      content="Thirteen hands-on projects by Kashif Merchant, Director of Product for Agentic AI. Try an agent approval, inspect its context, or run the evaluations."
+      content="Explore Kashif Merchant’s portfolio of AI agents, assistants and reusable enterprise platforms. Try 16 interactive projects across governance, context and workflow design."
     />
+    <meta property="og:title" content="Kashif Merchant · AI Product Leader" />
     <meta
-      property="og:title"
-      content="Kashif Merchant · AI product leadership"
+      property="og:description"
+      content="Reimagining business workflows with AI agents, assistants and reusable enterprise platforms."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://kashifsmerchant.github.io/kashifsmerchant/"
+    />
     <meta
       property="og:image"
       content="https://kashifsmerchant.github.io/kashifsmerchant/assets/assistiq.jpg"
     />
+    <link
+      rel="canonical"
+      href="https://kashifsmerchant.github.io/kashifsmerchant/"
+    />
     <link rel="icon" href="assets/monogram.svg" />
-    <link rel="stylesheet" href="portfolio.css?v=13" />
+    <link
+      rel="preload"
+      href="assets/dm-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="portfolio.css?v=16" />
     <script defer src="portfolio-checks.js"></script>
-    <script defer src="portfolio.js?v=13"></script>
+    <script defer src="portfolio.js?v=16"></script>
   </head>
-  <body>
-    <a href="#main" class="skip">Skip to work</a>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
     <header>
-      <div class="wrap nav">
-        <a href="#main" class="identity"
-          ><img width="42" height="42" alt="" src="assets/monogram.svg" />Kashif
+      <div class="wrap bar">
+        <a class="identity" href="#top"
+          ><img width="38" height="38" src="assets/monogram.svg" alt="" />Kashif
           Merchant</a
         >
-        <nav>
-          <a href="#work">Projects</a><a href="#series">Workflow studies</a
-          ><a href="https://github.com/kashifsmerchant">GitHub</a
-          ><a
-            class="contact"
-            href="https://www.linkedin.com/in/kashifsmerchant/"
-            >LinkedIn</a
+        <button
+          class="menu"
+          id="menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          Menu
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="#work">Projects</a><a href="#agents">Agent demos</a
+          ><a href="https://kashifmerchant.com/resume.pdf"
+            >Résumé
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+          <a href="https://github.com/kashifsmerchant"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path
+                d="M12 .5a12 12 0 0 0-3.8 23.38c.6.1.83-.26.83-.58v-2.2c-3.36.73-4.07-1.42-4.07-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.74.08-.74 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1 .11-.78.42-1.32.77-1.63-2.68-.3-5.5-1.34-5.5-5.94 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.54.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.19.77.84 1.24 1.91 1.24 3.23 0 4.61-2.82 5.63-5.51 5.93.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"
+              />
+            </svg>
+            GitHub</a
+          ><a class="social" href="https://www.linkedin.com/in/kashifsmerchant/"
+            >LinkedIn
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="wrap intro">
+      <section class="wrap hero">
         <div class="bio">
-          <p class="eyebrow">AI Product Leader · Agentic AI</p>
-          <h1>When should an AI agent <em>act?</em></h1>
-          <p>
-            I lead teams building enterprise AI assistants. Try the decisions
-            behind them, from what an agent can see to when it needs your
+          <p class="kicker">AI Product Leader <span>Dallas, TX</span></p>
+          <h1>
+            Reimagining<br />business workflows<br /><em>with AI agents.</em>
+          </h1>
+          <p class="lead">
+            I lead teams building AI assistants and reusable enterprise
+            platforms. We design how agents find tools, use context and ask for
             approval.
           </p>
-          <div class="links">
-            <a class="button" href="#work">Explore my work</a
+          <div class="actions">
+            <a class="button" href="#work"
+              >Explore projects
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg></a
             ><a href="https://kashifmerchant.com/portfolio"
-              >Career case studies</a
-            >
+              >Career &amp; case studies
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
           </div>
         </div>
-        <section class="scenario" aria-labelledby="title">
-          <div class="scenario-top">
-            <span class="tag">AssistIQ</span><span>Change the time</span>
-          </div>
-          <h2 id="title">A studio booking</h2>
-          <p>
-            You approved a move to Friday at 10 am. What if the requested time
-            changes?
-          </p>
-          <div class="comparison">
-            <div><span>Approved</span><b>Fri · 10 am</b></div>
-            <svg viewBox="0 0 62 44" width="62" height="44" aria-hidden="true">
-              <g stroke="currentColor" stroke-width="2" fill="none">
-                <path
-                  d="M3 22h15c12 0 9-13 18-13h22M3 22h15c12 0 9 13 18 13h22"
-                />
-                <circle cx="58" cy="9" r="3" />
-                <circle cx="58" cy="35" r="3" />
-              </g>
-            </svg>
-            <div>
-              <span>Requested</span>
-              <div class="toggle">
-                <button data-hour="10" aria-pressed="false">10 am</button
-                ><button data-hour="16" aria-pressed="true">4 pm</button>
-              </div>
+        <div class="visual">
+          <img
+            src="assets/platform.svg"
+            width="600"
+            height="520"
+            alt="Three layers of an enterprise agent platform"
+          />
+          <a href="projects/relay/" aria-label="Agent registry, try Relay"
+            >Agent registry
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+          <a
+            href="projects/briefcase/"
+            aria-label="Context plane, try Briefcase"
+            >Context plane
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+          <a
+            href="projects/counteroffer/"
+            aria-label="Governance, try Counteroffer"
+            >Governance
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <div class="wrap stats">
+        <div>
+          <b>12<span>+</span></b> Years in product
+        </div>
+        <div>
+          <b>15<span>+</span></b> AI &amp; ML products shipped
+        </div>
+        <div><b>5</b> Industries</div>
+        <div><b>16</b> Interactive projects</div>
+      </div>
+      <div id="work" class="wrap">
+        <section class="flag" id="assistiq" aria-labelledby="assist-title">
+          <div class="intro">
+            <div class="kicker">Flagship project</div>
+            <h2 id="assist-title">AssistIQ</h2>
+            <p>
+              A booking assistant that checks exactly what you approved. Change
+              a request and watch the decision update.
+            </p>
+            <div class="actions">
+              <a
+                class="button"
+                href="https://kashifsmerchant.github.io/assistiq-portfolio/"
+                >Launch AssistIQ
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><a href="https://github.com/kashifsmerchant/assistiq-portfolio"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 .5a12 12 0 0 0-3.8 23.38c.6.1.83-.26.83-.58v-2.2c-3.36.73-4.07-1.42-4.07-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.74.08-.74 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1 .11-.78.42-1.32.77-1.63-2.68-.3-5.5-1.34-5.5-5.94 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.54.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.19.77.84 1.24 1.91 1.24 3.23 0 4.61-2.82 5.63-5.51 5.93.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"
+                  />
+                </svg>
+                Source</a
+              >
             </div>
           </div>
-          <div class="decision" aria-live="polite">
-            <b>Hold</b><span>The time changed. Ask for a new approval.</span>
+          <div class="scenario">
+            <div class="line">
+              <strong>Studio booking</strong><span>Interactive preview</span>
+            </div>
+            <p>
+              You approved a move to Friday at 10 am. What should the assistant
+              submit?
+            </p>
+            <div
+              class="toggle"
+              role="group"
+              aria-label="Requested booking change"
+            >
+              <button data-hour="10" aria-pressed="false">10 am</button>
+              <button data-hour="16" aria-pressed="true">4 pm</button>
+              <button data-hour="twice" aria-pressed="false">
+                10 am twice
+              </button>
+            </div>
+            <div class="decision" role="status">
+              <b>Hold</b><span>The time changed. Ask for a new approval.</span>
+            </div>
+            <a
+              class="eval"
+              href="https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/evaluations.js"
+              >Inspect all 73 evaluation cases
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
           </div>
-          <a href="https://kashifsmerchant.github.io/assistiq-portfolio/"
-            >Open the full simulator</a
-          >
         </section>
-      </section>
-      <div class="wrap proof">
-        <div><b>12+</b> years in product</div>
-        <div><b>15+</b> AI and ML products shipped</div>
-        <div><b>5</b> industries</div>
-        <div>Dallas, Texas</div>
-      </div>
-      <section id="work" class="wrap">
-        <section id="guardrails" aria-labelledby="guardrails-heading">
-          <div class="section-head">
+        <section id="agents" class="collection">
+          <div class="kicker">Platform capabilities</div>
+          <h2>Agent demos</h2>
+          <p>
+            See how teams can reuse a registry, a context plane and approval
+            rules across workflows.
+          </p>
+          <div class="grid">
+            <article id="relay">
+              <a
+                class="preview"
+                href="projects/relay/"
+                aria-label="Open Relay demo"
+                ><img
+                  src="assets/relay.jpg"
+                  alt="Relay simulator"
+                  loading="lazy"
+              /></a>
+              <div class="copy">
+                <div class="category">Agent registry</div>
+                <h3>Relay</h3>
+                <p>
+                  Which agent should handle a billing request? Compare four
+                  agents by region, authority, speed and cost.
+                </p>
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    Switch the $200 US credit from fastest to lowest cost.
+                    Saving five cents adds 2.6 seconds. Above $1,500, the case
+                    goes to a specialist.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/relay/" aria-label="Try Relay"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/relay"
+                    aria-label="View source for Relay"
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+            <article id="briefcase">
+              <a
+                class="preview"
+                href="projects/briefcase/"
+                aria-label="Open Briefcase demo"
+                ><img
+                  src="assets/briefcase.jpg"
+                  alt="Briefcase simulator"
+                  loading="lazy"
+              /></a>
+              <div class="copy">
+                <div class="category">Context plane</div>
+                <h3>Briefcase</h3>
+                <p>
+                  A refund is eight days late. Choose which evidence a support
+                  agent can share with a payment partner.
+                </p>
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    Grant partner consent, then remove ledger access. The agent
+                    withholds the packet until it can verify the transfer. Less
+                    exposure can mean a longer wait.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/briefcase/" aria-label="Try Briefcase"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/briefcase"
+                    aria-label="View source for Briefcase"
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+            <article id="counteroffer">
+              <a
+                class="preview"
+                href="projects/counteroffer/"
+                aria-label="Open Counteroffer demo"
+                ><img
+                  src="assets/counteroffer.jpg"
+                  alt="Counteroffer simulator"
+                  loading="lazy"
+              /></a>
+              <div class="copy">
+                <div class="category">Governance</div>
+                <h3>Counteroffer</h3>
+                <p>
+                  Can a purchasing agent buy 240 scanner cases within its $4,000
+                  limit? Adjust the delivery deadline.
+                </p>
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    Splitting the order saves $370 but adds a delivery. Select
+                    Manager sign-off. The shorter deadline pushes the purchase
+                    over the agent’s limit.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/counteroffer/" aria-label="Try Counteroffer"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
+                    href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/counteroffer"
+                    aria-label="View source for Counteroffer"
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section
+          id="guardrails"
+          class="collection"
+          aria-labelledby="guardrails-heading"
+        >
+          <div class="line">
             <div>
-              <div class="eyebrow">Interactive portfolio</div>
+              <div class="kicker">Featured projects</div>
               <h2 id="guardrails-heading">Test the guardrails</h2>
               <p>
-                Run three simulations in your browser. Open any demo to try a
-                different decision.
+                Run the decision rules from all three demos, then change the
+                inputs yourself.
               </p>
             </div>
             <button
@@ -145,389 +548,705 @@
             </div>
             <ul></ul>
           </div>
-          <div class="labs">
+          <div class="grid">
             <article id="groundtruth">
               <a
-                href="projects/groundtruth/index.html"
-                aria-label="Open GroundTruth demo"
                 class="preview"
-              >
-                <img
+                href="projects/groundtruth/"
+                aria-label="Open GroundTruth demo"
+                ><img
                   src="assets/groundtruth.jpg"
-                  width="1380"
-                  height="978"
-                  alt="GroundTruth interface"
+                  alt="GroundTruth simulator"
                   loading="lazy"
-                />
-              </a>
+              /></a>
               <div class="copy">
                 <div class="category">Knowledge reliability</div>
                 <h3>GroundTruth</h3>
                 <p>
-                  Two policies disagree about guest access. Resolve the
-                  conflict, then try a stricter freshness rule and count missed
-                  cases across 16 examples.
+                  Two policies give guests 14 and 30 days. Decide which one the
+                  assistant can cite.
                 </p>
-                <div class="links">
-                  <a class="button" href="projects/groundtruth/index.html"
-                    >Open GroundTruth</a
-                  >
-                  <a
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    The assistant waits for review. That delay prevents a guess.
+                    Resolve the conflict and undo the review to see the citation
+                    disappear.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/groundtruth/" aria-label="Try GroundTruth"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
                     href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/groundtruth"
                     aria-label="View source for GroundTruth"
-                    >View source</a
-                  >
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
                 </div>
               </div>
             </article>
             <article id="agentops">
               <a
-                href="projects/agentops/index.html"
-                aria-label="Open AgentOps demo"
                 class="preview"
-              >
-                <img
+                href="projects/agentops/"
+                aria-label="Open AgentOps demo"
+                ><img
                   src="assets/agentops.jpg"
-                  width="1380"
-                  height="978"
-                  alt="AgentOps interface"
+                  alt="AgentOps simulator"
                   loading="lazy"
-                />
-              </a>
+              /></a>
               <div class="copy">
                 <div class="category">Multi-agent coordination</div>
                 <h3>AgentOps</h3>
                 <p>
-                  Two agents want to edit the same checkout file. Recover an
-                  interrupted draft, hand it off and see what happens when the
-                  first agent tries to write again.
+                  Two agents want the same file. Recover a draft and hand it off
+                  before the first agent finishes editing.
                 </p>
-                <div class="links">
-                  <a class="button" href="projects/agentops/index.html"
-                    >Open AgentOps</a
-                  >
-                  <a
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    Nova takes ownership. Atlas must coordinate further edits,
+                    but the workspace can safely reject a late write that would
+                    overwrite the draft.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/agentops/" aria-label="Try AgentOps"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
                     href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/agentops"
                     aria-label="View source for AgentOps"
-                    >View source</a
-                  >
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
                 </div>
               </div>
             </article>
             <article id="morrow">
               <a
-                href="projects/morrow/index.html"
-                aria-label="Open Morrow demo"
                 class="preview"
-              >
-                <img
+                href="projects/morrow/"
+                aria-label="Open Morrow demo"
+                ><img
                   src="assets/morrow.jpg"
-                  width="1380"
-                  height="978"
-                  alt="Morrow interface"
+                  alt="Morrow simulator"
                   loading="lazy"
-                />
-              </a>
+              /></a>
               <div class="copy">
-                <div class="category">Consumer agents</div>
+                <div class="category">Revocable approvals</div>
                 <h3>Morrow</h3>
                 <p>
-                  Three friends plan a $48 canoe rental. Withdraw one approval
-                  just before booking and see which parts of the day can still
-                  go ahead.
+                  A traveler withdraws approval for a $48 canoe rental. See what
+                  happens to the rest of the trip.
                 </p>
-                <div class="links">
-                  <a class="button" href="projects/morrow/index.html"
-                    >Open Morrow</a
-                  >
-                  <a
+                <details>
+                  <summary>Decision preview</summary>
+                  <p>
+                    The walk and picnic stay on the itinerary. Tracking
+                    approvals separately takes more effort, but travelers can
+                    change one decision without canceling the trip.
+                  </p>
+                </details>
+                <div class="actions">
+                  <a href="projects/morrow/" aria-label="Try Morrow"
+                    >Try demo
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+                  ><a
                     href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/morrow"
                     aria-label="View source for Morrow"
-                    >View source</a
-                  >
+                    >Source
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
                 </div>
               </div>
             </article>
           </div>
         </section>
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">More work</div>
-            <h2>Selected projects</h2>
+        <section id="series" class="collection">
+          <div class="kicker">Project library</div>
+          <h2>Browse by capability</h2>
+          <div
+            id="filters"
+            hidden
+            role="group"
+            aria-label="Filter project library"
+          >
+            <button aria-pressed="true" data-filter="0">All studies</button
+            ><button aria-pressed="false" data-filter="1">
+              Context &amp; governance</button
+            ><button aria-pressed="false" data-filter="2">
+              Workflow design &amp; recovery</button
+            ><button aria-pressed="false" data-filter="3">
+              Privacy &amp; measurement
+            </button>
           </div>
-          <p>Each demo starts with sample data. No account needed.</p>
-        </div>
-        <div class="projects">
-          <article id="assistiq">
-            <a
-              href="https://kashifsmerchant.github.io/assistiq-portfolio/"
-              class="preview"
-              aria-label="Open AssistIQ demo"
-              ><img
-                loading="lazy"
-                src="assets/assistiq.jpg"
-                width="1380"
-                height="978"
-                alt="AssistIQ interface"
-            /></a>
-            <div class="copy">
-              <div class="category">Agent governance</div>
-              <h3>AssistIQ</h3>
-              <p>
-                Inspect a proposed booking change and see which policy checks
-                run again before the move. The simulator uses fixed cases.
-              </p>
-              <p class="tip">
-                <strong>Try it.</strong> Inject a duplicate call. The booking
-                still looks right, but one of 73 cases fails and the simulated
-                release stops.
-              </p>
-              <div class="links">
-                <a
-                  class="button"
-                  href="https://kashifsmerchant.github.io/assistiq-portfolio/"
-                  >Open AssistIQ</a
-                ><a
-                  href="https://github.com/kashifsmerchant/assistiq-portfolio"
-                  aria-label="View source for AssistIQ"
-                  >View source</a
-                >
+          <div class="rows">
+            <div class="row" id="context-stack" data-group="1">
+              <div>
+                <span class="category">Context &amp; governance</span>
+                <h3>
+                  <a href="projects/context-stack/"
+                    >Context Stack
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
               </div>
-            </div>
-          </article>
-          <article id="context-stack">
-            <a
-              href="projects/context-stack/index.html"
-              class="preview"
-              aria-label="Open Context Stack demo"
-              ><img
-                loading="lazy"
-                src="assets/context-stack.jpg"
-                width="1380"
-                height="978"
-                alt="Context Stack interface"
-            /></a>
-            <div class="copy">
-              <div class="category">Permission-aware retrieval</div>
-              <h3>Context Stack</h3>
-              <p>
-                A renewal brief selects the latest permitted evidence from
-                20,000 synthetic records across ten sources. Each claim links
-                back to a record.
-              </p>
-              <p class="tip">
-                <strong>Try it.</strong> Revoke ledger access. The measured 72%
-                disappears. The 67% forecast stays labeled as a forecast.
-              </p>
-              <div class="links">
-                <a class="button" href="projects/context-stack/index.html"
-                  >Open Context Stack</a
-                ><a
-                  href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/context-stack"
-                  aria-label="View source for Context Stack"
-                  >View source</a
-                >
+              <div>
+                <p>
+                  Revoke ledger access. Watch the measured 72% disappear from
+                  the brief.
+                </p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    A shorter brief respects current permissions and keeps
+                    forecasts separate from facts.
+                  </p>
+                  <img src="assets/context-stack.jpg" alt="" loading="lazy" />
+                </details>
               </div>
-            </div>
-          </article>
-          <article id="surface-replay">
-            <a
-              href="projects/surface-replay/index.html"
-              class="preview"
-              aria-label="Open Surface Replay demo"
-              ><img
-                loading="lazy"
-                src="assets/surface-replay.jpg"
-                width="1380"
-                height="978"
-                alt="Surface Replay interface"
-            /></a>
-            <div class="copy">
-              <div class="category">3D visualization</div>
-              <h3>Surface Replay</h3>
-              <p>
-                A 468-point face mesh shows how a shift in camera angle can look
-                like movement. Compare the raw and aligned surfaces.
-              </p>
-              <p class="tip">
-                <strong>Try it.</strong> Undo the known camera turn, then try
-                Partial view to see why the comparison stops.
-              </p>
-              <div class="links">
-                <a class="button" href="projects/surface-replay/index.html"
-                  >Open Surface Replay</a
-                ><a
-                  href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/surface-replay"
-                  aria-label="View source for Surface Replay"
-                  >View source</a
-                >
-              </div>
-            </div>
-          </article>
-          <article id="nightfall">
-            <a
-              href="projects/nightfall/index.html"
-              class="preview"
-              aria-label="Open Nightfall demo"
-              ><img
-                loading="lazy"
-                src="assets/nightfall.jpg"
-                width="1380"
-                height="978"
-                alt="Nightfall interface"
-            /></a>
-            <div class="copy">
-              <div class="category">Local data processing</div>
-              <h3>Nightfall</h3>
-              <p>
-                An offline sleep journal for Oura exports. Explore a sample
-                month or import a file in your browser. The viewer keeps
-                readings in memory.
-              </p>
-              <p class="tip">
-                <strong>Try it.</strong> Select a night and compare its sleep
-                stages with your recent trend.
-              </p>
-              <div class="links">
-                <a class="button" href="projects/nightfall/index.html"
-                  >Open Nightfall</a
-                ><a
-                  href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/nightfall"
-                  aria-label="View source for Nightfall"
-                  >View source</a
-                >
-              </div>
-            </div>
-          </article>
-          <article id="sage">
-            <a
-              href="projects/sage/index.html"
-              class="preview"
-              aria-label="Open Sage demo"
-              ><img
-                loading="lazy"
-                src="assets/sage.jpg"
-                width="1380"
-                height="978"
-                alt="Sage interface"
-            /></a>
-            <div class="copy">
-              <div class="category">Consumer planning</div>
-              <h3>Sage</h3>
-              <p>
-                A seasonal lawn planner with a preview of every reminder that
-                moves, appears or drops out when the growing season changes.
-              </p>
-              <p class="tip">
-                <strong>Try it.</strong> Choose Later green-up. Twelve dates
-                move and one reminder drops out.
-              </p>
-              <div class="links">
-                <a class="button" href="projects/sage/index.html">Open Sage</a
-                ><a
-                  href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/sage"
-                  aria-label="View source for Sage"
-                  >View source</a
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="series" id="series">
-        <div class="wrap">
-          <div class="eyebrow">The series</div>
-          <h2>Five workflow studies</h2>
-          <p>
-            Follow a decision from policy design to delivery, recovery and
-            process change.
-          </p>
-          <div class="studies">
-            <div>
               <a
-                class="study"
-                href="projects/policy-wind-tunnel/dist/index.html"
-                >Policy Wind Tunnel</a
-              ><span
-                >Compare simulated agent, API and reviewer decisions under a new
-                returns policy.</span
-              ><a
-                class="code"
+                aria-label="Source for Context Stack"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/context-stack"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="policy-wind-tunnel" data-group="1">
+              <div>
+                <span class="category">Context &amp; governance</span>
+                <h3>
+                  <a href="projects/policy-wind-tunnel/dist/"
+                    >Policy Wind Tunnel
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Apply a new return policy to older orders.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Testing past orders slows rollout but exposes changes to
+                    earlier commitments.
+                  </p>
+                </details>
+              </div>
+              <a
                 aria-label="Source for Policy Wind Tunnel"
                 href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/policy-wind-tunnel"
-                >Source</a
-              >
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
             </div>
-            <div>
-              <a class="study" href="projects/promise-to-proof/dist/index.html"
-                >Promise-to-Proof</a
-              ><span
-                >Verify a corrected invoice against a delivery receipt.</span
-              ><a
-                class="code"
+            <div class="row" id="promise-to-proof" data-group="1">
+              <div>
+                <span class="category">Context &amp; governance</span>
+                <h3>
+                  <a href="projects/promise-to-proof/dist/"
+                    >Promise-to-Proof
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Trace a corrected invoice to its intended recipient.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Checking delivery takes longer than marking the task
+                    complete when the invoice changes.
+                  </p>
+                </details>
+              </div>
+              <a
                 aria-label="Source for Promise-to-Proof"
                 href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/promise-to-proof"
-                >Source</a
-              >
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
             </div>
-            <div>
-              <a class="study" href="https://undo-plan-kashif.vercel.app/"
-                >Undo Plan</a
-              ><span
-                >Roll back an update while preserving someone else’s later
-                edits.</span
-              ><a
-                class="code"
-                aria-label="Source for Undo Plan"
-                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/release/undo-plan-2026-12-29/projects/undo-plan"
-                >Source</a
-              >
-            </div>
-            <div>
+            <div class="row" id="workflow-compiler" data-group="2">
+              <div>
+                <span class="category">Workflow design &amp; recovery</span>
+                <h3>
+                  <a href="https://workflow-compiler-kashif.vercel.app/"
+                    >Workflow Compiler
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>
+                  Build a workflow from one example. Find a rule the example
+                  leaves open.
+                </p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Asking for clarification slows setup but avoids turning a
+                    guess into a rule.
+                  </p>
+                </details>
+              </div>
               <a
-                class="study"
-                href="https://workstream-rebuilder-kashif.vercel.app/"
-                >Workstream Rebuilder</a
-              ><span
-                >See how faster intake can create a longer specialist
-                queue.</span
-              ><a
-                class="code"
-                aria-label="Source for Workstream Rebuilder"
-                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/portfolio/workstream-rebuilder-release-4/projects/workstream-rebuilder"
-                >Source</a
-              >
-            </div>
-            <div>
-              <a
-                class="study"
-                href="https://workflow-compiler-kashif.vercel.app/"
-                >Workflow Compiler</a
-              ><span
-                >Find the rules a single refund demonstration leaves
-                unresolved.</span
-              ><a
-                class="code"
                 aria-label="Source for Workflow Compiler"
                 href="https://github.com/kashifsmerchant/kashifsmerchant/tree/release/workflow-compiler-20261229/projects/workflow-compiler"
-                >Source</a
-              >
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="workstream-rebuilder" data-group="2">
+              <div>
+                <span class="category">Workflow design &amp; recovery</span>
+                <h3>
+                  <a href="https://workstream-rebuilder-kashif.vercel.app/"
+                    >Workstream Rebuilder
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Speed up intake and inspect the next queue.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>Faster intake can increase wait times downstream.</p>
+                </details>
+              </div>
+              <a
+                aria-label="Source for Workstream Rebuilder"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/portfolio/workstream-rebuilder-release-4/projects/workstream-rebuilder"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="undo-plan" data-group="2">
+              <div>
+                <span class="category">Workflow design &amp; recovery</span>
+                <h3>
+                  <a href="https://undo-plan-kashif.vercel.app/"
+                    >Undo Plan
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Reverse an update after someone edits the same record.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Selective undo can leave cleanup work, but it protects later
+                    edits.
+                  </p>
+                </details>
+              </div>
+              <a
+                aria-label="Source for Undo Plan"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/release/undo-plan-2026-12-29/projects/undo-plan"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="sage" data-group="2">
+              <div>
+                <span class="category">Workflow design &amp; recovery</span>
+                <h3>
+                  <a href="projects/sage/"
+                    >Sage
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>
+                  Shift the start of spring and review reminders before calendar
+                  export.
+                </p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Review adds a step and gives people a chance to catch
+                    unwanted changes.
+                  </p>
+                  <img src="assets/sage.jpg" alt="" loading="lazy" />
+                </details>
+              </div>
+              <a
+                aria-label="Source for Sage"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/sage"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="nightfall" data-group="3">
+              <div>
+                <span class="category">Privacy &amp; measurement</span>
+                <h3>
+                  <a href="projects/nightfall/"
+                    >Nightfall
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Compare 30 sample nights or open an Oura export locally.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Local analysis keeps personal data on the device and
+                    requires a manual import.
+                  </p>
+                  <img src="assets/nightfall.jpg" alt="" loading="lazy" />
+                </details>
+              </div>
+              <a
+                aria-label="Source for Nightfall"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/nightfall"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </div>
+            <div class="row" id="surface-replay" data-group="3">
+              <div>
+                <span class="category">Privacy &amp; measurement</span>
+                <h3>
+                  <a href="projects/surface-replay/"
+                    >Surface Replay
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 19 19 5M6 5h13v13" /></svg
+                  ></a>
+                </h3>
+              </div>
+              <div>
+                <p>Undo a camera turn, then try a smile or a partial view.</p>
+                <details>
+                  <summary>Product trade-off</summary>
+                  <p>
+                    Withholding a comparison leaves gaps when the visible
+                    geometry cannot support a reliable match.
+                  </p>
+                  <img src="assets/surface-replay.jpg" alt="" loading="lazy" />
+                </details>
+              </div>
+              <a
+                aria-label="Source for Surface Replay"
+                href="https://github.com/kashifsmerchant/kashifsmerchant/tree/main/projects/surface-replay"
+                >Source
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap">
-      <div>
-        <h2>Let’s talk.</h2>
-        <p>I’m open to AI product leadership roles and advisory work.</p>
+          <p class="note">
+            These independent simulations start with fictional data. The new
+            agent demos run locally with fixed rules and make no external
+            transactions.
+          </p>
+        </section>
       </div>
-      <div class="links">
-        <a class="button" href="https://www.linkedin.com/in/kashifsmerchant/"
-          >Connect on LinkedIn</a
-        ><a href="https://kashifmerchant.com/resume.pdf">Résumé</a
-        ><a href="https://kashifmerchant.com/">Personal site</a
-        ><a href="https://github.com/kashifsmerchant">GitHub</a>
+    </main>
+    <footer>
+      <div class="wrap line">
+        <div>
+          <h2>Let’s talk.</h2>
+          <p>I’m open to AI product leadership roles and advisory work.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/kashifsmerchant/"
+            >Connect on LinkedIn
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a href="https://kashifmerchant.com/"
+            >Personal site
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   </body>

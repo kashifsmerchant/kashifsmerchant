@@ -1,18 +1,57 @@
 const times = document.querySelectorAll("[data-hour]");
 const outcome = document.querySelector(".decision");
+const choices = {
+  10: ["Proceed", "The request matches your approval. Submit the move once."],
+  16: ["Hold", "The time changed. Ask for a new approval."],
+  twice: [
+    "Hold",
+    "The time looks right, but the extra call fails one of 73 checks.",
+  ],
+};
 for (const choice of times) {
   choice.addEventListener("click", () => {
     for (const time of times)
       time.setAttribute("aria-pressed", time === choice);
-    const approved = choice.dataset.hour === "10";
-    outcome.classList.toggle("approved", approved);
-    outcome.querySelector("b").textContent = approved ? "Proceed" : "Hold";
-    outcome.querySelector("span").textContent = approved
-      ? "The time matches. The approval still applies."
-      : "The time changed. Ask for a new approval.";
+    const [label, reason] = choices[choice.dataset.hour];
+    outcome.classList.toggle("approved", label === "Proceed");
+    outcome.querySelector("b").textContent = label;
+    outcome.querySelector("span").textContent = reason;
   });
 }
 
+const menu = document.getElementById("menu");
+function toggleMenu(open) {
+  menu.setAttribute("aria-expanded", open);
+}
+menu.addEventListener("click", () =>
+  toggleMenu(menu.getAttribute("aria-expanded") !== "true"),
+);
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+const filters = document.getElementById("filters");
+const rows = document.querySelectorAll("[data-group]");
+function filter(id) {
+  for (const button of filters.children)
+    button.setAttribute("aria-pressed", button.dataset.filter === id);
+  for (const row of rows) row.hidden = id !== "0" && row.dataset.group !== id;
+}
+filters.hidden = false;
+for (const button of filters.children)
+  button.addEventListener("click", () => filter(button.dataset.filter));
+window.addEventListener("hashchange", () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.hidden && target.dataset.group) {
+    filter("0");
+    target.scrollIntoView();
+  }
+});
 const runChecks = document.getElementById("run-checks");
 const results = document.getElementById("check-results");
 const summary = document.getElementById("check-summary");

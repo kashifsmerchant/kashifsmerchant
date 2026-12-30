@@ -8,7 +8,7 @@ I lead product teams building **AI agents and assistants** that help people make
 
 I focus on **AI and agent platforms** that let teams reuse capabilities across products. A **registry** helps teams find agents and tools. A **context plane** supplies information each agent can access. **Governance** defines when an agent can act and when it needs approval.
 
-[**Try AssistIQ**](#assistiq) · [Featured projects](#featured-projects) · [Browse by capability](#browse-by-capability)
+[**Try AssistIQ**](#assistiq) · [Agent demos](#agent-demos) · [Featured projects](#featured-projects) · [Browse by capability](#browse-by-capability)
 
 ## AssistIQ
 
@@ -40,6 +40,16 @@ The final time looks right. The extra call still fails one of 73 checks and puts
 </details>
 
 [**Launch AssistIQ**](https://kashifsmerchant.github.io/assistiq-portfolio/) · [Decision engine](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/engine.js) · [73 evaluation cases](https://github.com/kashifsmerchant/assistiq-portfolio/blob/main/evaluations.js) · [Architecture](https://github.com/kashifsmerchant/assistiq-portfolio)
+
+## Agent demos
+
+Explore three reusable capabilities in the [interactive platform diagram](https://kashifsmerchant.github.io/kashifsmerchant/). Each demo uses fictional data and runs locally in your browser.
+
+| Live demo | Decision to test | Product trade-off |
+| --- | --- | --- |
+| [**Relay**](https://kashifsmerchant.github.io/kashifsmerchant/projects/relay/)<br>[Source](projects/relay/) | Choose speed or cost when the registry routes a $200 US credit. | Saving five cents adds 2.6 seconds. Neither setting changes an agent’s spending limit. |
+| [**Briefcase**](https://kashifsmerchant.github.io/kashifsmerchant/projects/briefcase/)<br>[Source](projects/briefcase/) | Give a payment partner consent to investigate a refund, then revoke ledger access. | The transfer ID disappears. Withholding the packet protects the customer but delays the investigation. |
+| [**Counteroffer**](https://kashifsmerchant.github.io/kashifsmerchant/projects/counteroffer/)<br>[Source](projects/counteroffer/) | Buy 240 scanner cases. Try a split shipment and then select manager sign-off. | Two deliveries save $370. A shorter deadline pushes the order above the agent’s $4,000 limit. |
 
 ## Featured projects
 
