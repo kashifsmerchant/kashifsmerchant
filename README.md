@@ -6,6 +6,33 @@ I lead teams building **AI agents and assistants** for enterprise workflows. In 
 
 I design platforms so teams can reuse capabilities across workflows. An [agent registry](https://kashifsmerchant.github.io/kashifsmerchant/projects/relay/) helps them find the right tool. The [context plane](https://kashifsmerchant.github.io/kashifsmerchant/projects/briefcase/) limits what each agent can see. [Governance rules](https://kashifsmerchant.github.io/kashifsmerchant/projects/counteroffer/) decide when a person needs to step in.
 
+## Current project
+
+Three recent interactive reference demos explore workflow design, operations and recovery. All use fictional scenarios, run in the browser and require no account or API key.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://undo-plan-kashif.vercel.app/"><img src="assets/projects/undo-plan-tile.svg" width="100%" alt="Undo Plan: compare snapshots, check the version, and recover with a verified receipt"></a>
+      <br><a href="https://undo-plan-kashif.vercel.app/"><strong>Undo Plan</strong></a>
+      <br>Dry-run recovery, preserve newer edits and inspect recovery evidence.
+      <br><a href="https://undo-plan-kashif.vercel.app/">Live demo</a> · <a href="projects/undo-plan/">Source</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://workstream-rebuilder-kashif.vercel.app/"><img src="assets/projects/workstream-rebuilder-tile.svg" width="100%" alt="Workstream Rebuilder: simulate intake, triage, review, and fulfillment"></a>
+      <br><a href="https://workstream-rebuilder-kashif.vercel.app/"><strong>Workstream Rebuilder</strong></a>
+      <br>Test staffing, handoffs, queue bottlenecks and exception risk.
+      <br><a href="https://workstream-rebuilder-kashif.vercel.app/">Live demo</a> · <a href="projects/workstream-rebuilder/">Source</a>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://workflow-compiler-kashif.vercel.app/"><img src="assets/projects/workflow-compiler-tile.svg" width="100%" alt="Workflow Compiler: observe a task, clarify policy rules, and test unseen cases"></a>
+      <br><a href="https://workflow-compiler-kashif.vercel.app/"><strong>Workflow Compiler</strong></a>
+      <br>Turn an observed task into a clarified, testable workflow specification.
+      <br><a href="https://workflow-compiler-kashif.vercel.app/">Live demo</a> · <a href="projects/workflow-compiler/">Source</a>
+    </td>
+  </tr>
+</table>
+
 ## Open-source agent tools
 
 [![Python 3.11+](assets/agents/python.svg)](https://github.com/kashifsmerchant/kashifsmerchant/tree/main/agents) [![SQLite](assets/agents/sqlite.svg)](https://github.com/kashifsmerchant/mission-control) [![MIT license](assets/agents/mit.svg)](https://github.com/kashifsmerchant/workflow-composer/blob/main/LICENSE) [![Agent integration status](https://github.com/kashifsmerchant/kashifsmerchant/actions/workflows/agent-suite.yml/badge.svg)](https://github.com/kashifsmerchant/kashifsmerchant/actions/workflows/agent-suite.yml)
